@@ -18,7 +18,7 @@ export const SITE = {
   siteUrl: 'https://gusthanks.github.io',
   cvPdfPath: '/Gustavo-Costa-CV-Public.pdf',
   cvPdfPathPt: '/Gustavo-Costa-CV-Public-PT.pdf',
-  ogImage: '/assets/og-card.png',
+  ogImage: '/assets/og-card-v2.png',
   portraitImage: '/assets/gus-portrait.webp',
   analytics: {
     umamiWebsiteId: '05e8227b-c5e6-4a09-b828-93ad35d64ef2',

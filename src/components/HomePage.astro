@@ -73,19 +73,6 @@ const description = isPt
     <!-- 2. INTERACTIVE FILING CABINET (CLEAN SINGLE-LABEL TABS) -->
     <section class="cabinet-section" id="selected-work">
       <div class="cabinet-shell" id="filingCabinet">
-        <nav class="folder-jump" aria-label={isPt ? 'Ir para uma pasta' : 'Jump to a folder'}>
-          <span class="folder-jump-label">{isPt ? 'Ver por pasta' : 'Browse by folder'}</span>
-          {[
-            ['depth', CABINET_FOLDERS.find((f) => f.id === 'depth')!.code],
-            ['signal', CABINET_FOLDERS.find((f) => f.id === 'signal')!.code],
-            ['edge', CABINET_FOLDERS.find((f) => f.id === 'edge')!.code],
-            ['index', { en: '04 / ARCHIVE', pt: '04 / ACERVO' }],
-          ].map(([id, code]) => (
-            <button type="button" class={`folder-jump-btn tone-${id === 'depth' ? 'depth' : id === 'signal' ? 'signal' : id === 'edge' ? 'edge' : 'index'}`} data-jump={id}>
-              {t(code as { en: string; pt: string }, lang)}
-            </button>
-          ))}
-        </nav>
         <div class="cabinet-tabs" role="tablist" aria-label={t(HOME_COPY.cabinetAria, lang)} id="cabinetTabList">
           <button
             type="button"
@@ -606,14 +593,6 @@ const description = isPt
             ev.preventDefault();
             activateFolder(order[(curr - 1 + order.length) % order.length], true, false);
           }
-        });
-      });
-
-      document.querySelectorAll('[data-jump]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activateFolder(btn.getAttribute('data-jump'), false, true);
-          const sec = document.getElementById('selected-work');
-          if (sec) sec.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         });
       });
 

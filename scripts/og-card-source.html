@@ -9,12 +9,13 @@
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0b0b0a; color: #f6f6f6; }
   .card { width: 1200px; height: 630px; position: relative; display: flex; flex-direction: column;
     align-items: center; justify-content: center; text-align: center; padding: 0 150px 26px; }
-  .kicker { font-family: "IBM Plex Mono",monospace; font-size: 22px;
-    letter-spacing: .1em; text-transform: uppercase; color: #cbd21e; margin-bottom: 34px; }
-  h1 { font-family: "Newsreader",Georgia,serif; font-weight: 400; font-size: 70px; line-height: 1.08;
-    letter-spacing: -0.025em; margin: 0 0 34px; max-width: 900px; }
-  p { font-family: "Plus Jakarta Sans",-apple-system,"DejaVu Sans",sans-serif; margin: 0; font-size: 22px;
-    line-height: 1.4; color: #b8b2a6; max-width: 960px; }
+  .sphere { width: 132px; height: 132px; margin-bottom: 30px; }
+  .kicker { font-family: "IBM Plex Mono",monospace; font-size: 24px;
+    letter-spacing: .1em; text-transform: uppercase; color: #cbd21e; margin-bottom: 26px; }
+  h1 { font-family: "Newsreader",Georgia,serif; font-weight: 400; font-size: 76px; line-height: 1.05;
+    letter-spacing: -0.025em; margin: 0 0 16px; max-width: 560px; }
+  p { font-family: "Plus Jakarta Sans",-apple-system,"DejaVu Sans",sans-serif; margin: 0; font-size: 24px;
+    line-height: 1.35; color: #b8b2a6; max-width: 540px; }
   .url { position: absolute; bottom: 56px; left: 0; right: 0; font-family: "IBM Plex Mono",monospace;
     font-size: 18px; letter-spacing: .08em; color: #948e82; text-transform: uppercase; }
   .bars { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; display: flex; }
@@ -24,9 +25,10 @@
 </head>
 <body>
   <div class="card">
-    <div class="kicker">Gustavo Costa (@gusthx)</div>
-    <h1>I design systems and direct AI agents to ship real work.</h1>
-    <p>Governed multi-agent ops · Native Linux software · Storefront UX · 3D &amp; Brand</p>
+    <img class="sphere" src="../public/assets/logo-sphere.webp" alt="" />
+    <h1>Gustavo Costa</h1>
+    <div class="kicker">@gusthx</div>
+    <p>AI Deployment &amp; Creative Technologist</p>
     <div class="url">gusthanks.github.io</div>
     <div class="bars"><i></i><i></i><i></i><i></i></div>
   </div>

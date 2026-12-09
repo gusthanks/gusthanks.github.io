@@ -149,6 +149,11 @@ const etpChannelThumbs = study.slug === 'etp-thumbnails' ? [
                 {isPt ? 'Ver canal no YouTube ↗' : 'Open YouTube channel ↗'}
               </a>
             </div>
+            <p class="yt-sim-count">
+              {isPt
+                ? `${etpChannelThumbs.length} capas de uma amostra do trabalho, de cerca de 170 feitas entre março e maio de 2026. Todas estão publicadas no canal do ETP no YouTube.`
+                : `${etpChannelThumbs.length} covers shown as a sample of the roughly 170 made between March and May 2026. All of them are published on the ETP channel on YouTube.`}
+            </p>
             <div class="yt-sim-grid">
               {etpChannelThumbs.map((item, ti) => (
                 <button
@@ -352,6 +357,13 @@ const etpChannelThumbs = study.slug === 'etp-thumbnails' ? [
         <ul>
           {study.results.map((r) => <li>{t(r, lang)}</li>)}
         </ul>
+
+        {study.testimonial && (
+          <blockquote class="case-testimonial">
+            <p>{t(study.testimonial.quote, lang)}</p>
+            <footer>{t(study.testimonial.who, lang)}</footer>
+          </blockquote>
+        )}
 
         {study.lessons && study.lessons.length > 0 && (
           <>

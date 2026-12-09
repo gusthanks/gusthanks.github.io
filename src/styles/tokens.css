@@ -6483,3 +6483,18 @@ html.pz-lock {
   line-height: 1.55;
   color: var(--ink-primary);
 }
+
+.yt-sim-count {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.case-testimonial {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent-sun);
+}
+.case-testimonial p { margin: 0 0 8px; font-size: 18px; line-height: 1.5; }
+.case-testimonial footer { font-size: 13px; color: var(--ink-secondary); }

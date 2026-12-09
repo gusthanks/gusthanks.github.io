@@ -915,6 +915,8 @@ export interface CaseStudy {
   problem: BiText[];
   approach: Array<{ title: BiText; text: BiText }>;
   results: BiText[];
+  /** Optional. Rendered only when filled with a real, approved quote. */
+  testimonial?: { quote: BiText; who: BiText };
   lessons?: BiText[];
   tradeoffs: BiText[];
   stack: string[];

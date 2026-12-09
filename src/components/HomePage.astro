@@ -1,0 +1,646 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FleetDiagram from './FleetDiagram.astro';
+import ChaosphereLight from './ChaosphereLight.astro';
+import KinokidsAnimatedLogo from './KinokidsAnimatedLogo.astro';
+import {
+  ARCHIVE_CATEGORIES,
+  ARCHIVE_ITEMS,
+  BREADTH_CARDS,
+  CABINET_FOLDERS,
+  HOME_COPY,
+  KINOKIDS_SHOWCASE,
+  SITE,
+  WILL_SHOWCASE,
+  prefixPath,
+  t,
+  type Lang,
+} from '../data/site';
+import { webpRatio } from '../lib/webp-size';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+const title = `${SITE.name} (${SITE.handle}) | ${t(SITE.roleTitle, lang)}`;
+const description = t(HOME_COPY.sub, lang);
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={lang === 'pt' ? '/pt/' : '/'}
+  enPath="/"
+  ptPath="/pt/"
+>
+  <div class="wrap">
+    <!-- 1. HERO: WHO I AM + PORTRAIT AT WILL TINTAS -->
+    <section class="hero-section">
+      <div class="hero-top hero-top--portrait">
+        <div>
+          <h1 class="h1-editorial">{t(HOME_COPY.h1, lang)}</h1>
+          <p class="lead-copy">{t(HOME_COPY.sub, lang)}</p>
+          <div class="btn-row">
+            <a class="btn btn-sun" href={prefixPath('/work/ai-operations-team/', lang)}>{t(HOME_COPY.ctaPrimary, lang)}</a>
+            <a class="btn btn-outline" href={prefixPath('/?folder=index#selected-work', lang)}>{t(HOME_COPY.ctaSecondary, lang)}</a>
+          </div>
+        </div>
+
+        <figure class="hero-portrait hero-portrait--clean">
+          <img
+            src="/assets/gus-will-tintas.webp"
+            alt={t(HOME_COPY.photoAlt, lang)}
+            width="1200"
+            height="1200"
+            fetchpriority="high"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE FILING CABINET (CLEAN SINGLE-LABEL TABS) -->
+    <section class="cabinet-section" id="selected-work">
+      <div class="cabinet-shell" id="filingCabinet">
+        <div class="cabinet-tabs" role="tablist" aria-label={t(HOME_COPY.cabinetAria, lang)} id="cabinetTabList">
+          <button
+            type="button"
+            role="tab"
+            id="tab-signal"
+            class="folder-tab-btn tone-signal"
+            data-folder="signal"
+            data-step="1"
+            aria-selected="false"
+            aria-controls="panel-signal"
+          >
+            <span class="folder-tab-cap">
+              <span class="folder-tab-code">{t(CABINET_FOLDERS.find((f) => f.id === 'signal')!.code, lang)}</span>
+            </span>
+            <span class="folder-tab-bar" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-edge"
+            class="folder-tab-btn tone-edge"
+            data-folder="edge"
+            data-step="2"
+            aria-selected="false"
+            aria-controls="panel-edge"
+          >
+            <span class="folder-tab-cap">
+              <span class="folder-tab-code">{t(CABINET_FOLDERS.find((f) => f.id === 'edge')!.code, lang)}</span>
+            </span>
+            <span class="folder-tab-bar" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-index"
+            class="folder-tab-btn tone-index"
+            data-folder="index"
+            data-step="3"
+            aria-selected="false"
+            aria-controls="panel-index"
+          >
+            <span class="folder-tab-cap">
+              <span class="folder-tab-code">{isPt ? '04 / ACERVO' : '04 / ARCHIVE'}</span>
+            </span>
+            <span class="folder-tab-bar" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-depth"
+            class="folder-tab-btn tone-depth"
+            data-folder="depth"
+            data-step="0"
+            aria-selected="true"
+            aria-controls="panel-depth"
+          >
+            <span class="folder-tab-cap">
+              <span class="folder-tab-code">{t(CABINET_FOLDERS.find((f) => f.id === 'depth')!.code, lang)}</span>
+            </span>
+            <span class="folder-tab-bar" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Panels 01, 02, 03 -->
+        {CABINET_FOLDERS.map((folder, index) => (
+          <div
+            role="tabpanel"
+            id={`panel-${folder.id}`}
+            aria-labelledby={`tab-${folder.id}`}
+            class={`folder-panel ${folder.tone} ${folder.id === 'depth' ? 'is-active' : ''}`}
+            data-panel={folder.id}
+          >
+            <div class="folder-grid">
+              <div>
+                {folder.id === 'depth' ? (
+                  <div class="folder-head-with-sticker">
+                    <div class="folder-head-copy">
+                      <div class="folder-meta">
+                        Will Tintas e Texturas,<br />
+                        {lang === 'pt' ? 'jul/2026 até hoje' : 'Jul 2026 to now'}
+                      </div>
+                      <h3 class="folder-title">{t(folder.title, lang)}</h3>
+                    </div>
+                    <img
+                      src="/assets/will-sticker.webp"
+                      alt="Will Tintas e Texturas"
+                      class="folder-will-sticker"
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <div class="folder-meta">{t(folder.meta, lang)}</div>
+                    <h3 class="folder-title">{t(folder.title, lang)}</h3>
+                  </>
+                )}
+                <p class="folder-lead">{t(folder.lead, lang)}</p>
+
+                <ul class="folder-rows">
+                  {folder.rows.map((r) => (
+                    <li>
+                      <strong>{t(r.label, lang)}</strong>
+                      <div>{t(r.text, lang)}</div>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class={`btn-row ${folder.id === 'depth' ? 'btn-row--depth-center' : ''}`} style="margin-top:0;">
+                  <a
+                    class="btn btn-dark"
+                    href={folder.primaryCta.external ? folder.primaryCta.href : prefixPath(folder.primaryCta.href, lang)}
+                    target={folder.primaryCta.external ? '_blank' : undefined}
+                    rel={folder.primaryCta.external ? 'noreferrer' : undefined}
+                  >
+                    {t(folder.primaryCta.label, lang)}{folder.primaryCta.external ? ' ↗' : ''}
+                  </a>
+                  {folder.secondaryCta && (
+                    <a
+                      class={`btn ${folder.tone === 'tone-depth' ? 'btn-folder-ghost-dark' : 'btn-folder-ghost'}`}
+                      href={folder.secondaryCta.external ? folder.secondaryCta.href : prefixPath(folder.secondaryCta.href, lang)}
+                      target={folder.secondaryCta.external ? '_blank' : undefined}
+                      rel={folder.secondaryCta.external ? 'noreferrer' : undefined}
+                    >
+                      {t(folder.secondaryCta.label, lang)}{folder.secondaryCta.external ? ' ↗' : ''}
+                    </a>
+                  )}
+                </div>
+
+                {folder.id === 'depth' && (
+                  <div class="folder-holo-wrap">
+                    <div
+                      class="holo-card is-zoomable"
+                      data-holo-card
+                      data-zoom-src="/assets/prisma-card-2k-foil.webp"
+                      data-zoom-title={isPt ? 'Prisma, 2.000 Cards' : 'Prisma, 2,000 Cards'}
+                      data-zoom-sub={isPt
+                        ? 'Card gerado pelo próprio Prisma somando os quadros SQLite desde 20/08/2026 (Windows + Linux), sem duplicatas.'
+                        : 'Generated straight from deduplicated Windows + Linux kanban.db boards (Aug 20 to Nov 24, 2026).'}
+                      data-zoom-meta="Will Tintas e Texturas Fleet"
+                      role="button"
+                      tabindex="0"
+                      aria-label={isPt ? 'Ampliar card holográfico do Prisma' : 'Expand Prisma holographic trading card'}
+                    >
+                      <img
+                        src="/assets/prisma-card-2k-foil.webp"
+                        alt={isPt
+                          ? 'Card oficial holográfico de 2.000 cards criado pelo Prisma (2.000 cards, 1.804 concluídos, 2.970 execuções)'
+                          : 'Prisma official 2,000-card holographic trading card (2,000 routed, 1,804 done, 2,970 runs)'}
+                        width="912"
+                        height="1277"
+                        class="prisma-card-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span class="holo-foil" aria-hidden="true"></span>
+                      <span class="holo-glare" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div class="media-card">
+                {folder.id === 'signal' && folder.mediaViews && (
+                  <div data-gallery-switcher>
+                    <div class="media-frame" style={`--frame-ar:${webpRatio(folder.mediaViews[0].src)}`}>
+                      {folder.mediaViews.map((v, vi) => (
+                        <img
+                          src={v.src}
+                          alt={t(v.alt, lang)}
+                          data-gimg={v.id}
+                          data-zoom-src={v.src}
+                          data-zoom-title={t(v.label, lang)}
+                          data-zoom-sub={t(v.caption, lang)}
+                          data-zoom-meta="Canto & Omarchy"
+                          data-gallery-group="home-canto"
+                          class="is-zoomable"
+                          data-active={vi === 0 ? 'true' : 'false'}
+                        data-ar={webpRatio(v.src)}
+                          loading={vi === 0 ? 'eager' : 'lazy'}
+                        />
+                      ))}
+                    </div>
+                    <div class="media-tabs" role="tablist">
+                      {folder.mediaViews.map((v, vi) => (
+                        <button
+                          type="button"
+                          role="tab"
+                          class={vi === 0 ? 'active' : ''}
+                          data-gtab={v.id}
+                          data-gcap={t(v.caption, lang)}
+                          aria-selected={vi === 0 ? 'true' : 'false'}
+                        >
+                          {t(v.label, lang)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {folder.id === 'depth' && (
+                  <FleetDiagram lang={lang} />
+                )}
+
+                {folder.id === 'edge' && (
+                  <ChaosphereLight lang={lang} id="homeChaosphere" height={390} />
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+
+        <!-- Panel 04: Complete 17-item Visual Index with Project Icons -->
+        <div
+          role="tabpanel"
+          id="panel-index"
+          aria-labelledby="tab-index"
+          class="folder-panel tone-index"
+          data-panel="index"
+        >
+          <h3 class="folder-title" style="margin-bottom:20px;">
+            {isPt ? 'Acervo de projetos' : 'Project archive'}
+          </h3>
+
+          <div class="filter-bar" id="archiveFilters" role="group" aria-label={isPt ? 'Filtrar projetos' : 'Filter archive'}>
+            {ARCHIVE_CATEGORIES.map((c, idx) => (
+              <button
+                type="button"
+                class={`filter-btn ${idx === 0 ? 'active' : ''}`}
+                data-filter={c.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {t(c.label, lang)}
+              </button>
+            ))}
+          </div>
+
+          <div class="archive-list" id="archiveList">
+            {ARCHIVE_ITEMS.map((item) => (
+              <a
+                class="archive-item"
+                data-cat={item.cat}
+                href={item.external ? item.href : prefixPath(item.href, lang)}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noreferrer' : undefined}
+              >
+                <span class="archive-icon-wrap">
+                  {item.iconStill ? (
+                    <picture>
+                      <source media="(prefers-reduced-motion: reduce)" srcset={item.iconStill} />
+                      <img src={item.icon} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                    </picture>
+                  ) : (
+                    <img src={item.icon} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                  )}
+                </span>
+                <span class="archive-name">{t(item.name, lang)}</span>
+                <span class="archive-desc">{t(item.desc, lang)}</span>
+                <span class="archive-cat">{t(item.catLabel, lang)}</span>
+                <span class="archive-meta">
+                  {t(item.date, lang)}{item.external ? ' ↗' : ''}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED CREATIVE DIRECTION: WILL TINTAS WEBSITE -->
+    <section class="showcase-section" id="will-storefront">
+      <div class="will-showcase">
+        <div class="media-card" data-gallery-switcher>
+          <div class="media-frame" style={`--frame-ar:${webpRatio(WILL_SHOWCASE.views[0].src)}`}>
+            {WILL_SHOWCASE.views.map((v, vi) => (
+              <img
+                src={v.src}
+                alt={t(v.alt, lang)}
+                data-gimg={v.id}
+                data-zoom-src={v.src}
+                data-zoom-title={t(v.label, lang)}
+                data-zoom-sub={t(v.caption, lang)}
+                data-zoom-meta="Will Tintas e Texturas"
+                data-gallery-group="home-will"
+                class="is-zoomable"
+                data-active={vi === 0 ? 'true' : 'false'}
+                        data-ar={webpRatio(v.src)}
+                loading="lazy"
+              />
+            ))}
+          </div>
+          <div class="media-tabs" role="tablist">
+            {WILL_SHOWCASE.views.map((v, vi) => (
+              <button
+                type="button"
+                role="tab"
+                class={vi === 0 ? 'active' : ''}
+                data-gtab={v.id}
+                data-gcap={t(v.caption, lang)}
+                aria-selected={vi === 0 ? 'true' : 'false'}
+              >
+                {t(v.label, lang)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 class="h2-editorial">{t(WILL_SHOWCASE.title, lang)}</h2>
+          <p class="lead-copy">{t(WILL_SHOWCASE.lead, lang)}</p>
+          <ul class="bullet-list">
+            {WILL_SHOWCASE.bullets.map((b) => <li>{t(b, lang)}</li>)}
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-sun" href={prefixPath(WILL_SHOWCASE.ctaPrimary.href, lang)}>
+              {t(WILL_SHOWCASE.ctaPrimary.label, lang)}
+            </a>
+            <a class="btn btn-outline" href={prefixPath(WILL_SHOWCASE.ctaSecondary.href, lang)}>
+              {t(WILL_SHOWCASE.ctaSecondary.label, lang)}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED BRAND & PRODUCT: KINOKIDS & KINOLAND -->
+    <section class="showcase-section" id="kinokids">
+      <div class="kinokids-showcase">
+        <div>
+          <div class="kinokids-head-with-logo">
+            <KinokidsAnimatedLogo lang={lang} />
+            <h2 class="h2-editorial">{t(KINOKIDS_SHOWCASE.title, lang)}</h2>
+          </div>
+          <p class="lead-copy">{t(KINOKIDS_SHOWCASE.lead, lang)}</p>
+          <figure class="kinokids-k-diagram">
+            <img
+              src="/assets/kinokids-k-diagram.webp"
+              alt={isPt
+                ? 'Construção geométrica em cinco passos mostrando a letra K virando o símbolo da KINOKIDS e o tucano Kino'
+                : 'Five-step geometric construction showing the letter K turning into the KINOKIDS mark and Kino the toucan'}
+              width="1353"
+              height="243"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <ul class="bullet-list">
+            {KINOKIDS_SHOWCASE.bullets.map((b) => <li>{t(b, lang)}</li>)}
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-dark" href={prefixPath(KINOKIDS_SHOWCASE.ctaPrimary.href, lang)}>
+              {t(KINOKIDS_SHOWCASE.ctaPrimary.label, lang)}
+            </a>
+            <a class="btn btn-folder-ghost" href={prefixPath(KINOKIDS_SHOWCASE.ctaSecondary.href, lang)}>
+              {t(KINOKIDS_SHOWCASE.ctaSecondary.label, lang)}
+            </a>
+          </div>
+        </div>
+
+        <div class="media-card" data-gallery-switcher>
+          <div class="media-frame" style={`--frame-ar:${webpRatio(KINOKIDS_SHOWCASE.views[0].src)}`}>
+            {KINOKIDS_SHOWCASE.views.map((v, vi) => (
+              <img
+                src={v.src}
+                alt={t(v.alt, lang)}
+                data-gimg={v.id}
+                data-zoom-src={v.src}
+                data-zoom-title={t(v.label, lang)}
+                data-zoom-sub={t(v.caption, lang)}
+                data-zoom-meta="KINOKIDS & KinoLand"
+                data-gallery-group="home-kinokids"
+                class="is-zoomable"
+                data-active={vi === 0 ? 'true' : 'false'}
+                        data-ar={webpRatio(v.src)}
+                loading="lazy"
+              />
+            ))}
+          </div>
+          <div class="media-tabs" role="tablist">
+            {KINOKIDS_SHOWCASE.views.map((v, vi) => (
+              <button
+                type="button"
+                role="tab"
+                class={vi === 0 ? 'active' : ''}
+                data-gtab={v.id}
+                data-gcap={t(v.caption, lang)}
+                aria-selected={vi === 0 ? 'true' : 'false'}
+              >
+                {t(v.label, lang)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OFF THE CLOCK -->
+    <section class="showcase-section off-clock" id="off-the-clock">
+      <div class="off-clock-shell">
+        <span class="off-symbol off-symbol--virgo" aria-hidden="true" title="Virgo">
+          <svg width="64" height="64" viewBox="0 0 80.4 80.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="matrix(0.1,0,0,-0.1,0,80.4)" stroke-width="42">
+              <path d="m 91.523438,510.28906 c -15.703126,15.70313 -24.53125,36.99219 -24.53125,59.21875 0,22.1875 8.828124,43.51563 24.53125,59.21875 15.703122,15.70313 37.031252,24.53125 59.218752,24.53125 46.25,0 83.75,-37.5 83.75,-83.75 v -335" />
+              <path d="m 234.49219,569.50781 c 0,46.25 37.5,83.75 83.75,83.75 46.25,0 83.75,-37.5 83.75,-83.75 v -335" />
+              <path d="m 401.99219,569.50781 c 0,46.25 37.5,83.75 83.75,83.75 46.25,0 83.75,-37.5 83.75,-83.75 v -335 c 0,-46.25 37.5,-83.75 83.75,-83.75" />
+              <path d="m 569.49219,234.50781 v 251.25 c 0,46.25 37.5,83.75 83.75,83.75 46.25,0 83.75,-37.5 83.75,-83.75 0,-138.75 -112.5,-251.25 -251.25,-251.25" />
+            </g>
+          </svg>
+        </span>
+        <div class="off-clock-grid">
+          <div class="off-clock-col">
+            <div class="section-header" style="margin-bottom:22px;">
+              <h2 class="h2-editorial">{t(HOME_COPY.offTitle, lang)}</h2>
+            </div>
+            <ul class="off-clock-list">
+              {HOME_COPY.offItems.map((item) => (
+                <li>
+                  <strong>{t(item.label, lang)}</strong>
+                  <span>{t(item.text, lang)}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="btn-row">
+              <a class="btn btn-sun" href={prefixPath('/about/', lang)}>{isPt ? 'Mais sobre mim' : 'More about me'}</a>
+              <a class="btn btn-outline" href={prefixPath('/sound/', lang)}>{isPt ? 'Som e Chaosphere' : 'Sound and Chaosphere'}</a>
+            </div>
+            <span class="off-symbol off-symbol--om" aria-hidden="true" title="Om">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 12c2.21 0 4 -1.567 4 -3.5s-1.79 -3.5 -4 -3.5c-1.594 0 -2.97 .816 -3.613 2" />
+                <path d="M3.423 14.483a4.944 4.944 0 0 0 -.423 2.017c0 2.485 1.79 4.5 4 4.5s4 -2.015 4 -4.5s-1.79 -4.5 -4 -4.5" />
+                <path d="M14.071 17.01c.327 2.277 1.739 3.99 3.429 3.99c1.933 0 3.5 -2.239 3.5 -5s-1.567 -5 -3.5 -5c-.96 0 -1.868 .606 -2.5 1.5c-.717 1.049 -1.76 1.7 -2.936 1.7c-.92 0 -1.766 -.406 -2.434 -1.087" />
+                <path d="M17 3l2 2" />
+                <path d="M12 3c1.667 3.667 4.667 5.333 9 5" />
+              </svg>
+            </span>
+          </div>
+          <div class="off-clock-photos">
+            <figure class="hero-portrait off-photo off-photo--a">
+              <img src="/assets/gus-portrait.webp" alt={t(HOME_COPY.offPhotoAlt, lang)} width="900" height="1202" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="hero-portrait off-photo off-photo--b">
+              <img src="/assets/gus-sao-paulo.webp" alt={t(HOME_COPY.offPhoto2Alt, lang)} width="900" height="900" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BREADTH GRID: E4Y2, EDITORIAL BOOKS, VISUAL LAB, WIZARD -->
+    <section class="breadth-section" id="more-projects">
+      <div class="section-header">
+        <h2 class="h2-editorial">{t(HOME_COPY.breadthTitle, lang)}</h2>
+      </div>
+
+      <div class="breadth-grid">
+        {BREADTH_CARDS.map((card) => (
+          <article class="studio-card">
+            <a href={prefixPath(card.href, lang)} class="studio-card-media">
+              <img src={card.img} alt={t(card.alt, lang)} loading="lazy" decoding="async" />
+            </a>
+            <div class="studio-card-body">
+              <h3><a href={prefixPath(card.href, lang)}>{t(card.title, lang)}</a></h3>
+              <p>{t(card.body, lang)}</p>
+              <div class="studio-card-foot">
+                <span>{t(card.meta, lang)}</span>
+                <a href={prefixPath(card.href, lang)}>{t(card.linkLabel, lang)}</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      // 1. Filing Cabinet interactive tabs
+      const tabList = document.getElementById('cabinetTabList');
+      const tabs = Array.from(document.querySelectorAll('#cabinetTabList [role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('#filingCabinet [role="tabpanel"]'));
+
+      function activateFolder(key, focusTab, animatePanel) {
+        const targetTab = tabs.find((el) => el.getAttribute('data-folder') === key);
+        if (!targetTab || !tabList) return;
+        const alreadyActive = targetTab.getAttribute('aria-selected') === 'true';
+        tabs.forEach((el) => el.setAttribute('aria-selected', el === targetTab ? 'true' : 'false'));
+        tabList.appendChild(targetTab);
+        panels.forEach((p) => {
+          const active = p.getAttribute('data-panel') === key;
+          p.classList.toggle('is-active', active);
+          if (active && animatePanel && !alreadyActive) {
+            p.classList.remove('is-entering');
+            void p.offsetWidth;
+            p.classList.add('is-entering');
+          } else if (!active) {
+            p.classList.remove('is-entering');
+          }
+        });
+        if (focusTab) targetTab.focus();
+        if (key === 'edge') window.dispatchEvent(new CustomEvent('chaosphere-visible'));
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => activateFolder(tab.getAttribute('data-folder'), false, true));
+        tab.addEventListener('keydown', (ev) => {
+          const order = ['depth', 'signal', 'edge', 'index'];
+          const curr = order.indexOf(tab.getAttribute('data-folder'));
+          if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
+            ev.preventDefault();
+            activateFolder(order[(curr + 1) % order.length], true, false);
+          } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+            ev.preventDefault();
+            activateFolder(order[(curr - 1 + order.length) % order.length], true, false);
+          }
+        });
+      });
+
+      const urlFolder = new URLSearchParams(window.location.search).get('folder');
+      if (urlFolder && ['signal', 'depth', 'edge', 'index'].includes(urlFolder)) {
+        activateFolder(urlFolder, false, false);
+      }
+
+      // 2. Inline media gallery switchers
+      document.querySelectorAll('[data-gallery-switcher]').forEach((box) => {
+        const gTabs = box.querySelectorAll('[data-gtab]');
+        const gImgs = box.querySelectorAll('[data-gimg]');
+        gTabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-gtab');
+            gTabs.forEach((b) => {
+              const active = b.getAttribute('data-gtab') === id;
+              b.classList.toggle('active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            // The frame keeps its size and the current screen stays up until the
+            // next one has finished loading, so nothing blinks or collapses.
+            const next = Array.from(gImgs).find((img) => img.getAttribute('data-gimg') === id);
+            if (!next) return;
+            box.dataset.pending = id;
+            const swap = () => {
+              if (box.dataset.pending !== id) return;
+              gImgs.forEach((img) => img.setAttribute('data-active', img === next ? 'true' : 'false'));
+              const frame = next.closest('.media-frame');
+              if (frame && next.dataset.ar) frame.style.setProperty('--frame-ar', next.dataset.ar);
+            };
+            if (next.complete && next.naturalWidth > 0) {
+              swap();
+            } else {
+              next.loading = 'eager';
+              next.addEventListener('load', swap, { once: true });
+              next.addEventListener('error', swap, { once: true });
+            }
+          });
+        });
+      });
+
+      // 3. Archive category filters
+      const filterBtns = document.querySelectorAll('#archiveFilters [data-filter]');
+      const archiveItems = document.querySelectorAll('#archiveList [data-cat]');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => {
+            const active = b.getAttribute('data-filter') === cat;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          archiveItems.forEach((row) => {
+            const show = cat === 'all' || row.getAttribute('data-cat') === cat;
+            row.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

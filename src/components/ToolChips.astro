@@ -1,0 +1,25 @@
+---
+import { toolIconPath } from '../data/tool-icons';
+
+interface Props {
+  tools: string[];
+  style?: string;
+}
+
+const { tools, style } = Astro.props;
+---
+<div class="chip-row tool-chips" style={style}>
+  {tools.map((tool) => {
+    const path = toolIconPath(tool);
+    return (
+      <span class="chip tool-chip">
+        {path && (
+          <svg class="tool-chip-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+            <path d={path} fill="currentColor" />
+          </svg>
+        )}
+        <span>{tool}</span>
+      </span>
+    );
+  })}
+</div>

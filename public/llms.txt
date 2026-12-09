@@ -1,0 +1,47 @@
+# Gustavo Costa (@gusthx / gusthanks)
+
+> I design brands and deploy AI systems. I also teach English and am based in São Paulo, Brazil (UTC-3). At Will Tintas e Texturas, I created the brand and website and lead the team of AI agents that helps maintain the site, ads, and catalog. The system requires human approval for publishing and spending.
+
+## Identity & Profiles
+- Name: Gustavo Costa (also known as Gus, @gusthx, gusthanks)
+- Location: São Paulo, Brazil (UTC-3, direct overlap with US East and Europe)
+- Languages: Portuguese (native), English (full professional proficiency, C1-C2)
+- Email: gusthx42@gmail.com
+- Portfolio (EN): https://gusthanks.github.io/
+- Portfolio (PT-BR): https://gusthanks.github.io/pt/
+- Public CV (PDF): https://gusthanks.github.io/Gustavo-Costa-CV-Public.pdf
+- GitHub: https://github.com/gusthanks
+- LinkedIn: https://linkedin.com/in/gusthx
+- Behance: https://behance.net/gusthanks
+- Instagram: https://instagram.com/gusthx
+- X: https://x.com/gusthanks
+
+## Core Work & Verified Case Studies
+- [AI Team at Will Tintas e Texturas](https://gusthanks.github.io/work/ai-operations-team/): Deployed and operate a governed 12-agent AI team on Linux (Hermes Agent, 2012 store PC with 8 GB RAM) plus Paleta (custom mobile/desktop ops app) inside a family-run paint and texture factory and store in Taboão da Serra, Brazil. Search and AI-assistant visits grew from 55 in July to 649 in November 2026 (nearly 12x); cost per ad-driven WhatsApp click fell 54%; 5x daily pace in Phase 2 (10 to 52 tasks/day), 4,687 reversible changes logged, 41 automated Linux routines (mostly zero-AI), 3 AI vendors (Claude, OpenAI QA, Google), and 99.7% success across the last 1,000 scheduled routine runs.
+- [Will Tintas e Texturas Storefront](https://gusthanks.github.io/work/will-tintas-website/): Created the entire visual identity from launch and redesigned the custom Shopify storefront (willtintas.com.br) around WhatsApp handoff, raising text contrast to 12.24:1 on navy and white, and shipping a color and finish comparator plus an open-math paint calculator with live-price PDF QR quotes.
+- [Canto & Omarchy Plugins](https://gusthanks.github.io/work/canto-omarchy/): Forked Riff (MIT) and directed AI coding agents from spec to ship Canto v0.1.5 (Rust + GTK4 Linux music player with live desktop themes, 3:1 cover tinting, synced lyrics, Local/Subsonic playback, Flatpak x86_64/ARM) plus 6 original MIT Omarchy bar plugins.
+- [Chaosphere](https://gusthanks.github.io/work/chaosphere/): Browser-based 3D audio-reactive visual instrument and 12-voice Web MIDI synthesizer (Three.js, Web Audio, Safe Mode < 3 Hz, 4 languages, 100% local audio) live at https://chaosphere.vercel.app/.
+- [KINOKIDS & KinoLand](https://gusthanks.github.io/work/kinokids/): Co-founder and art director. Registered Brazilian trademark, 9 original characters, brand book, 2026 website (kinokids.com.br), and gamified English learning web app for kids.
+- [E4Y2 & E4Y2 Conecta](https://gusthanks.github.io/work/e4y2/): Co-founder. Designed the brand, launched the admissions site (english4you2school.com.br), and tested the Conecta operations platform in a pilot with fictional data.
+- [Academic Coordination & Teaching](https://gusthanks.github.io/work/school-enablement/): Bilingual English teaching since 2016 (Wizard by Pearson and private 1:1), academic coordination (114 students, 9 teachers, 23 classes), and school-wide software rollouts.
+
+## Open Source Repositories (Public, MIT)
+- [Canto](https://github.com/gusthanks/canto)
+- [Omarchy Plugins](https://github.com/gusthanks/omarchy-plugins)
+- [Athanor](https://github.com/gusthanks/athanor): Project-context and governance skill pack for Claude Code, Codex, and Google Antigravity.
+- [Clawd Pet Statusline](https://github.com/gusthanks/clawd-pet-statusline)
+
+## Music & Visual Personas (Distinct)
+- **gautr.wav**: Instrumental beatmaker and creator of the live 3D visual instrument Chaosphere.
+- **Gus, Thanks**: Vocalist and songwriter (separate artistic persona from gautr.wav).
+
+## Main Pages
+- [Home (EN)](https://gusthanks.github.io/) | [Início (PT-BR)](https://gusthanks.github.io/pt/)
+- [Work / Case Studies](https://gusthanks.github.io/work/) | [Cases (PT-BR)](https://gusthanks.github.io/pt/work/)
+- [Open Source](https://gusthanks.github.io/open-source/)
+- [Design Portfolio](https://gusthanks.github.io/design/)
+- [About](https://gusthanks.github.io/about/) | [Sobre (PT-BR)](https://gusthanks.github.io/pt/about/)
+- [Sound](https://gusthanks.github.io/sound/)
+- [Public CV](https://gusthanks.github.io/cv/)
+- [Contact](https://gusthanks.github.io/contact/)
+- [Aulas Particulares de Inglês (PT-BR)](https://gusthanks.github.io/aulas/)

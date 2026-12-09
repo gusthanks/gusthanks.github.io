@@ -1,0 +1,552 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  id?: string;
+  height?: number;
+  theme?: 'light' | 'dark';
+  audioReactive?: boolean;
+}
+
+const { lang, id = 'chaosphereLight', height = 380, theme = 'light', audioReactive = false } = Astro.props;
+const isPt = lang === 'pt';
+const isDark = theme === 'dark';
+---
+<div
+  class={`chaos-stage ${isDark ? 'chaos-stage-dark' : 'chaos-stage-inversion'}`}
+  id={id}
+  data-chaos-root
+  style={`height:${height}px; min-height:${height}px;`}
+>
+  <canvas
+    class="chaos-canvas"
+    data-chaos-canvas
+    style={`height:${height}px;`}
+    aria-label={isPt
+      ? 'Versão leve e interativa em 3D da Chaosphere em acabamento chrome (Modo Seguro abaixo de 3 Hz)'
+      : 'Lightweight interactive 3D Chaosphere in chrome finish (Safe Mode under 3 Hz)'}
+  ></canvas>
+  {audioReactive && (
+    <div class="chaos-live-pill" data-chaos-live hidden>
+      <span class="chaos-live-dot" aria-hidden="true"></span>
+      <span data-chaos-live-label>{isPt ? 'AO VIVO' : 'LIVE'}</span>
+    </div>
+  )}
+</div>
+
+<script is:inline define:vars={{ id, isDark, audioReactive, isPt }}>
+  (function () {
+    const root = document.getElementById(id);
+    if (!root || root.dataset.chaosInit === '1') return;
+    root.dataset.chaosInit = '1';
+
+    const canvas = root.querySelector('[data-chaos-canvas]');
+    if (!canvas) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let inView = false;
+    let started = false;
+    let triggerResize = null;
+
+    function makeChromeEnv(THREE) {
+      const imgs = [];
+      const bandSpecs = [
+        ['#ffffff', '#d8dde6', '#1c2028', '#8c94a3', '#090b0f'],
+        ['#f8fafc', '#cfd6e2', '#14171d', '#a3acb9', '#08090c'],
+        ['#ffffff', '#e6ebf2', '#262b35', '#7c8494', '#101218'],
+        ['#f2f5f9', '#b8c0ce', '#12151b', '#6d7584', '#06070a'],
+        ['#ffffff', '#dce2ec', '#1a1e26', '#9aa3b2', '#0b0d12'],
+        ['#f6f8fb', '#c8d0dc', '#181c24', '#858e9e', '#090b10'],
+      ];
+      for (let i = 0; i < 6; i++) {
+        const c = document.createElement('canvas');
+        c.width = c.height = 128;
+        const g = c.getContext('2d');
+        const stops = bandSpecs[i];
+        const gr = g.createLinearGradient(0, 0, 0, 128);
+        gr.addColorStop(0.0, stops[0]);
+        gr.addColorStop(0.32, stops[1]);
+        gr.addColorStop(0.49, stops[2]);
+        gr.addColorStop(0.62, stops[3]);
+        gr.addColorStop(1.0, stops[4]);
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 128, 128);
+
+        // Crisp studio reflection strips (deterministic, zero flicker)
+        g.globalAlpha = 0.24;
+        for (let s = 0; s < 6; s++) {
+          g.fillStyle = s % 2 === 0 ? '#ffffff' : '#08090c';
+          const y = ((i * 23 + s * 19) % 116) + 4;
+          const h = 2 + ((i + s) % 4);
+          g.fillRect(0, y, 128, h);
+        }
+        imgs.push(c);
+      }
+      const env = new THREE.CubeTexture(imgs);
+      env.needsUpdate = true;
+      return env;
+    }
+
+    function createStar3DDirections(THREE) {
+      const dirs = [];
+      for (const x of [-1, 1]) {
+        for (const y of [-1, 1]) {
+          for (const z of [-1, 1]) {
+            dirs.push(new THREE.Vector3(x, y, z).normalize());
+          }
+        }
+      }
+      return dirs;
+    }
+
+    function drawFallback2D() {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const rect = root.getBoundingClientRect();
+      const w = Math.max(320, Math.round(rect.width || 600));
+      const h = Math.max(240, Math.round(rect.height || 380));
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = isDark ? '#151513' : '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const unit = Math.min(w, h) * 0.34;
+
+      // 8 radial chrome arrows
+      const dirs = [
+        [-0.78, -0.62], [0.76, -0.58], [0.82, 0.56], [-0.74, 0.62],
+        [0.08, -0.92], [-0.14, 0.94], [-0.36, -0.28], [0.34, 0.24],
+      ];
+      dirs.forEach(([dx, dy]) => {
+        const len = unit * (Math.hypot(dx, dy) > 0.6 ? 0.96 : 0.62);
+        const nx = dx / Math.hypot(dx, dy);
+        const ny = dy / Math.hypot(dx, dy);
+        const ex = cx + nx * len;
+        const ey = cy + ny * len;
+        const grad = ctx.createLinearGradient(cx, cy, ex, ey);
+        grad.addColorStop(0, '#14171d');
+        grad.addColorStop(0.55, '#8c94a3');
+        grad.addColorStop(1, '#20232b');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = Math.max(3, unit * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+
+        const head = Math.max(10, unit * 0.14);
+        const ang = Math.atan2(ny, nx);
+        ctx.fillStyle = '#262b35';
+        ctx.beginPath();
+        ctx.moveTo(ex + Math.cos(ang) * head, ey + Math.sin(ang) * head);
+        ctx.lineTo(ex + Math.cos(ang + 2.55) * head * 0.72, ey + Math.sin(ang + 2.55) * head * 0.72);
+        ctx.lineTo(ex + Math.cos(ang - 2.55) * head * 0.72, ey + Math.sin(ang - 2.55) * head * 0.72);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // Chrome sphere core
+      const r = unit * 0.34;
+      const sg = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.08, cx, cy, r);
+      sg.addColorStop(0, '#ffffff');
+      sg.addColorStop(0.32, '#cfd6e2');
+      sg.addColorStop(0.62, '#20232b');
+      sg.addColorStop(0.88, '#8c94a3');
+      sg.addColorStop(1, '#090b0f');
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    async function bootThree() {
+      if (started) return;
+      started = true;
+
+      let THREE;
+      try {
+        THREE = await import('/vendor/three.module.min.js');
+      } catch {
+        drawFallback2D();
+        return;
+      }
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: false,
+          powerPreference: 'low-power',
+        });
+      } catch {
+        drawFallback2D();
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(isDark ? '#151513' : '#ffffff');
+
+      const camera = new THREE.PerspectiveCamera(42, 16 / 10, 0.1, 100);
+      camera.position.set(0, 0, isDark ? 8.8 : (audioReactive ? 7.75 : 7.1));
+      camera.lookAt(0, 0, 0);
+
+      // Studio lighting calibrated for liquid chrome inversion (light or dark card)
+      const keyLight = new THREE.DirectionalLight(0xffffff, isDark ? 2.1 : 1.45);
+      keyLight.position.set(4, 6, 5);
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xdce6f5, isDark ? 1.15 : 0.65);
+      fillLight.position.set(-5, -3, 3.5);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.HemisphereLight(0xffffff, isDark ? 0x3b4252 : 0x1a1e26, isDark ? 1.35 : 0.9);
+      scene.add(rimLight);
+      scene.add(new THREE.AmbientLight(0xffffff, isDark ? 0.6 : 0.35));
+
+      const chromeEnv = makeChromeEnv(THREE);
+
+      // Solid liquid-chrome sphere material (no vertex deformation)
+      const sphereMat = new THREE.MeshPhysicalMaterial({
+        color: isDark ? '#c6cedb' : '#20232b',
+        metalness: isDark ? 0.9 : 0.96,
+        roughness: isDark ? 0.09 : 0.045,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        envMap: chromeEnv,
+        envMapIntensity: isDark ? 1.9 : 1.55,
+      });
+
+      const arrowMat = new THREE.MeshPhysicalMaterial({
+        color: isDark ? '#d2dae6' : '#2c303a',
+        metalness: isDark ? 0.92 : 0.98,
+        roughness: isDark ? 0.08 : 0.04,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        envMap: chromeEnv,
+        envMapIntensity: isDark ? 1.95 : 1.65,
+      });
+
+      // Exact ChaosphereCore geometry ported from chaosphere/src/objects/chaosphere-core.js
+      const sphereGrp = new THREE.Group();
+      scene.add(sphereGrp);
+
+      const R = 0.72;
+      const BASE_LEN = 1.48;
+      const arrowW = 1.24;
+
+      const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 48), sphereMat);
+      sphereGrp.add(coreMesh);
+
+      const arrowShaftGeo = new THREE.CylinderGeometry(0.05, 0.062, 1, 14);
+      arrowShaftGeo.translate(0, 0.5, 0);
+      const arrowHeadGeo = new THREE.ConeGeometry(0.19, 0.46, 18);
+      arrowHeadGeo.translate(0, 0.23, 0);
+
+      const up = new THREE.Vector3(0, 1, 0);
+      const dirs = createStar3DDirections(THREE);
+      const arrows = dirs.map((dir, i) => {
+        const g = new THREE.Group();
+        const shaft = new THREE.Mesh(arrowShaftGeo, arrowMat);
+        const head = new THREE.Mesh(arrowHeadGeo, arrowMat);
+        g.add(shaft, head);
+        g.quaternion.setFromUnitVectors(up, dir);
+        g.position.copy(dir).multiplyScalar(R * 0.62);
+        sphereGrp.add(g);
+        const baseMul = 0.86 + ((i * 37) % 11) * 0.032;
+        return {
+          shaft,
+          head,
+          baseMul,
+          phase: i * 1.13,
+        };
+      });
+
+      let rotY = 0.55;
+      let rotX = 0.34;
+      let velY = 0.0046;
+      let velX = 0;
+      let dragging = false;
+      let lastPx = 0;
+      let lastPy = 0;
+      let lastFrame = 0;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastPx = e.clientX;
+        lastPy = e.clientY;
+        canvas.setPointerCapture?.(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastPx;
+        const dy = e.clientY - lastPy;
+        lastPx = e.clientX;
+        lastPy = e.clientY;
+        rotY += dx * 0.0085;
+        rotX = Math.max(-1.25, Math.min(1.25, rotX + dy * 0.007));
+        velY = dx * 0.0014;
+        velX = dy * 0.0011;
+        if (reduceMotion) renderFrame(performance.now());
+      });
+      const endDrag = () => {
+        dragging = false;
+      };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('pointerleave', endDrag);
+
+      function resize() {
+        const rect = root.getBoundingClientRect();
+        if (!rect.width || !rect.height) return false;
+        const aspect = rect.width / rect.height;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(rect.width, rect.height, false);
+        camera.aspect = aspect;
+        camera.position.set(0, 0, isDark ? (aspect < 1.15 ? 9.1 : 8.6) : (audioReactive ? (aspect < 1.25 ? 8.0 : 7.75) : (aspect < 1.25 ? 7.45 : 7.2)));
+        camera.lookAt(0, 0, 0);
+        camera.updateProjectionMatrix();
+        return true;
+      }
+
+      triggerResize = () => {
+        if (resize()) renderFrame(performance.now());
+      };
+
+      // ECLIPTIC response (ported from the Chaosphere app preset of the same name):
+      // log-spaced spectrum per arrow, kick detection by low-band spectral flux with an
+      // adaptive threshold, spring-loaded sphere heartbeat ("lub-dub"), kick spin impulses,
+      // vortex wave through the arrows, camera shake.
+      const NA = arrows.length;
+      const eco = {
+        bands: new Float32Array(NA),
+        prev: null,
+        kickHist: new Float32Array(43),
+        fluxHist: new Float32Array(43),
+        hi: 0,
+        kickEnv: 0, beatEnv: 0, kickEcho: 0, echoOn: false, kickStrength: 1,
+        sub: 0, low: 0, bass: 0, mid: 0, air: 0, energy: 0,
+        sphPos: 1, sphVel: 0,
+        kv: { x: 0, y: 0, z: 0 },
+        lastTs: 0,
+        gain: 1,
+      };
+      const ECO = { sens: 1.4, arrSens: 1.2, dynTrans: 1.4, dynRel: 0.12, sph: 1.2, kickSpin: 1.5, shake: 1.0, tw: 1.0 };
+      function ecoUpdate(spec, dt) {
+        const d = spec.data, L = d.length;
+        const hz = spec.sampleRate / (L * 2);
+        const bin = (f) => Math.max(0, Math.min(L - 1, Math.round(f / hz)));
+        const avg = (f0, f1) => {
+          const a0 = bin(f0), b0 = Math.max(a0 + 1, bin(f1));
+          let s = 0;
+          for (let j = a0; j < b0; j++) s += d[j];
+          return s / (b0 - a0) / 255;
+        };
+        const fps = dt;
+        eco.sub = avg(20, 60); eco.low = avg(60, 160); eco.bass = avg(160, 320);
+        eco.mid = avg(320, 2400); eco.air = avg(2400, 12000);
+        eco.energy = Math.min(1, eco.sub * 0.25 + eco.low * 0.3 + eco.bass * 0.2 + eco.mid * 0.15 + eco.air * 0.1);
+        // arrows: log-spaced bands from ~170 Hz up
+        const arrLo = Math.max(2, Math.floor(L * 0.008)), arrHi = L * 0.86, ratio = arrHi / arrLo;
+        for (let i = 0; i < NA; i++) {
+          const x0 = Math.floor(arrLo * Math.pow(ratio, i / NA));
+          const x1 = Math.max(x0 + 1, Math.floor(arrLo * Math.pow(ratio, (i + 1) / NA)));
+          let s = 0;
+          for (let j = x0; j < x1; j++) s += d[j];
+          eco.bands[i] = s / (x1 - x0) / 255;
+        }
+        // spectral flux: whole spectrum (onsets) and low band only (kick)
+        if (!eco.prev || eco.prev.length !== L) eco.prev = new Float32Array(L);
+        const kickCut = Math.max(4, Math.floor(L * 0.02));
+        let flux = 0, lowFlux = 0;
+        for (let j = 0; j < L; j++) {
+          const df = d[j] - eco.prev[j];
+          if (df > 0) { flux += df; if (j < kickCut) lowFlux += df; }
+          eco.prev[j] = d[j];
+        }
+        flux /= L; lowFlux /= kickCut;
+        const thr = (h, k) => {
+          let m = 0; for (let q = 0; q < h.length; q++) m += h[q]; m /= h.length;
+          let v = 0; for (let q = 0; q < h.length; q++) v += (h[q] - m) * (h[q] - m); v /= h.length;
+          return m + k * Math.sqrt(v);
+        };
+        const fThr = thr(eco.fluxHist, 1.4), kThr = thr(eco.kickHist, 1.3);
+        eco.fluxHist[eco.hi % 43] = flux; eco.kickHist[eco.hi % 43] = lowFlux; eco.hi++;
+        const isOnset = flux > fThr && flux > 0.5;
+        const isKick = lowFlux > kThr && lowFlux > 0.8;
+        if (isOnset) eco.beatEnv = ECO.dynTrans;
+        eco.beatEnv *= Math.pow(Math.max(0.5, 1 - ECO.dynRel * 0.6), fps * 60);
+        if (isKick) {
+          eco.kickEnv = ECO.dynTrans; eco.kickEcho = 0.13; eco.echoOn = true;
+          eco.kickStrength = Math.max(0.6, Math.min(1.8, lowFlux / Math.max(0.5, kThr)));
+          const imp = 2.4 * eco.kickStrength * ECO.kickSpin * ECO.sens * 0.55;
+          eco.kv.x += (Math.random() - 0.5) * imp * 0.35;
+          eco.kv.y += (Math.random() - 0.5) * imp;
+          eco.kv.z += (Math.random() - 0.5) * imp * 0.8;
+        }
+        if (eco.echoOn) {
+          eco.kickEcho -= dt;
+          if (eco.kickEcho <= 0) { eco.kickEnv = Math.max(eco.kickEnv, ECO.dynTrans * 0.5); eco.echoOn = false; }
+        }
+        eco.kickEnv *= Math.exp(-dt * 7.5);
+        eco.kv.x *= Math.exp(-dt * 3.3); eco.kv.y *= Math.exp(-dt * 3.3); eco.kv.z *= Math.exp(-dt * 3.3);
+      }
+      function ecoIdle(dt) {
+        eco.kickEnv *= Math.exp(-dt * 7.5); eco.beatEnv *= Math.exp(-dt * 6);
+        eco.sub *= 0.9; eco.low *= 0.9; eco.bass *= 0.9; eco.mid *= 0.9; eco.air *= 0.9; eco.energy *= 0.9;
+        for (let i = 0; i < NA; i++) eco.bands[i] *= 0.88;
+        const k = Math.exp(-dt * 3.3); eco.kv.x *= k; eco.kv.y *= k; eco.kv.z *= k;
+      }
+      let rotZ = 0;
+      let smoothHigh = 0;
+      const livePill = root.querySelector('[data-chaos-live]');
+      const liveLabel = root.querySelector('[data-chaos-live-label]');
+      if (audioReactive && livePill) {
+        window.addEventListener('chaosphere-audio-state', (ev) => {
+          const detail = ev.detail || {};
+          livePill.hidden = !detail.playing;
+          if (liveLabel && detail.title) {
+            liveLabel.textContent = `${isPt ? 'AO VIVO' : 'LIVE'} · ${detail.title}`;
+          }
+        });
+      }
+
+      function renderFrame(ts) {
+        if (!root.offsetParent) return;
+        const rect = root.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const targetW = Math.round(rect.width * Math.min(window.devicePixelRatio || 1, 1.5));
+        const targetH = Math.round(rect.height * Math.min(window.devicePixelRatio || 1, 1.5));
+        if (Math.abs(canvas.width - targetW) > 2 || Math.abs(canvas.height - targetH) > 2) {
+          resize();
+        }
+
+        // Live Web Audio spectrum from the gautr.wav player (ECLIPTIC response)
+        const dt = eco.lastTs ? Math.min(0.05, Math.max(0.001, (ts - eco.lastTs) / 1000)) : 0.03;
+        eco.lastTs = ts;
+        const bridge = audioReactive ? window.__chaosphereAudio : null;
+        const spec = bridge && bridge.active ? bridge.getSpectrum() : null;
+        if (spec && !reduceMotion) ecoUpdate(spec, dt); else ecoIdle(dt);
+        const live = !!spec && !reduceMotion;
+        smoothHigh += (eco.air - smoothHigh) * 0.3;
+
+        // Rotation: gentle idle spin + energy-driven spin + kick "disorientation" impulses
+        const targetSpin = 0.0042 + (live ? eco.energy * ECO.sens * 0.016 : 0);
+        if (!reduceMotion && !dragging) {
+          rotY += velY + eco.kv.y * dt;
+          rotX += velX + eco.kv.x * dt;
+          rotZ += eco.kv.z * dt;
+          velY += (targetSpin - velY) * 0.06;
+          velX *= 0.92;
+        }
+        rotZ *= 0.985;
+        sphereGrp.rotation.y = rotY;
+        sphereGrp.rotation.x = rotX;
+        sphereGrp.rotation.z = rotZ;
+
+        // Sphere: heartbeat (kick) + sustained body, on a slightly underdamped spring
+        let sTarget = 1;
+        if (live) {
+          const heartbeat = eco.kickEnv * 0.16 + eco.beatEnv * 0.05;
+          const sustain = eco.sub * 0.09 + eco.low * 0.06 + eco.bass * 0.07;
+          let drive = (heartbeat + sustain) * ECO.sens * ECO.sph;
+          drive = drive / (1 + drive * 0.6);
+          sTarget += drive;
+        }
+        const acc = 230 * (sTarget - eco.sphPos) - 15 * eco.sphVel;
+        eco.sphVel += acc * dt; eco.sphPos += eco.sphVel * dt;
+        coreMesh.scale.setScalar(eco.sphPos);
+
+        // Chrome glint follows the highs
+        const baseEnv = isDark ? 1.9 : 1.55;
+        sphereMat.envMapIntensity = baseEnv + smoothHigh * 0.9 + eco.beatEnv * 0.25;
+        arrowMat.envMapIntensity = (isDark ? 1.95 : 1.65) + smoothHigh * 1.0 + eco.beatEnv * 0.3;
+
+        // Camera shake on strong beats (ECLIPTIC shakeAmt)
+        const shake = live ? eco.beatEnv * 0.05 * ECO.shake : 0;
+        camera.position.x = (Math.random() - 0.5) * shake;
+        camera.position.y = (Math.random() - 0.5) * shake;
+
+        // Arrows: one spectral band each + vortex wave + kick punch, fast attack / slow release
+        const t = ts * 0.001;
+        const MAXLEN = 2.05;
+        arrows.forEach((a, idx) => {
+          let mul;
+          if (live) {
+            const vortex = 1 + 0.55 * Math.sin(t * 2.2 - idx * ((Math.PI * 4) / NA)) * eco.energy * ECO.sens * 1.6;
+            const af = eco.bands[idx] * ECO.sens * 1.4 * ECO.arrSens;
+            const punch = eco.kickEnv * ECO.sens * ECO.arrSens * 0.3;
+            mul = a.baseMul * vortex * (0.6 + af + punch);
+          } else {
+            const idleWave = reduceMotion ? 0 : Math.sin(t * 2.1 + a.phase) * 0.14;
+            mul = a.baseMul + idleWave;
+          }
+          const tgt = Math.min(MAXLEN, Math.max(0.2, BASE_LEN * mul));
+          const cur = a.len === undefined ? BASE_LEN * a.baseMul : a.len;
+          a.len = cur + (tgt - cur) * Math.min(1, dt * (tgt > cur ? 24 : 8));
+          const thick = arrowW * (1 + (live ? eco.kickEnv * 0.1 : 0));
+          a.shaft.scale.set(thick, a.len, thick);
+          a.head.scale.set(thick, 1 + smoothHigh * 0.14, thick);
+          a.head.position.y = a.len;
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      resize();
+      renderFrame(performance.now());
+
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => {
+          if (resize()) renderFrame(performance.now());
+        });
+        ro.observe(root);
+      }
+
+      function loop(ts) {
+        if (!document.hidden && inView && root.offsetParent && ts - lastFrame > 28) {
+          lastFrame = ts;
+          renderFrame(ts);
+        }
+        requestAnimationFrame(loop);
+      }
+      if (!reduceMotion) requestAnimationFrame(loop);
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? false;
+        if (inView && root.offsetParent) {
+          if (!started) bootThree();
+          else if (triggerResize) triggerResize();
+        }
+      },
+      { threshold: 0.02 },
+    );
+    io.observe(root);
+
+    window.addEventListener('chaosphere-visible', () => {
+      inView = true;
+      if (!started) bootThree();
+      else if (triggerResize) triggerResize();
+    });
+
+    // If already visible right away (e.g. /work/chaosphere/ or /sound/)
+    requestAnimationFrame(() => {
+      const rect = root.getBoundingClientRect();
+      if (root.offsetParent && rect.width > 0 && rect.top < window.innerHeight + 120) {
+        inView = true;
+        bootThree();
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  size?: 'md' | 'lg';
+  className?: string;
+}
+
+const { size = 'md', className = '' } = Astro.props;
+---
+<div
+  class={`gusthx-orb gusthx-orb--${size} ${className}`.trim()}
+  data-gusthx-orb
+  aria-hidden="true"
+>
+  <span class="gusthx-orb-halo"></span>
+  <span class="gusthx-orb-shell">
+    <span class="gusthx-orb-swirl gusthx-orb-swirl--a"></span>
+    <span class="gusthx-orb-swirl gusthx-orb-swirl--b"></span>
+    <span class="gusthx-orb-spec"></span>
+  </span>
+</div>

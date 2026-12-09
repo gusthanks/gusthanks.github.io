@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChaosphereLight from './ChaosphereLight.astro';
+import { SITE, TIMELINE, prefixPath, t, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+const title = isPt ? `Sobre | ${SITE.name}` : `About | ${SITE.name}`;
+const description = isPt
+  ? 'Trajetória desde 2016: da sala de aula na Wizard e direção criativa até frota de agentes em Linux e software aberto.'
+  : 'Career story since 2016: starting in English teaching at Wizard by Pearson and brand design through governed Linux AI operations and open-source software.';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={isPt ? '/pt/about/' : '/about/'}
+  enPath="/about/"
+  ptPath="/pt/about/"
+>
+  <div class="wrap">
+    <section class="page-hero hero-top hero-top--portrait">
+      <div>
+        <h1 class="h1-editorial">
+          {isPt
+            ? 'Dou aula de inglês e trabalho com design desde 2016.'
+            : 'I\'ve taught English and worked in design since 2016.'}
+        </h1>
+        <p class="lead-copy">
+          {isPt
+            ? 'Sou Gustavo Costa. Comecei dando aula na Wizard e criando campanhas para as escolas onde trabalhava. Continuo dando aula. No design, passei das campanhas para marcas, livros e sites. Hoje também dirijo projetos de software e times de agentes de IA.'
+            : 'I\'m Gustavo Costa. I started out teaching at Wizard and designing campaigns for the schools where I worked. I still teach. My design work grew from school campaigns into brands, books, and websites. Today I also lead software projects and AI agent teams.'}
+        </p>
+        <p class="lead-copy">
+          {isPt
+            ? 'Começo pelas referências. Desenho como o projeto vai funcionar e escrevo o que os agentes precisam saber antes de construir. Eles escrevem o código. Eu testo o que fizeram, peço ajustes e decido o que pode ir ao ar.'
+            : 'I start by collecting references. I design how the project should work and write down what the agents need before they build. They write the code. I test their work, ask for changes, and decide what goes live.'}
+        </p>
+      </div>
+      <figure class="hero-portrait hero-portrait--clean">
+        <img
+          src="/assets/gus-portrait.webp"
+          alt={isPt ? 'Gustavo Costa sorrindo numa mesa de café em São Paulo' : 'Gustavo Costa smiling at a café table in São Paulo'}
+          width="900"
+          height="1202"
+          fetchpriority="high"
+        />
+      </figure>
+    </section>
+
+    <section class="page-section">
+      <div class="section-header section-header--arrow">
+        <h2 class="h2-editorial">{isPt ? 'Minha trajetória' : 'My path so far'}</h2>
+        <span class="section-arrow-rule" aria-hidden="true"></span>
+        <span class="section-arrow-kicker">{isPt ? 'Desde 2016' : 'Since 2016'}</span>
+      </div>
+
+      <div class="timeline">
+        {TIMELINE.map((item) => (
+          <article class="timeline-item">
+            <div class="timeline-copy">
+              <div class="timeline-year">{t(item.year, lang)}</div>
+              <h3>{t(item.title, lang)}</h3>
+              <p>{t(item.body, lang)}</p>
+            </div>
+            {item.img && (
+              <figure class="timeline-thumb">
+                <img
+                  src={item.img}
+                  alt={t(item.imgAlt, lang)}
+                  loading="lazy"
+                />
+              </figure>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="page-section" style="border-top:1px solid var(--border-subtle);">
+      <div class="breadth-grid">
+        {isPt ? (
+          <article class="studio-card">
+            <div class="studio-card-body">
+              <h3>Inglês particular sob medida</h3>
+              <p>
+                Dou aulas particulares de inglês pra quem quer conversar com mais segurança no dia a dia, em entrevistas ou no trabalho.
+              </p>
+              <div class="studio-card-foot studio-card-foot--cta">
+                <span>Online e individual</span>
+                <a class="btn btn-sun btn-sm" href="/aulas/">Ver como são as aulas</a>
+              </div>
+            </div>
+          </article>
+        ) : (
+          <article class="studio-card">
+            <div class="studio-card-body">
+              <h3>Teaching and academic coordination</h3>
+              <p>
+                In academic coordination, I&nbsp;helped teachers get comfortable with new classroom tools. I&nbsp;ran hands-on sessions and made short guides they could keep using on their own.
+              </p>
+              <div class="studio-card-foot studio-card-foot--cta">
+                <a class="btn btn-sun btn-sm" href="/work/school-enablement/">Read the academic coordination case</a>
+              </div>
+            </div>
+          </article>
+        )}
+
+        <article class="studio-card about-sound-card">
+          <div class="studio-card-body">
+            <div class="about-sound-top">
+              <div class="about-sound-orb">
+                <ChaosphereLight lang={lang} id="aboutChaosphere" height={150} theme="dark" />
+              </div>
+              <div class="about-sound-copy">
+                <h3>Chaosphere &amp; gautr.wav</h3>
+                <p>
+                  {isPt
+                    ? 'Faço beats como gautr.wav. Na Chaosphere, uso a\u00A0música pra dar movimento às formas em 3D.'
+                    : 'I\u00A0make beats as gautr.wav. With Chaosphere, I\u00A0use the music to set 3D shapes in motion.'}
+                </p>
+              </div>
+            </div>
+            <div class="studio-card-foot studio-card-foot--cta">
+              <span>FL Studio, Ableton Live 12, Chaosphere</span>
+              <a class="btn btn-sun btn-sm" href={prefixPath('/sound/', lang)}>{isPt ? 'Ver meus projetos de som' : 'Explore my sound projects'}</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

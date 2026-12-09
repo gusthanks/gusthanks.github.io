@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #0b0b0a;
+      color: #f5f2eb;
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+    }
+    .card {
+      width: 1200px;
+      height: 630px;
+      display: grid;
+      grid-template-rows: 1fr 220px 26px;
+      padding: 52px 60px 0;
+      position: relative;
+    }
+    .top {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 28px;
+    }
+    .kicker {
+      font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f7d117;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kicker span.muted { color: #b8b2a6; }
+    h1 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 62px;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 18px 0 12px;
+      color: #f5f2eb;
+      max-width: 980px;
+    }
+    p {
+      margin: 0;
+      font-size: 19px;
+      color: #b8b2a6;
+      max-width: 1080px;
+    }
+    .art-strip {
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+      border: 1px solid #2c2b26;
+      border-bottom: 0;
+      position: relative;
+    }
+    .art-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 0 -60px;
+    }
+    .t1 { background: #1143df; }
+    .t2 { background: #1bc468; }
+    .t3 { background: #641fd1; }
+    .t4 { background: #b8175a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <div class="kicker">
+        <span>Gustavo Costa (@gusthx) · Creative Technologist &amp; AI Systems</span>
+        <span class="muted">gusthanks.github.io</span>
+      </div>
+      <div>
+        <h1>I design systems and direct AI agents to ship real work.</h1>
+        <p>Governed multi-agent ops · Native Linux software (Canto &amp; Omarchy) · Storefront UX · 3D &amp; Brand</p>
+      </div>
+    </div>
+    <div class="art-strip">
+      <img src="assets/hero-header.webp" alt="" />
+    </div>
+    <div class="tabs">
+      <div class="t1"></div>
+      <div class="t2"></div>
+      <div class="t3"></div>
+      <div class="t4"></div>
+    </div>
+  </div>
+</body>
+</html>

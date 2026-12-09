@@ -1,0 +1,59 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const label =
+  lang === 'pt'
+    ? 'Animar o logo da KINOKIDS virando o tucano Kino'
+    : 'Animate KINOKIDS logo into Kino the toucan';
+const hint = lang === 'pt' ? 'Passe o mouse ou toque' : 'Hover or tap';
+---
+
+<button
+  type="button"
+  class="kino-logo-trigger"
+  data-kino-logo
+  aria-label={label}
+  aria-pressed="false"
+  title={hint}
+>
+  <svg
+    class="kino-logo-svg"
+    viewBox="-24 -24 248 248"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <g class="kino-q kino-q--blue">
+      <path d="M 0 0 L 100 0 A 100 100 0 0 1 0 100 Z" fill="#36A9E1" />
+    </g>
+    <g class="kino-q kino-q--red">
+      <path d="M 200 0 L 200 100 A 100 100 0 0 1 100 0 Z" fill="#E30B17" />
+    </g>
+    <g class="kino-q kino-q--green">
+      <path d="M 0 200 L 0 100 A 100 100 0 0 1 100 200 Z" fill="#95C11F" />
+    </g>
+    <g class="kino-q kino-q--yellow">
+      <path d="M 200 200 L 100 200 A 100 100 0 0 1 200 100 Z" fill="#FFD22C" />
+    </g>
+    <circle class="kino-eye-ring" cx="58.6" cy="58.6" r="27.3" fill="#FFFFFF" />
+    <circle class="kino-eye-pupil" cx="100" cy="100" r="19" fill="#111111" />
+  </svg>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-kino-logo]').forEach((btn) => {
+    if (btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+
+    btn.addEventListener('click', () => {
+      const next = !btn.classList.contains('is-toucan');
+      btn.classList.toggle('is-toucan', next);
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+    });
+  });
+</script>

@@ -1,0 +1,417 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FleetDiagram from './FleetDiagram.astro';
+import ChaosphereLight from './ChaosphereLight.astro';
+import DeviceMockup from './DeviceMockup.astro';
+import ToolChips from './ToolChips.astro';
+import { CASE_STUDIES, SITE, prefixPath, t, type CaseStudy, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  study: CaseStudy;
+}
+
+const { lang, study } = Astro.props;
+const isPt = lang === 'pt';
+const title = `${t(study.title, lang)} | ${SITE.name}`;
+const description = t(study.outcome, lang);
+const enPath = `/work/${study.slug}/`;
+const ptPath = `/pt/work/${study.slug}/`;
+const currentPath = isPt ? ptPath : enPath;
+const links = study.links.filter((link) => !link.ptOnly || isPt);
+
+const idx = CASE_STUDIES.findIndex((c) => c.slug === study.slug);
+const prevStudy = CASE_STUDIES[(idx - 1 + CASE_STUDIES.length) % CASE_STUDIES.length];
+const nextStudy = CASE_STUDIES[(idx + 1) % CASE_STUDIES.length];
+
+const caseIcons: Record<string, { src: string; darkBadge?: boolean }> = {
+  'ai-operations-team': { src: '/assets/icons/prisma.webp' },
+  kinokids: { src: '/assets/icons/kinokids-logo.svg' },
+  'canto-omarchy': { src: '/assets/icons/canto.webp' },
+  chaosphere: { src: '/assets/icons/chaosphere.webp', darkBadge: true },
+  'will-tintas-website': { src: '/assets/icons/will-web.webp' },
+  e4y2: { src: '/assets/icons/e4y2.webp' },
+  'school-enablement': { src: '/assets/icons/academic-coordination.webp' },
+  'etp-thumbnails': { src: '/assets/icons/etp.webp' },
+};
+const prevCaseIcon = caseIcons[prevStudy.slug];
+const nextCaseIcon = caseIcons[nextStudy.slug];
+
+const deviceMockups: Record<
+  string,
+  { mobileSrc?: string; mobileAlt?: { en: string; pt: string }; mobileTheme?: 'light' | 'dark' }
+> = {
+  'will-tintas-website': {
+    mobileSrc: '/assets/will-site-mobile.webp',
+    mobileTheme: 'light',
+    mobileAlt: {
+      en: 'Will Tintas e Texturas mobile colors catalog with search, comparator button, and WhatsApp shortcut',
+      pt: 'Catálogo de cores da Will Tintas e Texturas no celular com busca, comparador e atalho pro WhatsApp',
+    },
+  },
+  kinokids: {},
+  e4y2: {
+    mobileSrc: '/assets/e4y2-site-mobile.webp',
+    mobileTheme: 'dark',
+    mobileAlt: {
+      en: 'E4Y2 public admissions website mobile view with CTA and online anamnesis shortcut',
+      pt: 'Versão mobile do site da E4Y2 com chamada para aula experimental e anamnese online',
+    },
+  },
+};
+const mockupConfig = deviceMockups[study.slug];
+
+const etpChannelThumbs = study.slug === 'etp-thumbnails' ? [
+  { src: '/assets/etp-thumbs/01.webp', title: 'Divórcio em 12x?' },
+  { src: '/assets/etp-thumbs/02.webp', title: 'Maquiagem tóxica? Chumbo revelado' },
+  { src: '/assets/etp-thumbs/03.webp', title: 'O maior erro' },
+  { src: '/assets/etp-thumbs/04.webp', title: 'Lucro ou pessoas?' },
+  { src: '/assets/etp-thumbs/05.webp', title: 'Segredo das +40' },
+  { src: '/assets/etp-thumbs/06.webp', title: 'Geração Z me ensinou' },
+  { src: '/assets/etp-thumbs/07.webp', title: 'Alface é pior!? O erro da dieta' },
+  { src: '/assets/etp-thumbs/08.webp', title: 'Botox jogado fora!' },
+  { src: '/assets/etp-thumbs/09.webp', title: 'O inimigo no quarto? O peso do silêncio' },
+  { src: '/assets/etp-thumbs/10.webp', title: 'Faca ou agulha?' },
+  { src: '/assets/etp-thumbs/11.webp', title: 'Perigo oculto: Mounjaro' },
+  { src: '/assets/etp-thumbs/12.webp', title: 'Ômega 3 em jejum? Dinheiro jogado fora' },
+  { src: '/assets/etp-thumbs/13.webp', title: 'Agenda cheia, carteira vazia' },
+  { src: '/assets/etp-thumbs/14.webp', title: 'Qual é pura? Creatina' },
+  { src: '/assets/etp-thumbs/15.webp', title: 'Hidratante veneno? Fórmula revelada' },
+  { src: '/assets/etp-thumbs/16.webp', title: 'O último socorro: a voz que salva uma vida' },
+  { src: '/assets/etp-thumbs/17.webp', title: 'Azeite é remédio? Segredo revelado' },
+  { src: '/assets/etp-thumbs/18.webp', title: 'Vai explodir!? Perigo ao prender' },
+] : [];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={currentPath}
+  enPath={enPath}
+  ptPath={ptPath}
+>
+  <div class="wrap">
+    <section class="page-hero">
+      <h1 class="h1-editorial">{t(study.title, lang)}</h1>
+      <p class="lead-copy">{t(study.outcome, lang)}</p>
+      <p class="meta-line" style="margin-top:16px;">{t(study.meta, lang)}</p>
+      <div class="btn-row">
+        {study.showFleetDiagram ? (
+          <a class="btn btn-sun" href="#at-a-glance">
+            {isPt ? 'Como o time funciona' : 'How the team works'}
+          </a>
+        ) : links.map((lk, i) => (
+          <a
+            class={`btn ${i === 0 ? 'btn-sun' : 'btn-outline'}`}
+            href={lk.external ? lk.href : prefixPath(lk.href, lang)}
+            target={lk.external ? '_blank' : undefined}
+            rel={lk.external ? 'noreferrer' : undefined}
+          >
+            {t(lk.label, lang)}{lk.external ? ' ↗' : ''}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <div class="case-layout">
+      <aside class="case-toc" aria-label={isPt ? 'Seções deste case' : 'Case study sections'}>
+        <div class="case-toc-title">{isPt ? 'Neste case' : 'On this page'}</div>
+        <a href="#at-a-glance">{isPt ? 'Em resumo' : 'At a glance'}</a>
+        <a href="#problem">{isPt ? 'O desafio' : 'The problem'}</a>
+        <a href="#approach">{isPt ? 'Como resolvi' : 'Approach & decisions'}</a>
+        <a href="#results">{isPt ? 'Resultados' : 'Results'}</a>
+        {study.lessons && study.lessons.length > 0 && <a href="#lessons">{isPt ? 'O que deu errado' : 'What went wrong'}</a>}
+        <a href="#governance">{isPt ? 'Decisões do projeto' : 'Project decisions'}</a>
+        <a href="#stack">{isPt ? 'Ferramentas' : 'Stack'}</a>
+      </aside>
+
+      <article class="case-prose">
+        {!study.showFleetDiagram && (study.showChaosphereLight ? (
+          <div class="media-card" style="margin-bottom:32px; border-color:var(--border-strong);">
+            <ChaosphereLight lang={lang} id="caseChaosphere" height={420} />
+          </div>
+        ) : study.slug === 'etp-thumbnails' ? (
+          <section class="yt-sim" aria-label={isPt ? 'Prévia das capas no formato de canal do YouTube' : 'YouTube channel grid preview of thumbnails'}>
+            <div class="yt-sim-bar">
+              <div class="yt-sim-brand">
+                <svg width="24" height="17" viewBox="0 0 128 88" aria-hidden="true">
+                  <rect x="0" y="0" width="128" height="88" rx="22" fill="#FF0033" />
+                  <polygon points="50,24 50,64 86,44" fill="#FFFFFF" />
+                </svg>
+                <span class="yt-sim-handle">@elastempoderpodcast</span>
+              </div>
+              <a
+                class="yt-sim-link"
+                href="https://www.youtube.com/@elastempoderpodcast"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {isPt ? 'Ver canal no YouTube ↗' : 'Open YouTube channel ↗'}
+              </a>
+            </div>
+            <div class="yt-sim-grid">
+              {etpChannelThumbs.map((item, ti) => (
+                <button
+                  type="button"
+                  class="yt-sim-thumb is-zoomable"
+                  data-zoom-src={item.src}
+                  data-zoom-thumb={item.src}
+                  data-zoom-title={item.title}
+                  data-zoom-sub={isPt ? 'Capa editorial feita no fluxo Photoshop + IA' : 'Editorial cover built in the Photoshop + AI workflow'}
+                  data-zoom-meta="ETP Podcast · YouTube"
+                  data-gallery-group="etp-channel"
+                  aria-label={`${item.title} (${isPt ? 'ampliar' : 'expand'})`}
+                >
+                  <img
+                    src={item.src}
+                    width="640"
+                    height="360"
+                    alt={item.title}
+                    loading={ti < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : mockupConfig ? (
+          <DeviceMockup
+            lang={lang}
+            desktopSrc={study.heroImg}
+            desktopAlt={t(study.heroAlt, lang)}
+            mobileSrc={mockupConfig.mobileSrc}
+            mobileAlt={mockupConfig.mobileAlt ? t(mockupConfig.mobileAlt, lang) : undefined}
+            mobileTheme={mockupConfig.mobileTheme}
+            title={t(study.title, lang)}
+            meta={t(study.meta, lang)}
+            caption={t(study.heroAlt, lang)}
+          />
+        ) : (
+          <figure class="case-figure" style="margin-bottom:32px;">
+            <img
+              src={study.heroImg}
+              alt={t(study.heroAlt, lang)}
+              class="is-zoomable"
+              data-zoom-src={study.heroImg}
+              data-zoom-title={t(study.title, lang)}
+              data-zoom-sub={t(study.heroAlt, lang)}
+              data-zoom-meta={t(study.meta, lang)}
+            />
+            <figcaption>{t(study.heroAlt, lang)}</figcaption>
+          </figure>
+        ))}
+
+        <section class="glance-box" id="at-a-glance">
+          <div class="glance-row">
+            <strong>{isPt ? 'Desafio' : 'Problem'}</strong>
+            <div>{t(study.glance.problem, lang)}</div>
+          </div>
+          <div class="glance-row">
+            <strong>{isPt ? 'Meu papel' : 'My role'}</strong>
+            <div>{t(study.glance.role, lang)}</div>
+          </div>
+          <div class="glance-row">
+            <strong>{isPt ? 'O que entreguei' : 'What I built'}</strong>
+            <div>{t(study.glance.built, lang)}</div>
+          </div>
+          <div class="glance-row">
+            <strong>{isPt ? 'Resultado' : 'Result'}</strong>
+            <div>{t(study.glance.result, lang)}</div>
+          </div>
+        </section>
+
+        {study.showFleetDiagram && (
+          <div class="media-card" style="margin-bottom:32px; border-color:var(--border-strong);">
+            <FleetDiagram lang={lang} />
+          </div>
+        )}
+
+        <h2 id="problem">{isPt ? 'O desafio' : 'The problem'}</h2>
+        {study.problem.map((p) => <p>{t(p, lang)}</p>)}
+
+        <h2 id="approach">{isPt ? 'Como resolvi' : 'Approach & key decisions'}</h2>
+        {study.approach.map((item) => (
+          <div style="margin-bottom:24px;">
+            <h3 style="font-size:18px; margin:0 0 8px; color:var(--ink-primary);">{t(item.title, lang)}</h3>
+            <p>{t(item.text, lang)}</p>
+          </div>
+        ))}
+
+        {study.gallery.length > 0 && (
+          <div class="case-gallery">
+            {study.gallery.map((g, gi) => {
+              const isPrismaHolo = g.src === '/assets/prisma-card-2k.webp';
+              return (
+                <figure class={`case-figure${g.layout === 'wide' ? ' case-figure--wide' : ''}${g.layout === 'contain' ? ' case-figure--contain' : ''}${isPrismaHolo ? ' case-figure--holo' : ''}`}>
+                  {isPrismaHolo ? (
+                    <div class="holo-stage-inline">
+                      <div
+                        class="holo-card is-zoomable"
+                        data-holo-card
+                        data-zoom-src="/assets/prisma-card-2k-foil.webp"
+                        data-zoom-title={t(study.title, lang)}
+                        data-zoom-sub={t(g.caption, lang)}
+                        data-zoom-meta={t(study.meta, lang)}
+                        role="button"
+                        tabindex="0"
+                        aria-label={t(g.alt, lang)}
+                      >
+                        <img
+                          src="/assets/prisma-card-2k-foil.webp"
+                          alt={t(g.alt, lang)}
+                          width="912"
+                          height="1277"
+                          class="prisma-card-img"
+                          loading="lazy"
+                        />
+                        <span class="holo-foil" aria-hidden="true"></span>
+                        <span class="holo-glare" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                  ) : (
+                    <img
+                      src={g.src}
+                      alt={t(g.alt, lang)}
+                      loading="lazy"
+                      class="is-zoomable"
+                      data-zoom-src={g.src}
+                      data-zoom-title={t(study.title, lang)}
+                      data-zoom-sub={t(g.caption, lang)}
+                      data-zoom-meta={t(study.meta, lang)}
+                    />
+                  )}
+                  <figcaption>
+                    <span class="case-fig-num">{String(gi + 1).padStart(2, '0')} / {String(study.gallery.length).padStart(2, '0')}</span>
+                    <span>{t(g.caption, lang)}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        )}
+
+        {study.teamPieces && (
+          <div class="team-pieces">
+            <h3 id="team-pieces-title" class="team-pieces-title">{t(study.teamPieces.title, lang)}</h3>
+            <p>{t(study.teamPieces.intro, lang)}</p>
+            <div class="team-pieces-row">
+              {study.teamPieces.items.map((piece, i, all) => {
+                // Phones show two pieces per line: each one takes the share of the
+                // line that keeps both images the same height.
+                const ar = piece.width / piece.height;
+                const mate = all[i % 2 === 0 ? i + 1 : i - 1];
+                const share = mate ? ar / (ar + mate.width / mate.height) : 1;
+                return (
+                <figure class="case-figure team-piece" style={`--ar:${ar.toFixed(4)};--share:${share.toFixed(4)}`}>
+                  <img
+                    src={piece.src}
+                    alt={t(piece.alt, lang)}
+                    width={piece.width}
+                    height={piece.height}
+                    loading="lazy"
+                    class="is-zoomable"
+                    data-zoom-src={piece.src}
+                    data-zoom-title={t(piece.label, lang)}
+                    data-zoom-sub={t(piece.credit, lang)}
+                    data-zoom-meta={t(study.meta, lang)}
+                  />
+                  <figcaption>
+                    <span class="team-piece-label">{t(piece.label, lang)}</span>
+                    <span class="team-piece-date">{t(piece.date, lang)}</span>
+                    <span>{t(piece.credit, lang)}</span>
+                    {piece.href && (
+                      <a class="team-piece-link" href={piece.href} target="_blank" rel="noreferrer">
+                        {isPt ? 'Ver o post' : 'See the post'} ↗
+                      </a>
+                    )}
+                  </figcaption>
+                </figure>
+                );
+              })}
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-outline" href={study.teamPieces.link.href} target="_blank" rel="noreferrer">
+                {t(study.teamPieces.link.label, lang)} ↗
+              </a>
+            </div>
+          </div>
+        )}
+
+        <h2 id="results">{isPt ? 'Resultados' : 'Results'}</h2>
+        <ul>
+          {study.results.map((r) => <li>{t(r, lang)}</li>)}
+        </ul>
+
+        {study.lessons && study.lessons.length > 0 && (
+          <>
+            <h2 id="lessons">{isPt ? 'O que deu errado e o que eu mudei' : 'What went wrong and what I changed'}</h2>
+            <ul>
+              {study.lessons.map((l) => <li>{t(l, lang)}</li>)}
+            </ul>
+          </>
+        )}
+
+        <h2 id="governance">{isPt ? 'Decisões do projeto' : 'Project decisions'}</h2>
+        <ul>
+          {study.tradeoffs.map((tr) => <li>{t(tr, lang)}</li>)}
+        </ul>
+
+        <h2 id="stack">{isPt ? 'Ferramentas' : 'Tools'}</h2>
+        <ToolChips tools={study.stack} style="margin-top:12px;" />
+
+        {study.showFleetDiagram && (
+          <div class="btn-row">
+            {links.map((link) => (
+              <a
+                class="btn btn-outline"
+                href={link.external ? link.href : prefixPath(link.href, lang)}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noreferrer' : undefined}
+              >
+                {t(link.label, lang)}{link.external ? ' ↗' : ''}
+              </a>
+            ))}
+          </div>
+        )}
+
+        <nav class="project-pager project-pager--case" aria-label={isPt ? 'Navegação entre cases' : 'Case study navigation'}>
+          <div class="pager-grid">
+            <a class="pager-card pager-card--prev" href={prefixPath(`/work/${prevStudy.slug}/`, lang)}>
+              {prevCaseIcon && (
+                <img src={prevCaseIcon.src} alt="" width="44" height="44" loading="lazy" decoding="async" class="pager-icon" />
+              )}
+              <span class="pager-copy">
+                <span class="pager-kicker">← {isPt ? 'Anterior' : 'Previous'}</span>
+                <span class="pager-title">{t(prevStudy.title, lang)}</span>
+              </span>
+            </a>
+
+            <a class="pager-card pager-card--next" href={prefixPath(`/work/${nextStudy.slug}/`, lang)}>
+              <span class="pager-copy">
+                <span class="pager-kicker">{isPt ? 'Próximo' : 'Next'} →</span>
+                <span class="pager-title">{t(nextStudy.title, lang)}</span>
+              </span>
+              {nextCaseIcon && (
+                <img
+                  src={nextCaseIcon.src}
+                  alt=""
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                  decoding="async"
+                  class:list={['pager-icon', nextCaseIcon.darkBadge && 'pager-icon--badge-dark']}
+                />
+              )}
+            </a>
+          </div>
+
+          <div class="pager-all">
+            <a class="btn btn-outline" href={prefixPath('/work/', lang)}>
+              {isPt ? 'Todos os cases' : 'All case studies'}
+            </a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

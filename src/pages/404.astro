@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GusthxOrb from '../components/GusthxOrb.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  lang="en"
+  title={`404 | ${SITE.name}`}
+  description="The page you requested could not be found."
+  currentPath="/404.html"
+  hideLangSwitch={true}
+>
+  <div class="wrap">
+    <section class="nf-stage" id="nfStage">
+      <div class="nf-digits" aria-label="404">
+        <span class="nf-digit" data-nf-mag data-strength="24">4</span>
+        <span class="nf-orb-zero" data-nf-mag data-strength="34">
+          <GusthxOrb size="lg" />
+        </span>
+        <span class="nf-digit" data-nf-mag data-strength="24">4</span>
+      </div>
+
+      <span class="nf-kicker">ERROR 404 · OFF THE MAP</span>
+      <h1 class="h1-editorial nf-title">Page not found.</h1>
+      <p class="lead-copy nf-copy">
+        This URL may have moved or does not exist.
+        <span class="nf-copy-pt">Este endereço pode ter mudado ou não existir mais.</span>
+      </p>
+
+      <div class="btn-row nf-actions">
+        <a class="btn btn-sun" href="/">Home (EN)</a>
+        <a class="btn btn-outline" href="/pt/">Início (PT-BR)</a>
+        <a class="btn btn-outline" href="/work/">Cases / Work</a>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const stage = document.getElementById('nfStage');
+      if (!stage) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const items = Array.from(stage.querySelectorAll('[data-nf-mag]'));
+      if (!items.length) return;
+
+      stage.addEventListener('pointermove', (ev) => {
+        if (ev.pointerType === 'touch') return;
+        const rect = stage.getBoundingClientRect();
+        const nx = ((ev.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((ev.clientY - rect.top) / rect.height - 0.5) * 2;
+
+        items.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          const dx = ev.clientX - cx;
+          const dy = ev.clientY - cy;
+          const dist = Math.hypot(dx, dy);
+          const pull = Math.max(0, 1 - dist / 460);
+          const strength = Number(el.getAttribute('data-strength') || 22);
+          const tx = (dx / Math.max(1, dist)) * pull * strength + nx * 6;
+          const ty = (dy / Math.max(1, dist)) * pull * strength + ny * 5;
+          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+        });
+      });
+
+      stage.addEventListener('pointerleave', () => {
+        items.forEach((el) => {
+          el.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

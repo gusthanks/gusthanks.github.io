@@ -1,0 +1,221 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+
+const coreRoles = isPt
+  ? [
+      { name: 'Índigo', role: 'Loja & Shopify', avatar: '/assets/agents/indigo.webp', tone: 'chip-blue' },
+      { name: 'Cobalto', role: 'Marca & Design', avatar: '/assets/agents/cobalto.webp', tone: 'chip-rose' },
+      { name: 'Carmim', role: 'Copy & Blog', avatar: '/assets/agents/carmim.webp', tone: 'chip-amber' },
+      { name: 'Zarcão', role: 'Manutenção Linux', avatar: '/assets/agents/zarcao.webp', tone: 'chip-violet' },
+    ]
+  : [
+      { name: 'Índigo', role: 'Storefront & Shopify', avatar: '/assets/agents/indigo.webp', tone: 'chip-blue' },
+      { name: 'Cobalto', role: 'Brand & Design', avatar: '/assets/agents/cobalto.webp', tone: 'chip-rose' },
+      { name: 'Carmim', role: 'Copy & Blog', avatar: '/assets/agents/carmim.webp', tone: 'chip-amber' },
+      { name: 'Zarcão', role: 'Linux Fleet Ops', avatar: '/assets/agents/zarcao.webp', tone: 'chip-violet' },
+    ];
+
+const onDemandRoles = isPt
+  ? [
+      { name: 'Gelo', role: 'Revisão OpenAI', avatar: '/assets/agents/gelo.webp', tone: 'chip-green' },
+      { name: 'Turquesa', role: 'Fichas & P&D', avatar: '/assets/agents/turquesa.webp', tone: 'chip-slate' },
+      { name: 'Grafite', role: 'Jurídico & Normas', avatar: '/assets/agents/grafite.webp', tone: 'chip-slate' },
+      { name: 'Verniz', role: 'Sistemas da Loja', avatar: '/assets/agents/verniz.webp', tone: 'chip-slate' },
+      { name: 'Vermelhão', role: 'Vendas', avatar: '/assets/agents/vermelhao.webp', tone: 'chip-slate' },
+      { name: 'Âmbar', role: 'Anúncios', avatar: '/assets/agents/ambar.webp', tone: 'chip-slate' },
+      { name: 'Ocre', role: 'Financeiro', avatar: '/assets/agents/ocre.webp', tone: 'chip-slate' },
+    ]
+  : [
+      { name: 'Gelo', role: 'OpenAI QA', avatar: '/assets/agents/gelo.webp', tone: 'chip-green' },
+      { name: 'Turquesa', role: 'R&D & Data Sheets', avatar: '/assets/agents/turquesa.webp', tone: 'chip-slate' },
+      { name: 'Grafite', role: 'Legal & Compliance', avatar: '/assets/agents/grafite.webp', tone: 'chip-slate' },
+      { name: 'Verniz', role: 'Store Systems', avatar: '/assets/agents/verniz.webp', tone: 'chip-slate' },
+      { name: 'Vermelhão', role: 'Sales', avatar: '/assets/agents/vermelhao.webp', tone: 'chip-slate' },
+      { name: 'Âmbar', role: 'Ads', avatar: '/assets/agents/ambar.webp', tone: 'chip-slate' },
+      { name: 'Ocre', role: 'Finance', avatar: '/assets/agents/ocre.webp', tone: 'chip-slate' },
+    ];
+
+const routines = isPt
+  ? [
+      {
+        head: 'Organizam o trabalho',
+        items: ['Fila do quadro (2 min)', 'Alerta de tarefa parada', 'Resumo diário às 8h10'],
+      },
+      {
+        head: 'Vigiam site e loja',
+        items: ['Pedido e avaliação novos', 'Checagem diária de preço', 'Frase sem prova no site'],
+      },
+      {
+        head: 'Avisam o Gus',
+        items: ['Ronda das 8h (seg a sáb)', 'Posts na hora marcada', 'Stories diários e clima'],
+      },
+      {
+        head: 'Máquina e números',
+        items: ['Backup na nuvem 2x/dia', 'Alerta de disco cheio', 'Painel Paleta e relatório'],
+      },
+    ]
+  : [
+      {
+        head: 'Organize work',
+        items: ['Task queue check (2 min)', 'Stalled task alerts', 'Daily task brief at 08:10'],
+      },
+      {
+        head: 'Watch site & store',
+        items: ['New orders & reviews', 'Daily price monitor', 'Unverified claim scanner'],
+      },
+      {
+        head: 'Notify Gus',
+        items: ['08:00 morning brief', 'Scheduled post publisher', 'Daily stories & weather'],
+      },
+      {
+        head: 'Machine & metrics',
+        items: ['Cloud backup 2x/day', 'Disk space watchdog', 'Paleta metrics & weekly PDF'],
+      },
+    ];
+---
+<div class="fleet-arch" role="region" aria-label={isPt
+  ? 'Arquitetura da frota governada de 12 agentes de IA em Linux com Prisma no centro'
+  : 'Governed 12-agent AI operations architecture on Linux orchestrated by Prisma'}>
+
+  <!-- 1. Three-step control flow -->
+  <div class="fleet-flow">
+    <div class="fleet-node fleet-node--human">
+      <div class="fleet-prisma-head">
+        <img
+          src="/assets/gus-portrait.webp"
+          alt={isPt ? 'Foto de Gustavo Costa' : 'Photo of Gustavo Costa'}
+          width="42"
+          height="42"
+          class="fleet-prisma-avatar fleet-gus-avatar"
+        />
+        <div>
+          <span class="fleet-step">01 · {isPt ? 'DECISÃO HUMANA' : 'HUMAN CONTROL'}</span>
+          <strong>Gus (Telegram &amp; Paleta)</strong>
+        </div>
+      </div>
+      <p>
+        {isPt
+          ? 'Pede, confere e dá o sim em tudo que publica, gasta, apaga ou fala com cliente.'
+          : 'Requests, reviews proof, and signs off on every publish, spend, delete, or customer reply.'}
+      </p>
+    </div>
+
+    <div class="fleet-arrow" aria-hidden="true">→</div>
+
+    <div class="fleet-node fleet-node--prisma">
+      <div class="fleet-prisma-head">
+        <img
+          src="/assets/prisma-avatar.webp"
+          alt={isPt ? 'Avatar oficial do bot Prisma, coordenador do time de IA da Will Tintas e Texturas' : 'Official Prisma bot avatar, AI team coordinator at Will Tintas e Texturas'}
+          width="42"
+          height="42"
+          class="fleet-prisma-avatar"
+        />
+        <div>
+          <span class="fleet-step">02 · HERMES AGENT</span>
+          <strong>Prisma</strong>
+        </div>
+      </div>
+      <p>
+        {isPt
+          ? 'Divide o pedido em tarefas com dono e audita a prova antes de devolver para aprovação.'
+          : 'Breaks requests into owned tasks and verifies evidence before sending anything for sign-off.'}
+      </p>
+    </div>
+
+    <div class="fleet-arrow" aria-hidden="true">→</div>
+
+    <div class="fleet-node fleet-node--board">
+      <span class="fleet-step">03 · {isPt ? 'QUADRO + 7 TRAVAS' : 'BOARD + 7 GUARDS'}</span>
+      <strong>{isPt ? 'SQLite + Histórico' : 'SQLite + Audit Trail'}</strong>
+      <p>
+        {isPt
+          ? 'Cada tarefa tem prova e histórico reversível; publicação e gasto ficam bloqueados no código.'
+          : 'Every task logs reversible diffs; publishing and spending stay fail-closed in code.'}
+      </p>
+    </div>
+  </div>
+
+  <div class="fleet-connector" aria-hidden="true">↓</div>
+
+  <!-- 2. 11 Specialists across 3 AI vendors with real 3D avatars -->
+  <div class="fleet-roster">
+    <div class="fleet-roster-head">
+      <strong>{isPt ? '11 especialistas em 3 fornecedores de IA' : '11 specialists across 3 AI vendors'}</strong>
+      <span>
+        {isPt
+          ? 'Claude executa · OpenAI revisa com olhar de cliente · Google apoia código e pesquisa'
+          : 'Claude executes · OpenAI audits with a customer eye · Google assists code & research'}
+      </span>
+    </div>
+
+    <div class="fleet-tier">
+      <span class="fleet-tier-label">{isPt ? 'Núcleo diário (4)' : 'Daily core (4)'}</span>
+      <div class="fleet-chips-core">
+        {coreRoles.map((agent) => (
+          <span class={`fleet-pill ${agent.tone}`}>
+            <img src={agent.avatar} alt="" width="22" height="22" class="fleet-agent-avatar" loading="lazy" />
+            <span class="fleet-pill-text">
+              <strong class="fleet-agent-name">{agent.name}</strong>
+              <span class="fleet-agent-sep" aria-hidden="true">·</span>
+              <span class="fleet-agent-role">{agent.role}</span>
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="fleet-tier">
+      <span class="fleet-tier-label">{isPt ? 'Sob demanda & QA (7)' : 'On-demand & QA (7)'}</span>
+      <div class="fleet-chips-sub">
+        {onDemandRoles.map((agent) => (
+          <span class={`fleet-pill ${agent.tone}`}>
+            <img src={agent.avatar} alt="" width="22" height="22" class="fleet-agent-avatar" loading="lazy" />
+            <span class="fleet-pill-text">
+              <strong class="fleet-agent-name">{agent.name}</strong>
+              <span class="fleet-agent-sep" aria-hidden="true">·</span>
+              <span class="fleet-agent-role">{agent.role}</span>
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="fleet-connector" aria-hidden="true">↓</div>
+
+  <!-- 3. 41 Deterministic Linux Routines -->
+  <div class="fleet-routines">
+    <div class="fleet-routines-head">
+      <strong>{isPt ? '41 rotinas automáticas no Linux' : '41 automated Linux routines'}</strong>
+      <span>{isPt ? 'Quase todas sem IA externa: rodam dia e noite sem gastar assinatura' : 'Mostly zero-AI: run day and night without burning LLM quota'}</span>
+    </div>
+
+    <div class="fleet-routine-grid">
+      {routines.map((group) => (
+        <div class="fleet-routine-col">
+          <h4>{group.head}</h4>
+          <ul>
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- 4. Single editorial proof line -->
+  <div class="fleet-footnote">
+    {isPt
+      ? '134 dias de operação · 4.687 mudanças gravadas · 5x mais ritmo na Fase 2 (10 → 52 tarefas/dia) · PC Linux de 2012 com 8 GB de RAM'
+      : '134 days running · 4,687 reversible changes logged · 5x faster pace in Phase 2 (10 → 52 tasks/day) · 2012 Linux PC with 8 GB RAM'}
+  </div>
+</div>

@@ -1,0 +1,377 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChaosphereLight from './ChaosphereLight.astro';
+import { SITE, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+const title = isPt ? `Som: gautr.wav | ${SITE.name}` : `Sound: gautr.wav | ${SITE.name}`;
+const description = isPt
+  ? 'Beats instrumentais como gautr.wav e visuais 3D que reagem à música ao vivo com a Chaosphere.'
+  : 'Instrumental beats as gautr.wav and live audio-reactive 3D visuals with Chaosphere.';
+
+const TRACKS = [
+  { num: 1, title: 'projeto nove', duration: '0:50', src: '/assets/audio/01-projeto-nove.mp3' },
+  { num: 2, title: 'AURA', duration: '1:00', src: '/assets/audio/02-aura.mp3' },
+  { num: 3, title: 'lindo e diferente', duration: '1:58', src: '/assets/audio/03-lindo-e-diferente.mp3' },
+  { num: 4, title: 'AAAAHaM', duration: '1:24', src: '/assets/audio/04-aaaaham.mp3' },
+  { num: 5, title: 'elephant green', duration: '1:10', src: '/assets/audio/05-elephant-green.mp3' },
+  { num: 6, title: 'satélite', duration: '1:50', src: '/assets/audio/06-satelite.mp3' },
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={isPt ? '/pt/sound/' : '/sound/'}
+  enPath="/sound/"
+  ptPath="/pt/sound/"
+>
+  <div class="wrap">
+    <h1 class="sr-only">{isPt ? 'Som: Chaosphere e gautr.wav' : 'Sound: Chaosphere and gautr.wav'}</h1>
+
+    <section class="page-section" style="padding-top:36px; border-top:0;">
+      <div class="breadth-grid">
+        <article class="studio-card">
+          <div class="gautr-player" id="gautrPlayer" data-gautr-player>
+            <div class="gautr-player-head">
+              <div class="gautr-cover" aria-hidden="true">
+                <img src="/assets/chaosphere-orb.webp" alt="" width="88" height="88" />
+              </div>
+              <div class="gautr-meta-top">
+                <div class="gautr-meta-titles">
+                  <strong class="gautr-tape-title">prod. @gautr.wav</strong>
+                  <span class="gautr-artist" data-gp-now>{TRACKS[0].title}</span>
+                </div>
+                <span class="gautr-badge">6 beats</span>
+              </div>
+            </div>
+
+            <div class="gautr-transport">
+              <div class="gautr-progress-wrap">
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  value="0"
+                  class="gautr-scrub"
+                  data-gp-scrub
+                  aria-label={isPt ? 'Linha do tempo da faixa' : 'Track progress'}
+                />
+                <div class="gautr-times">
+                  <span data-gp-cur>0:00</span>
+                  <span data-gp-dur>{TRACKS[0].duration}</span>
+                </div>
+              </div>
+
+              <div class="gautr-btns">
+                <button type="button" class="gautr-ctrl" data-gp-prev aria-label={isPt ? 'Faixa anterior' : 'Previous track'}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M11 18V6l-8.5 6L11 18zm.5-6 8.5 6V6l-8.5 6z" />
+                  </svg>
+                </button>
+                <button type="button" class="gautr-ctrl gautr-ctrl--play" data-gp-play aria-label={isPt ? 'Tocar ou pausar' : 'Play or pause'}>
+                  <svg data-gp-icon-play width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                  <svg data-gp-icon-pause width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                    <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                  </svg>
+                </button>
+                <button type="button" class="gautr-ctrl" data-gp-next aria-label={isPt ? 'Próxima faixa' : 'Next track'}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <ol class="gautr-tracklist" role="listbox" aria-label={isPt ? 'Lista de beats de gautr.wav' : 'gautr.wav beat tracklist'}>
+              {TRACKS.map((track, ti) => (
+                <li>
+                  <button
+                    type="button"
+                    class={`gautr-track ${ti === 0 ? 'is-current' : ''}`}
+                    data-gp-track={ti}
+                    data-gp-src={track.src}
+                    data-gp-title={track.title}
+                    data-gp-dur={track.duration}
+                    aria-selected={ti === 0 ? 'true' : 'false'}
+                  >
+                    <span class="gautr-track-num">
+                      <span class="gautr-num-text">{track.num}</span>
+                      <span class="gautr-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                    </span>
+                    <span class="gautr-track-info">
+                      <strong>{track.title}</strong>
+                      <small>gautr.wav</small>
+                    </span>
+                    <span class="gautr-track-dur">{track.duration}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+
+            <audio id="gautrAudio" preload="none" crossorigin="anonymous"></audio>
+          </div>
+
+          <div class="studio-card-body">
+            <h3>gautr.wav</h3>
+            <p>
+              {isPt
+                ? 'É como assino meus beats instrumentais, produzidos no FL Studio e no Ableton Live 12. Seis faixas que misturam texturas eletrônicas e baterias orgânicas, feitas para tocar junto com os visuais da Chaosphere.'
+                : 'The name behind my instrumental beats, produced in FL Studio and Ableton Live 12. Six tracks blending electronic textures and organic drums, built to live alongside Chaosphere’s visuals.'}
+            </p>
+            <div class="studio-card-foot">
+              <span>FL Studio, Ableton Live 12</span>
+              <a href="https://untitled.stream/library/project/2N2tZw0pCSx3WAZjjTAuF" target="_blank" rel="noreferrer">
+                {isPt ? 'Abrir no untitled.stream' : 'Open on untitled.stream'} ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="studio-card">
+          <div class="sound-chaos-wrap">
+            <ChaosphereLight lang={lang} id="soundChaosphere" height={504} audioReactive={true} />
+          </div>
+          <div class="studio-card-body">
+            <h3>Chaosphere</h3>
+            <p>
+              {isPt
+                ? 'Instrumento visual 3D que criei para dar forma ao som. Dê play em qualquer beat ao lado para ver a\u00A0esfera reagir aos graves, médios e agudos em tempo real. Na versão completa, funciona com microfone, MIDI e gravação em vídeo.'
+                : 'A\u00A03D visual instrument I\u00A0built to give sound a\u00A0physical shape. Hit play on any beat to the left to watch it react to bass, mids, and highs in real time. The full app also supports live mic, MIDI, and video capture.'}
+            </p>
+            <div class="studio-card-foot">
+              <span>Three.js, Web Audio, Web MIDI</span>
+              <a href="https://chaosphere.vercel.app" target="_blank" rel="noreferrer">
+                {isPt ? 'Abrir a Chaosphere' : 'Open Chaosphere'} ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section origin-section" aria-labelledby="originTitle">
+      <div class="section-header section-header--arrow">
+        <h2 class="h2-editorial" id="originTitle">{isPt ? 'Por que gautr.wav?' : 'Why gautr.wav?'}</h2>
+      </div>
+      <div class="origin-grid">
+        <div class="origin-copy">
+          <p>
+            {isPt
+              ? 'gautr.wav vem de Gautr, um dos nomes de Odin no nórdico antigo. A raiz é um verbo que quer dizer derramar, então Gautr é \u201Caquele que derrama\u201D.'
+              : 'gautr.wav comes from Gautr, one of Odin\u2019s names in Old Norse. The root is a verb meaning to pour, so Gautr reads as \u201Cthe one who pours\u201D.'}
+          </p>
+          <p>
+            {isPt
+              ? 'Meu próprio nome vem da mesma família: uma das origens propostas para Gustavo é Gautr mais stafr, o cajado ou pilar.'
+              : 'My own name comes from the same family: one proposed origin of Gustavo is Gautr plus stafr, the staff or pillar.'}
+          </p>
+          <a class="origin-link" href="https://gautr-wav.vercel.app/" target="_blank" rel="noreferrer">
+            {isPt ? 'Ler o dossiê completo' : 'Read the full dossier'} ↗
+          </a>
+        </div>
+        <ol class="origin-runes" aria-label={isPt ? 'GAUTR em runas do Futhark Antigo' : 'GAUTR in Elder Futhark runes'}>
+          <li><span class="origin-rune" aria-hidden="true">ᚷ</span><span class="origin-letter">G</span></li>
+          <li><span class="origin-rune" aria-hidden="true">ᚨ</span><span class="origin-letter">A</span></li>
+          <li><span class="origin-rune" aria-hidden="true">ᚢ</span><span class="origin-letter">U</span></li>
+          <li><span class="origin-rune" aria-hidden="true">ᛏ</span><span class="origin-letter">T</span></li>
+          <li><span class="origin-rune" aria-hidden="true">ᚱ</span><span class="origin-letter">R</span></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const root = document.getElementById('gautrPlayer');
+      const audio = document.getElementById('gautrAudio');
+      if (!root || !audio || root.dataset.gpInit === '1') return;
+      root.dataset.gpInit = '1';
+
+      const trackBtns = Array.from(root.querySelectorAll('[data-gp-track]'));
+      const playBtn = root.querySelector('[data-gp-play]');
+      const prevBtn = root.querySelector('[data-gp-prev]');
+      const nextBtn = root.querySelector('[data-gp-next]');
+      const iconPlay = root.querySelector('[data-gp-icon-play]');
+      const iconPause = root.querySelector('[data-gp-icon-pause]');
+      const scrub = root.querySelector('[data-gp-scrub]');
+      const curEl = root.querySelector('[data-gp-cur]');
+      const durEl = root.querySelector('[data-gp-dur]');
+      const nowEl = root.querySelector('[data-gp-now]');
+
+      const tracks = trackBtns.map((btn) => ({
+        btn,
+        src: btn.getAttribute('data-gp-src') || '',
+        title: btn.getAttribute('data-gp-title') || '',
+        dur: btn.getAttribute('data-gp-dur') || '0:00',
+      }));
+      if (!tracks.length) return;
+
+      let current = 0;
+      let loadedSrc = '';
+      let audioCtx = null;
+      let analyser = null;
+      let freqData = null;
+
+      function fmt(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+      }
+
+      function ensureAnalyser() {
+        if (audioCtx) {
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          return;
+        }
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        try {
+          audioCtx = new Ctx();
+          const source = audioCtx.createMediaElementSource(audio);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 2048;
+          analyser.smoothingTimeConstant = 0.5;
+          source.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+        } catch {
+          analyser = null;
+        }
+      }
+
+      // Live FFT bridge read by ChaosphereLight every frame when playing.
+      // Raw spectrum (2048-point FFT, ~21 Hz per bin) so the sphere can find kicks itself.
+      window.__chaosphereAudio = {
+        active: false,
+        getSpectrum() {
+          if (!analyser || !freqData || audio.paused) return null;
+          analyser.getByteFrequencyData(freqData);
+          return { data: freqData, sampleRate: audioCtx.sampleRate };
+        },
+      };
+
+      function syncUI() {
+        const playing = !audio.paused && !audio.ended;
+        root.classList.toggle('is-playing', playing);
+        if (iconPlay) iconPlay.toggleAttribute('hidden', playing);
+        if (iconPause) iconPause.toggleAttribute('hidden', !playing);
+        if (nowEl) nowEl.textContent = tracks[current].title;
+        trackBtns.forEach((b, i) => {
+          const isCur = i === current;
+          b.classList.toggle('is-current', isCur);
+          b.classList.toggle('is-playing', isCur && playing);
+          b.setAttribute('aria-selected', isCur ? 'true' : 'false');
+        });
+        window.__chaosphereAudio.active = playing;
+        window.dispatchEvent(new CustomEvent('chaosphere-audio-state', {
+          detail: { playing, title: tracks[current].title },
+        }));
+      }
+
+      function setScrubPct(val) {
+        if (!scrub) return;
+        scrub.value = String(val);
+        scrub.style.setProperty('--gp-pct', `${(Number(val) / 10).toFixed(2)}%`);
+      }
+
+      function selectTrack(index, autoplay) {
+        current = (index + tracks.length) % tracks.length;
+        const t = tracks[current];
+        if (loadedSrc !== t.src) {
+          audio.src = t.src;
+          loadedSrc = t.src;
+          setScrubPct(0);
+          if (curEl) curEl.textContent = '0:00';
+          if (durEl) durEl.textContent = t.dur;
+        }
+        if (autoplay) {
+          ensureAnalyser();
+          audio.play().then(syncUI).catch(syncUI);
+        } else {
+          syncUI();
+        }
+      }
+
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          if (!loadedSrc) {
+            selectTrack(current, true);
+            return;
+          }
+          if (audio.paused) {
+            ensureAnalyser();
+            audio.play().then(syncUI).catch(syncUI);
+          } else {
+            audio.pause();
+            syncUI();
+          }
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (audio.currentTime > 3) {
+            audio.currentTime = 0;
+          } else {
+            selectTrack(current - 1, !audio.paused);
+          }
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => selectTrack(current + 1, !audio.paused));
+      }
+
+      trackBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          if (idx === current && loadedSrc === tracks[idx].src) {
+            if (audio.paused) {
+              ensureAnalyser();
+              audio.play().then(syncUI).catch(syncUI);
+            } else {
+              audio.pause();
+              syncUI();
+            }
+          } else {
+            selectTrack(idx, true);
+          }
+        });
+      });
+
+      audio.addEventListener('loadedmetadata', () => {
+        if (durEl && Number.isFinite(audio.duration)) durEl.textContent = fmt(audio.duration);
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (curEl) curEl.textContent = fmt(audio.currentTime);
+        if (scrub && Number.isFinite(audio.duration) && audio.duration > 0) {
+          setScrubPct(Math.round((audio.currentTime / audio.duration) * 1000));
+        }
+      });
+
+      audio.addEventListener('play', syncUI);
+      audio.addEventListener('pause', syncUI);
+      audio.addEventListener('ended', () => selectTrack(current + 1, true));
+
+      if (scrub) {
+        scrub.addEventListener('input', () => {
+          setScrubPct(Number(scrub.value));
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (Number(scrub.value) / 1000) * audio.duration;
+          }
+        });
+      }
+
+      syncUI();
+    })();
+  </script>
+</BaseLayout>

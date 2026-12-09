@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import manifest from '../data/design-manifest.json';
+import { DESIGN_PROJECTS, SITE, prefixPath, t, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+const title = isPt ? `Portfólio de Design | ${SITE.name}` : `Design Portfolio | ${SITE.name}`;
+const description = isPt
+  ? 'Projetos de identidade visual, embalagens, interfaces, livros, ilustração e fotografia.'
+  : 'Selected work in visual identity, packaging, interface design, books, illustration, and photography.';
+
+type ManifestEntry = {
+  cover: string;
+  boards: Array<{ src: string; thumb?: string; width: number; height: number; captionEn?: string; captionPt?: string }>;
+};
+const manifestMap = manifest as Record<string, ManifestEntry>;
+
+const cats = [
+  { id: 'all', label: { en: 'All projects', pt: 'Todos os projetos' } },
+  { id: 'brand', label: { en: 'Brand & packaging', pt: 'Marca e embalagem' } },
+  { id: 'digital', label: { en: 'Digital & UX', pt: 'Digital e UX' } },
+  { id: 'editorial', label: { en: 'Editorial & campaigns', pt: 'Editorial e campanhas' } },
+  { id: 'art', label: { en: 'Art, illustration & photography', pt: 'Arte, ilustração e fotografia' } },
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={isPt ? '/pt/design/' : '/design/'}
+  enPath="/design/"
+  ptPath="/pt/design/"
+>
+  <div class="wrap">
+    <section class="page-hero">
+      <h1 class="h1-editorial">Design</h1>
+      <p class="lead-copy">{description}</p>
+    </section>
+
+    <section class="page-section">
+      <div class="filter-bar" id="designFilters" role="group" aria-label={isPt ? 'Filtrar projetos de design' : 'Filter design projects'}>
+        {cats.map((c, idx) => (
+          <button
+            type="button"
+            class={`filter-btn ${idx === 0 ? 'active' : ''}`}
+            data-dfilter={c.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {t(c.label, lang)}
+          </button>
+        ))}
+      </div>
+
+      <div class="design-projects-grid" id="designGrid">
+        {DESIGN_PROJECTS.map((project, pi) => {
+          const entry = manifestMap[project.slug];
+          const firstBoard = entry?.boards?.[0];
+          const cover =
+            entry?.cover && firstBoard?.thumb && entry.cover === firstBoard.src
+              ? firstBoard.thumb
+              : (entry?.cover || '/assets/will-site-home.webp');
+          const href = prefixPath(`/design/${project.slug}/`, lang);
+          return (
+            <a
+              href={href}
+              class="design-project-card"
+              data-dcat={project.cat}
+            >
+              <div class="design-project-cover">
+                <img
+                  src={cover}
+                  alt={t(project.title, lang)}
+                  loading={pi < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchpriority={pi === 0 ? 'high' : undefined}
+                />
+              </div>
+              <div class="design-project-body">
+                <h2>{t(project.title, lang)}</h2>
+                <p>{t(project.summary, lang)}</p>
+                <div class="design-project-foot">
+                  <span>{t(project.role, lang)}</span>
+                  <span class="design-open-cta">{project.year}</span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const filters = document.querySelectorAll('#designFilters [data-dfilter]');
+      const cards = document.querySelectorAll('#designGrid [data-dcat]');
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.getAttribute('data-dfilter');
+          filters.forEach((b) => {
+            const active = b.getAttribute('data-dfilter') === f;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          cards.forEach((card) => {
+            const show = f === 'all' || card.getAttribute('data-dcat') === f;
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

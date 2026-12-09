@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GusthxOrb from './GusthxOrb.astro';
+import { SITE, prefixPath, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+const title = isPt ? `Contato | ${SITE.name}` : `Contact | ${SITE.name}`;
+const description = isPt
+  ? 'Entre em contato sobre vagas remotas internacionais ou projetos de duas semanas em operações com IA e design.'
+  : 'Get in touch about international remote roles or two-week projects in AI operations and design.';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={isPt ? '/pt/contact/' : '/contact/'}
+  enPath="/contact/"
+  ptPath="/pt/contact/"
+>
+  <div class="wrap">
+    <section class="page-hero contact-hero" id="contactHero">
+      <div>
+        <h1 class="h1-editorial">{isPt ? 'Fala direto comigo.' : 'Get in touch.'}</h1>
+        <p class="lead-copy">
+          {isPt
+            ? 'Estou aberto a vagas remotas internacionais (em dólar ou euro) em operações com IA, treinamento de equipes ou tecnologia criativa. Também faço projetos de duas semanas com escopo combinado antes de começar.'
+            : 'I’m open to international remote roles (USD or EUR) in AI operations, team enablement, or creative technology. I also take on two-week projects with the scope agreed up front.'}
+        </p>
+      </div>
+      <div class="contact-orb-wrap" id="contactOrbWrap">
+        <GusthxOrb size="md" />
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="os-grid">
+        <article class="os-card">
+          <h2 style="font-family:var(--font-display); font-weight:500; font-size:28px; margin:0;">{SITE.email}</h2>
+          <p style="margin:0; color:var(--ink-secondary); font-size:15px; flex:1;">
+            {isPt
+              ? 'Respondo em português ou inglês. Para vaga ou projeto, três linhas de contexto já bastam para começar.'
+              : 'I reply in English or Portuguese. A few lines about the role or project are enough to get started.'}
+          </p>
+          <div class="btn-row" style="margin-top:8px;">
+            <a class="btn btn-sun" href={`mailto:${SITE.email}?subject=Hello%20from%20your%20portfolio`}>
+              {isPt ? 'Mandar e-mail' : 'Email me'}
+            </a>
+            <button
+              type="button"
+              class="btn btn-outline"
+              id="copyEmailBtn"
+              data-email={SITE.email}
+              data-done={isPt ? 'E-mail copiado' : 'Email copied'}
+              data-def={isPt ? 'Copiar e-mail' : 'Copy email'}
+            >
+              {isPt ? 'Copiar e-mail' : 'Copy email'}
+            </button>
+          </div>
+        </article>
+
+        <article class="os-card">
+          <h2 style="font-family:var(--font-display); font-weight:500; font-size:28px; margin:0;">
+            {isPt ? 'Projeto de duas semanas' : 'Two-week project'}
+          </h2>
+          <p style="margin:0; color:var(--ink-secondary); font-size:15px; flex:1;">
+            {isPt
+              ? 'Em duas semanas, posso organizar as instruções do seu projeto em arquivos simples com o Athanor, montar até três fluxos com aprovação humana ou revisar o design de uma interface. A proposta vem depois de combinarmos o que o projeto precisa entregar.'
+              : 'In two weeks, I can organize your project instructions in plain files with Athanor, build up to three workflows with human approval, or refine an interface design. I put together a proposal once we agree on what the project needs to deliver.'}
+          </p>
+          <div class="btn-row" style="margin-top:8px;">
+            <a class="btn btn-outline" href={`mailto:${SITE.email}?subject=2-Week%20Sprint%20%28Fit%20%26%20Scope%20Check%29`}>
+              {isPt ? 'Conversar sobre um projeto' : 'Talk about a project'}
+            </a>
+          </div>
+        </article>
+
+        <article class="os-card os-card-wide">
+          <h2 style="font-family:var(--font-display); font-weight:500; font-size:28px; margin:0;">
+            {isPt ? 'Outros links' : 'Elsewhere'}
+          </h2>
+          <ul class="bullet-list contact-links-grid" style="margin-top:4px;">
+            <li><a href={SITE.github} target="_blank" rel="noreferrer" style="text-decoration:underline;">GitHub: github.com/gusthanks ↗</a></li>
+            <li><a href={SITE.linkedin} target="_blank" rel="noreferrer" style="text-decoration:underline;">LinkedIn: linkedin.com/in/gusthx ↗</a></li>
+            <li><a href={prefixPath('/design/', lang)} style="text-decoration:underline;">{isPt ? 'Portfólio de Design' : 'Design Portfolio'}</a></li>
+            <li><a href={prefixPath('/cv/', lang)} style="text-decoration:underline;">{isPt ? 'Currículo Público (PDF)' : 'Public CV (PDF)'}</a></li>
+            {isPt && (
+              <li><a href="/aulas/" style="text-decoration:underline;">Aulas particulares de inglês</a></li>
+            )}
+          </ul>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    const btn = document.getElementById('copyEmailBtn');
+    if (btn) {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.getAttribute('data-email') || '');
+          btn.textContent = btn.getAttribute('data-done') || 'Copied';
+          setTimeout(() => { btn.textContent = btn.getAttribute('data-def') || 'Copy email'; }, 1800);
+        } catch (_) {}
+      });
+    }
+
+    (function () {
+      const hero = document.getElementById('contactHero');
+      const wrap = document.getElementById('contactOrbWrap');
+      if (!hero || !wrap) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      hero.addEventListener('pointermove', (ev) => {
+        if (ev.pointerType === 'touch') return;
+        const r = wrap.getBoundingClientRect();
+        const dx = ev.clientX - (r.left + r.width / 2);
+        const dy = ev.clientY - (r.top + r.height / 2);
+        const dist = Math.hypot(dx, dy);
+        const pull = Math.max(0, 1 - dist / 420);
+        const tx = (dx / Math.max(1, dist)) * pull * 16;
+        const ty = (dy / Math.max(1, dist)) * pull * 16;
+        wrap.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+      });
+      hero.addEventListener('pointerleave', () => {
+        wrap.style.transform = 'translate3d(0, 0, 0)';
+      });
+    })();
+  </script>
+</BaseLayout>

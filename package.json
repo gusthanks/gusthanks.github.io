@@ -1,0 +1,20 @@
+{
+  "name": "gusthanks-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nice -n 19 astro dev --host 127.0.0.1",
+    "fetch:github": "nice -n 19 node scripts/fetch-github-contributions.mjs",
+    "build": "nice -n 19 astro build",
+    "preview": "nice -n 19 astro preview --host 127.0.0.1",
+    "verify": "nice -n 19 node scripts/verify-site.mjs",
+    "verify:palette": "nice -n 19 node scripts/verify-palette.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/newsreader": "^5.2.5",
+    "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "astro": "^5.7.13"
+  }
+}

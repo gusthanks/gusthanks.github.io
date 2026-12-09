@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const title = `Aulas particulares de inglês | ${SITE.name}`;
+const description =
+  'Aulas online e individuais de inglês com Gustavo Costa. Pratique conversas do dia a dia, reuniões ou entrevistas com material feito para o seu objetivo.';
+---
+<BaseLayout
+  lang="pt"
+  title={title}
+  description={description}
+  currentPath="/aulas/"
+  hideLangSwitch={true}
+>
+  <div class="wrap">
+    <section class="page-hero">
+      <h1 class="h1-editorial">Aulas particulares de inglês</h1>
+      <p class="lead-copy">
+        Sou o Gus, professor de inglês desde 2016. Dei aula por quatro anos na Wizard by Pearson, atuei na coordenação pedagógica de escola de idiomas e dou aulas particulares desde 2021. Aqui, a gente pratica o inglês que você quer usar.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-sun" href="#mini-anamnese">Contar o que eu busco</a>
+        <a class="btn btn-outline" href="/pt/about/">Ver minha trajetória</a>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="breadth-grid">
+        <article class="studio-card">
+          <div class="studio-card-body">
+            <h3>Para quem são as aulas</h3>
+            <ul class="bullet-list" style="margin-top:8px;">
+              <li>Quem quer se preparar para entrevistas, reuniões ou trabalho remoto em inglês.</li>
+              <li>Quem lê e entende bem, mas trava na hora de falar.</li>
+              <li>Quem está começando e quer praticar com situações do dia a dia.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="studio-card">
+          <div class="studio-card-body">
+            <h3>Como funcionam as aulas</h3>
+            <ul class="bullet-list" style="margin-top:8px;">
+              <li>As aulas são individuais e ao vivo pela internet.</li>
+              <li>Na primeira conversa, avalio seu nível de inglês e monto um plano mensal pro seu objetivo.</li>
+              <li>Preparo o material a partir do que você quer praticar, com atividades interativas e revisão entre aulas.</li>
+              <li>A gente combina os valores e horários conforme a frequência que cabe na sua semana.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="mini-anamnese" style="padding-top:16px;">
+      <div class="anamnesis-box">
+        <h2 class="h2-editorial" style="font-size:32px; margin-bottom:12px;">O que você quer praticar?</h2>
+        <p style="color:var(--ink-secondary); margin:0 0 24px; font-size:15px;">
+          Suas respostas montam uma mensagem que você pode abrir no e-mail ou copiar pro WhatsApp.
+        </p>
+
+        <fieldset class="q-group" data-q="objetivo">
+          <legend>1. Qual é o seu objetivo principal?</legend>
+          <div class="q-options">
+            <button type="button" class="q-opt" aria-pressed="true" data-val="Trabalho remoto e entrevistas em inglês">Trabalho remoto / entrevistas</button>
+            <button type="button" class="q-opt" aria-pressed="false" data-val="Destravar a conversação do dia a dia">Destravar a fala</button>
+            <button type="button" class="q-opt" aria-pressed="false" data-val="Viagem e autonomia fora do país">Viagem e vida real</button>
+            <button type="button" class="q-opt" aria-pressed="false" data-val="Começar do zero com base sólida">Começar do zero</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-group" data-q="nivel">
+          <legend>2. Como está seu inglês hoje?</legend>
+          <div class="q-options">
+            <button type="button" class="q-opt" aria-pressed="false" data-val="Iniciante (começando agora)">Iniciante</button>
+            <button type="button" class="q-opt" aria-pressed="true" data-val="Básico / entendo algumas coisas mas travo para falar">Entendo, mas travo</button>
+            <button type="button" class="q-opt" aria-pressed="false" data-val="Intermediário buscando fluidez e confiança">Intermediário</button>
+            <button type="button" class="q-opt" aria-pressed="false" data-val="Avançado buscando polimento profissional">Avançado</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-group" data-q="ritmo">
+          <legend>3. Qual frequência cabe na sua semana?</legend>
+          <div class="q-options">
+            <button type="button" class="q-opt" aria-pressed="true" data-val="1 aula por semana">1x por semana</button>
+            <button type="button" class="q-opt" aria-pressed="false" data-val="2 aulas por semana">2x por semana</button>
+            <button type="button" class="q-opt" aria-pressed="false" data-val="Intensivo sob medida (prazo curto)">Intensivo sob medida</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-group" data-q="trava">
+          <legend>4. Qual é a sua maior trava hoje?</legend>
+          <div class="q-options">
+            <button type="button" class="q-opt" aria-pressed="true" data-val="Falar sob pressão sem ficar traduzindo na cabeça">Falar sob pressão</button>
+            <button type="button" class="q-opt" aria-pressed="false" data-val="Entender nativos em reuniões rápidas">Entender reuniões</button>
+            <button type="button" class="q-opt" aria-pressed="false" data-val="Vocabulário da minha área de trabalho">Vocabulário técnico</button>
+            <button type="button" class="q-opt" aria-pressed="false" data-val="Manter constância de estudo sozinho">Constância de estudo</button>
+          </div>
+        </fieldset>
+
+        <div class="preview-msg" id="anamnesisPreview"></div>
+
+        <div class="btn-row" style="margin-top:0;">
+          <a class="btn btn-sun" id="anamnesisMailto" href={`mailto:${SITE.email}`}>
+            Abrir e-mail com minhas respostas
+          </a>
+          <button type="button" class="btn btn-outline" id="anamnesisCopy">
+            Copiar texto para WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const state = {
+        objetivo: 'Trabalho remoto e entrevistas em inglês',
+        nivel: 'Básico / entendo algumas coisas mas travo para falar',
+        ritmo: '1 aula por semana',
+        trava: 'Falar sob pressão sem ficar traduzindo na cabeça',
+      };
+
+      const preview = document.getElementById('anamnesisPreview');
+      const mailto = document.getElementById('anamnesisMailto');
+      const copyBtn = document.getElementById('anamnesisCopy');
+
+      function buildMessage() {
+        return [
+          'Oi, Gus! Vim pela sua página de aulas de inglês.',
+          '',
+          'Resumo rápido do que busco:',
+          '- Objetivo: ' + state.objetivo,
+          '- Nível atual: ' + state.nivel,
+          '- Frequência: ' + state.ritmo,
+          '- Maior trava: ' + state.trava,
+          '',
+          'Quais horários e formatos de plano mensal você tem disponíveis?',
+        ].join('\n');
+      }
+
+      function render() {
+        const msg = buildMessage();
+        if (preview) preview.textContent = msg;
+        if (mailto) {
+          const subject = encodeURIComponent('Aulas particulares de inglês');
+          const body = encodeURIComponent(msg);
+          mailto.href = 'mailto:gusthx42@gmail.com?subject=' + subject + '&body=' + body;
+        }
+      }
+
+      document.querySelectorAll('.q-group').forEach((group) => {
+        const key = group.getAttribute('data-q');
+        const buttons = group.querySelectorAll('.q-opt');
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+            if (key) state[key] = btn.getAttribute('data-val') || '';
+            render();
+          });
+        });
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(buildMessage());
+            copyBtn.textContent = 'Mensagem copiada';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copiar texto para WhatsApp';
+            }, 2200);
+          } catch (_) {}
+        });
+      }
+
+      render();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,1187 @@
+{
+  "will-tintas-website": {
+    "cover": "/assets/design/will-tintas-website-cover/01.webp",
+    "boards": [
+      {
+        "src": "/assets/design/will-tintas-website/01.webp",
+        "width": 1400,
+        "height": 1095,
+        "thumb": "/assets/design/will-tintas-website/thumbs/01.webp",
+        "captionEn": "Will Tintas e Texturas · Design and UX for a paint store that teaches you how to buy without the counter",
+        "captionPt": "Will Tintas e Texturas · Design e UX de uma loja que ensina a comprar tinta sem o balcão"
+      },
+      {
+        "src": "/assets/design/will-tintas-website/02.webp",
+        "width": 1400,
+        "height": 892,
+        "thumb": "/assets/design/will-tintas-website/thumbs/02.webp",
+        "captionEn": "Buying paint, no counter · A store that talks like the factory counter, on desktop and on mobile.",
+        "captionPt": "Comprar tinta sem balcão · Uma loja que fala como o balcão da fábrica, no computador e no celular."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/03.webp",
+        "width": 1400,
+        "height": 2186,
+        "thumb": "/assets/design/will-tintas-website/thumbs/03.webp",
+        "captionEn": "Brand inside the site · Body text always above 4.5:1 contrast, and navy on white reaches 12.24:1.",
+        "captionPt": "Marca dentro do site · Texto de corpo sempre acima de 4,5:1 de contraste, e o navy sobre branco chega a 12,24:1."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/04.webp",
+        "width": 1400,
+        "height": 1365,
+        "thumb": "/assets/design/will-tintas-website/thumbs/04.webp",
+        "captionEn": "From search to purchase · The customer moves ahead alone and talks to Will only when they want to.",
+        "captionPt": "Da busca à compra · O cliente avança sozinho e só fala com a Will quando quiser conversar."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/05.webp",
+        "width": 1400,
+        "height": 2492,
+        "thumb": "/assets/design/will-tintas-website/thumbs/05.webp",
+        "captionEn": "The factory, right away · Before scrolling, they already see what Will sells and where to start.",
+        "captionPt": "Fábrica logo de cara · Antes de rolar, ele já entende o que a Will vende e por onde começar."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/06.webp",
+        "width": 1400,
+        "height": 2271,
+        "thumb": "/assets/design/will-tintas-website/thumbs/06.webp",
+        "captionEn": "Search that understands · “Light pink professional” shows the Profissional line in Rosa Claro, by size.",
+        "captionPt": "Busca que entende · “Rosa claro profissional” mostra a Profissional em Rosa Claro, por tamanho."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/07.webp",
+        "width": 1400,
+        "height": 2314,
+        "thumb": "/assets/design/will-tintas-website/thumbs/07.webp",
+        "captionEn": "Choosing without the can · Size and color are chosen where the product is, without changing screens.",
+        "captionPt": "Escolher sem a lata · Tamanho e cor se escolhem onde o produto está, sem trocar de tela."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/08.webp",
+        "width": 1400,
+        "height": 1985,
+        "thumb": "/assets/design/will-tintas-website/thumbs/08.webp",
+        "captionEn": "Each color, in context · The choice happens at home, and whoever misses a shade asks for theirs in “Outra cor”.",
+        "captionPt": "Cada cor, em contexto · A escolha acontece em casa, e quem não acha o tom pede o dele em “Outra cor”."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/09.webp",
+        "width": 1400,
+        "height": 1731,
+        "thumb": "/assets/design/will-tintas-website/thumbs/09.webp",
+        "captionEn": "Comparing finishes · The customer sees the difference before deciding.",
+        "captionPt": "Comparar acabamentos · O cliente vê a diferença antes de decidir."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/10.webp",
+        "width": 1400,
+        "height": 2009,
+        "thumb": "/assets/design/will-tintas-website/thumbs/10.webp",
+        "captionEn": "How many cans · Whoever has no measurements at hand reaches the answer just the same.",
+        "captionPt": "Quantas latas levar · Quem não tem a medida na mão chega à conta do mesmo jeito."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/11.webp",
+        "width": 1400,
+        "height": 2269,
+        "thumb": "/assets/design/will-tintas-website/thumbs/11.webp",
+        "captionEn": "The math, opened · The customer checks the math, the recommendation and the buy button on one screen.",
+        "captionPt": "A conta aberta · O cliente confere o cálculo, a recomendação e o botão de compra na mesma tela."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/12.webp",
+        "width": 1400,
+        "height": 2114,
+        "thumb": "/assets/design/will-tintas-website/thumbs/12.webp",
+        "captionEn": "A quote that travels · The QR opens a page that checks price and stock on the spot.",
+        "captionPt": "Orçamento que vai junto · O QR abre uma página que confere preço e estoque na hora."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/13.webp",
+        "width": 1400,
+        "height": 2321,
+        "thumb": "/assets/design/will-tintas-website/thumbs/13.webp",
+        "captionEn": "Content that teaches · The service is taught, and the document is at hand, before any message.",
+        "captionPt": "Conteúdo que ensina · O serviço é ensinado e o documento está à mão antes de qualquer mensagem."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/14.webp",
+        "width": 1400,
+        "height": 1479,
+        "thumb": "/assets/design/will-tintas-website/thumbs/14.webp",
+        "captionEn": "Built for the site · No measured page scrolls sideways, from 360 to 1440 px wide.",
+        "captionPt": "Feito para a obra · Nenhuma página medida rola para o lado, de 360 a 1440 px de largura."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/15.webp",
+        "width": 1400,
+        "height": 1612,
+        "thumb": "/assets/design/will-tintas-website/thumbs/15.webp",
+        "captionEn": "Focus that stays visible · Touch targets of at least 44 px, and focus shows on every keyboard stop on the home page.",
+        "captionPt": "Foco que não some · Alvos de toque de pelo menos 44 px, e o foco aparece em todas as paradas de teclado da home."
+      },
+      {
+        "src": "/assets/design/will-tintas-website/16.webp",
+        "width": 1400,
+        "height": 730,
+        "thumb": "/assets/design/will-tintas-website/thumbs/16.webp",
+        "captionEn": "A counter-style store · A store that talks like the factory counter. Visit willtintas.com.br.",
+        "captionPt": "Uma loja de balcão · Uma loja que fala como o balcão da fábrica. Visite willtintas.com.br."
+      }
+    ]
+  },
+  "will-tintas-marca": {
+    "cover": "/assets/design/will-tintas-marca/01.webp",
+    "boards": [
+      {
+        "src": "/assets/design/will-tintas-marca/01.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/01.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/02.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/02.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/03.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/03.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/04.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/04.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/05.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/05.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/06.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/06.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/07.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/07.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/08.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/08.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/09.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/09.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/10.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/10.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/11.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/11.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/12.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/12.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/13.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/13.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/14.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/14.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/15.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/15.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/16.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/16.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/17.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/17.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/18.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/18.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/19.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/19.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/20.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/20.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/21.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/21.webp"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/22.webp",
+        "width": 1360,
+        "height": 1360,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/22.webp",
+        "captionEn": "2026 Packaging System · Redesigned 18L can lines: Premium, Liquid Rubber, Professional, and Standard",
+        "captionPt": "Linha de Embalagens 2026 · Latas de 18L redesenhadas: Premium, Borracha Líquida, Profissional e Standard"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/23.webp",
+        "width": 1360,
+        "height": 880,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/23.webp",
+        "captionEn": "2027 Liquid Rubber Bucket & 900ml Can · Waterproofing bucket photographed in context alongside the 900ml format",
+        "captionPt": "Borracha Líquida 2027 & Quartinho 900ml · Novo balde em cena na laje ao lado do formato 900ml"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/24.webp",
+        "width": 1360,
+        "height": 1200,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/24.webp",
+        "captionEn": "2026 Technical Pictogram System · Modular vector icons adapted across six product color palettes",
+        "captionPt": "Sistema de Pictogramas 2026 · Ícones técnicos vetoriais adaptados para as seis paletas de linha"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/25.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/25.webp",
+        "captionEn": "Brand in the Field · Production buckets on site next to a facade painted in Will blue",
+        "captionPt": "Marca em Obra · Baldes reais na obra diante de fachada pintada com o azul da Will"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/26.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/26.webp",
+        "captionEn": "Retail Space · Storefront counter wrapped in the custom Will mascot pattern",
+        "captionPt": "Ponto de Venda · Balcão da loja envelopado com o padrão gráfico do mascote Will"
+      },
+      {
+        "src": "/assets/design/will-tintas-marca/27.webp",
+        "width": 1360,
+        "height": 1310,
+        "thumb": "/assets/design/will-tintas-marca/thumbs/27.webp",
+        "captionEn": "Apparel & Uniforms · Oversized retro jersey (Taboão da Serra · WILL · 13) and navy workshirt",
+        "captionPt": "Vestuário & Uniformes · Jersey retrô oversized (Taboão da Serra · WILL · 13) e workshirt azul-marinho"
+      }
+    ]
+  },
+  "kinokids-marca": {
+    "cover": "/assets/design/kinokids-marca/cover.webp",
+    "boards": [
+      {
+        "src": "/assets/design/kinokids-marca/01.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/01.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/02.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/02.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/03.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/03.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/04.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/04.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/05.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/05.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/06.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/06.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/07.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/07.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/08.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/08.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/09.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/09.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/10.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/10.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/11.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/11.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/12.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/12.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/13.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/13.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/14.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/14.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/15.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/15.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/16.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/16.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/17.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/17.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/18.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/18.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/19.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/19.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/20.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/20.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/21.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/21.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/22.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/22.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/23.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/23.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/24.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/24.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/25.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/25.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/26.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/26.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/27.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/27.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/28.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/28.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/29.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/29.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/30.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/30.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/31.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/31.webp"
+      },
+      {
+        "src": "/assets/design/kinokids-marca/32.webp",
+        "width": 1320,
+        "height": 933,
+        "thumb": "/assets/design/kinokids-marca/thumbs/32.webp"
+      }
+    ]
+  },
+  "alks-kung-fu": {
+    "cover": "/assets/design/alks-kung-fu/01.webp",
+    "boards": [
+      {
+        "src": "/assets/design/alks-kung-fu/01.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/01.webp"
+      },
+      {
+        "src": "/assets/design/alks-kung-fu/02.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/02.webp"
+      },
+      {
+        "src": "/assets/design/alks-kung-fu/03.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/03.webp"
+      },
+      {
+        "src": "/assets/design/alks-kung-fu/04.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/04.webp"
+      },
+      {
+        "src": "/assets/design/alks-kung-fu/05.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/05.webp"
+      },
+      {
+        "src": "/assets/design/alks-kung-fu/06.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/06.webp"
+      },
+      {
+        "src": "/assets/design/alks-kung-fu/07.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/07.webp"
+      },
+      {
+        "src": "/assets/design/alks-kung-fu/08.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/08.webp"
+      },
+      {
+        "src": "/assets/design/alks-kung-fu/09.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/09.webp"
+      },
+      {
+        "src": "/assets/design/alks-kung-fu/10.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/10.webp"
+      },
+      {
+        "src": "/assets/design/alks-kung-fu/11.webp",
+        "width": 1360,
+        "height": 962,
+        "thumb": "/assets/design/alks-kung-fu/thumbs/11.webp"
+      }
+    ]
+  },
+  "wizard-campanhas": {
+    "cover": "/assets/design/wizard-campanhas/01.webp",
+    "boards": [
+      {
+        "src": "/assets/design/wizard-campanhas/01.webp",
+        "width": 1360,
+        "height": 1064,
+        "thumb": "/assets/design/wizard-campanhas/thumbs/01.webp",
+        "captionEn": "Monitoria & Homework Help · Study campaign poster",
+        "captionPt": "Monitoria & Homework Help · Cartaz de campanha escolar"
+      },
+      {
+        "src": "/assets/design/wizard-campanhas/05.webp",
+        "width": 1000,
+        "height": 1000,
+        "thumb": "/assets/design/wizard-campanhas/thumbs/05.webp",
+        "captionEn": "Happy Birthday 2020 · School greeting card",
+        "captionPt": "Happy Birthday 2020 · Cartão comemorativo da unidade"
+      },
+      {
+        "src": "/assets/design/wizard-campanhas/06.webp",
+        "width": 600,
+        "height": 600,
+        "thumb": "/assets/design/wizard-campanhas/thumbs/06.webp",
+        "captionEn": "Dia dos Animais · Donation campaign poster",
+        "captionPt": "Dia dos Animais · Campanha de doação da escola"
+      },
+      {
+        "src": "/assets/design/wizard-campanhas/07.webp",
+        "width": 600,
+        "height": 849,
+        "thumb": "/assets/design/wizard-campanhas/thumbs/07.webp",
+        "captionEn": "Master Class Viagem · Travel English event poster",
+        "captionPt": "Master Class Viagem · Cartaz de aula especial de viagem"
+      },
+      {
+        "src": "/assets/design/wizard-campanhas/08.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/wizard-campanhas/thumbs/08.webp",
+        "captionEn": "Remind Lesson: TV Show · Generation class poster",
+        "captionPt": "Remind Lesson: TV Show · Cartaz da turma Generation"
+      },
+      {
+        "src": "/assets/design/wizard-campanhas/09.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/wizard-campanhas/thumbs/09.webp",
+        "captionEn": "Remind Lesson: Art Class · Kids 2 workshop poster",
+        "captionPt": "Remind Lesson: Art Class · Oficina de arte Kids 2"
+      },
+      {
+        "src": "/assets/design/wizard-campanhas/10.webp",
+        "width": 1360,
+        "height": 923,
+        "thumb": "/assets/design/wizard-campanhas/thumbs/10.webp",
+        "captionEn": "You Are The Best · 1st Term 2019 certificate graphic",
+        "captionPt": "You Are The Best · Arte de reconhecimento 1º semestre 2019"
+      },
+      {
+        "src": "/assets/design/wizard-campanhas/11.webp",
+        "width": 600,
+        "height": 849,
+        "thumb": "/assets/design/wizard-campanhas/thumbs/11.webp",
+        "captionEn": "Mini Curso de Español · Re-enrollment campaign",
+        "captionPt": "Mini Curso de Español · Campanha de rematrícula"
+      },
+      {
+        "src": "/assets/design/wizard-campanhas/12.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/wizard-campanhas/thumbs/12.webp",
+        "captionEn": "Olimpíada de Jogos · Student gaming week poster",
+        "captionPt": "Olimpíada de Jogos · Semana de jogos da unidade"
+      },
+      {
+        "src": "/assets/design/wizard-campanhas/14.webp",
+        "width": 1360,
+        "height": 961,
+        "thumb": "/assets/design/wizard-campanhas/thumbs/14.webp",
+        "captionEn": "Time 4 Learning · Visual campaign poster",
+        "captionPt": "Time 4 Learning · Cartaz de campanha visual"
+      }
+    ]
+  },
+  "jovem-burguer": {
+    "cover": "/assets/design/jovem-burguer/cover.webp",
+    "boards": [
+      {
+        "src": "/assets/design/jovem-burguer/01.webp",
+        "width": 1600,
+        "height": 1120,
+        "captionEn": "Cover · Brand signature and primary identity",
+        "captionPt": "Capa · Assinatura principal e atmosfera da marca",
+        "thumb": "/assets/design/jovem-burguer/thumbs/01.webp"
+      },
+      {
+        "src": "/assets/design/jovem-burguer/02.webp",
+        "width": 1600,
+        "height": 1120,
+        "captionEn": "Brand lockups · Four official colorway applications",
+        "captionPt": "Versões da marca · Quatro aplicações cromáticas oficiais",
+        "thumb": "/assets/design/jovem-burguer/thumbs/02.webp"
+      },
+      {
+        "src": "/assets/design/jovem-burguer/03.webp",
+        "width": 1600,
+        "height": 1120,
+        "captionEn": "Color palette & typography · Oswald and Hahmlet specification",
+        "captionPt": "Paleta & tipografia · Especificação original em Oswald e Hahmlet",
+        "thumb": "/assets/design/jovem-burguer/thumbs/03.webp"
+      },
+      {
+        "src": "/assets/design/jovem-burguer/04.webp",
+        "width": 1600,
+        "height": 1120,
+        "captionEn": "Icon family & illustration · Bespoke signage icons and merch artwork",
+        "captionPt": "Ícones & ilustração · Família de ícones sob medida e arte exclusiva",
+        "thumb": "/assets/design/jovem-burguer/thumbs/04.webp"
+      },
+      {
+        "src": "/assets/design/jovem-burguer/05.webp",
+        "width": 1600,
+        "height": 1120,
+        "captionEn": "Digital menu art direction · Chalk-style hand-drawn illustrations",
+        "captionPt": "Cardápio digital · Direção gráfica e ilustrações autorais em traço branco",
+        "thumb": "/assets/design/jovem-burguer/thumbs/05.webp"
+      },
+      {
+        "src": "/assets/design/jovem-burguer/06.webp",
+        "width": 1600,
+        "height": 1120,
+        "captionEn": "Packaging & signage · Storefront sign, milkshake cup, and kraft bags",
+        "captionPt": "Embalagens & fachada · Placa circular, copo de milkshake e sacolas delivery",
+        "thumb": "/assets/design/jovem-burguer/thumbs/06.webp"
+      },
+      {
+        "src": "/assets/design/jovem-burguer/07.webp",
+        "width": 1600,
+        "height": 1120,
+        "captionEn": "Merchandising & campaign · Official cap and 1st anniversary poster",
+        "captionPt": "Merchandising & campanha · Boné oficial e peça comemorativa de 1 ano",
+        "thumb": "/assets/design/jovem-burguer/thumbs/07.webp"
+      }
+    ]
+  },
+  "jojo-photobook": {
+    "cover": "/assets/design/jojo-photobook/01.webp",
+    "boards": [
+      {
+        "src": "/assets/design/jojo-photobook/01.webp",
+        "width": 1360,
+        "height": 1020,
+        "captionEn": "Front hardcover · Brazilian collage cover mockup",
+        "captionPt": "Capa dura (frente) · Mockup em colagem brasileira",
+        "thumb": "/assets/design/jojo-photobook/thumbs/01.webp"
+      },
+      {
+        "src": "/assets/design/jojo-photobook/02.webp",
+        "width": 1360,
+        "height": 1020,
+        "captionEn": "Back hardcover · Continuous collage back cover mockup",
+        "captionPt": "Contracapa · Mockup da colagem contínua",
+        "thumb": "/assets/design/jojo-photobook/thumbs/02.webp"
+      },
+      {
+        "src": "/assets/design/jojo-photobook/03.webp",
+        "width": 1400,
+        "height": 990,
+        "captionEn": "Front & back hardcover duo · Full wrap-around edition",
+        "captionPt": "Frente e contracapa · Edição completa lado a lado",
+        "thumb": "/assets/design/jojo-photobook/thumbs/03.webp"
+      }
+    ]
+  },
+  "arte-pessoal-fotografia": {
+    "cover": "/assets/design/arte-pessoal-fotografia/04.webp",
+    "boards": [
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/01.webp",
+        "width": 1400,
+        "height": 467,
+        "captionEn": "Torre (3:1) · São Paulo architectural photographic triptych",
+        "captionPt": "Torre (3:1) · Tríptico fotográfico arquitetônico de São Paulo",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/01.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/02.webp",
+        "width": 1400,
+        "height": 788,
+        "captionEn": "São Paulo urban shelter + digital grid study",
+        "captionPt": "Arquitetura urbana de São Paulo + estudo de grade digital",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/02.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/03.webp",
+        "width": 1400,
+        "height": 1400,
+        "captionEn": "Chromatic clouds over horizon · Photography & color grading",
+        "captionPt": "Nuvens cromáticas sobre o horizonte · Fotografia e cor",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/03.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/04.webp",
+        "width": 1400,
+        "height": 3112,
+        "captionEn": "CONFUSION · Editorial pop illustration",
+        "captionPt": "CONFUSION · Ilustração editorial",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/04.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/05.webp",
+        "width": 1400,
+        "height": 1400,
+        "captionEn": "Self-portrait illustration",
+        "captionPt": "Autorretrato ilustrado",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/05.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/06.webp",
+        "width": 1400,
+        "height": 1867,
+        "captionEn": "ETHEREAL · Chromatic risograph study",
+        "captionPt": "ETHEREAL · Estudo cromático estilo risografia",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/06.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/07.webp",
+        "width": 1400,
+        "height": 1867,
+        "captionEn": "Eyeplant · Botanical mixed-media collage",
+        "captionPt": "Eyeplant · Colagem botânica autoral",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/07.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/08.webp",
+        "width": 1400,
+        "height": 1980,
+        "captionEn": "Vahari · Halftone chromatic print study",
+        "captionPt": "Vahari · Estudo gráfico em retícula",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/08.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/09.webp",
+        "width": 1400,
+        "height": 800,
+        "captionEn": "Cosmic field · Color & texture manipulation",
+        "captionPt": "Campo cósmico · Manipulação de cor e textura",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/09.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/10.webp",
+        "width": 1400,
+        "height": 1400,
+        "captionEn": "BEE · Digital illustration",
+        "captionPt": "BEE · Ilustração digital",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/10.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/11.webp",
+        "width": 1400,
+        "height": 1980,
+        "captionEn": "PLANTS · Botanical illustration",
+        "captionPt": "PLANTS · Ilustração botânica",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/11.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/12.webp",
+        "width": 1400,
+        "height": 1980,
+        "captionEn": "WOMEN · Graphic illustration",
+        "captionPt": "WOMEN · Ilustração gráfica",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/12.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/13.webp",
+        "width": 1400,
+        "height": 1400,
+        "captionEn": "BLACK HOLE · Poster",
+        "captionPt": "BLACK HOLE · Pôster",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/13.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/14.webp",
+        "width": 1400,
+        "height": 1867,
+        "captionEn": "NEITHER OF US REMAIN · Typographic poster",
+        "captionPt": "NEITHER OF US REMAIN · Pôster tipográfico",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/14.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/15.webp",
+        "width": 1400,
+        "height": 1400,
+        "captionEn": "relax this is all waves · Poster",
+        "captionPt": "relax this is all waves · Pôster",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/15.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/16.webp",
+        "width": 1200,
+        "height": 1200,
+        "captionEn": "The Architecture of the Universe · Poster",
+        "captionPt": "The Architecture of the Universe · Pôster",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/16.webp"
+      },
+      {
+        "src": "/assets/design/arte-pessoal-fotografia/17.webp",
+        "width": 1296,
+        "height": 1728,
+        "captionEn": "Rico Dalasam · Tribute poster",
+        "captionPt": "Rico Dalasam · Pôster tributo",
+        "thumb": "/assets/design/arte-pessoal-fotografia/thumbs/17.webp"
+      }
+    ]
+  },
+  "repatriados": {
+    "cover": "/assets/design/repatriados/01.webp",
+    "boards": [
+      {
+        "src": "/assets/design/repatriados/01.webp",
+        "width": 1400,
+        "height": 787,
+        "captionEn": "Front cover mockup · Final hardcover edition",
+        "captionPt": "Capa do livro · Mockup da edição final",
+        "thumb": "/assets/design/repatriados/thumbs/01.webp"
+      },
+      {
+        "src": "/assets/design/repatriados/02.webp",
+        "width": 1400,
+        "height": 788,
+        "captionEn": "Angled perspective · Cover and spine typography",
+        "captionPt": "Perspectiva em ângulo · Capa e lombada",
+        "thumb": "/assets/design/repatriados/thumbs/02.webp"
+      },
+      {
+        "src": "/assets/design/repatriados/03.webp",
+        "width": 1400,
+        "height": 788,
+        "captionEn": "Open map spread · Regional & Gaza Strip editorial cartography",
+        "captionPt": "Miolo aberto com mapas · Cartografia editorial da região e da Faixa de Gaza",
+        "thumb": "/assets/design/repatriados/thumbs/03.webp"
+      },
+      {
+        "src": "/assets/design/repatriados/04.webp",
+        "width": 1400,
+        "height": 787,
+        "captionEn": "Back cover mockup · Editorial quotes and layout",
+        "captionPt": "Contracapa · Diagramação e depoimentos editoriais",
+        "thumb": "/assets/design/repatriados/thumbs/04.webp"
+      },
+      {
+        "src": "/assets/design/repatriados/05.webp",
+        "width": 1400,
+        "height": 787,
+        "captionEn": "Full wrap-around spread · Back cover, spine, and front cover",
+        "captionPt": "Livro aberto por fora · Contracapa, lombada e capa",
+        "thumb": "/assets/design/repatriados/thumbs/05.webp"
+      }
+    ]
+  },
+  "adri-festas": {
+    "cover": "/assets/design/adri-festas/cover.webp",
+    "boards": [
+      {
+        "src": "/assets/design/adri-festas/01.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/01.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Primary Mascot & Wordmark · Illustrated chef portrait and script lettering on Flame",
+        "captionPt": "Marca Principal & Mascote · Retrato ilustrado e lettering sobre Flame"
+      },
+      {
+        "src": "/assets/design/adri-festas/02.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/02.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Color System · Flame, Seal Brown, Dark Spring Green, Champagne Pink, and Rich Black",
+        "captionPt": "Sistema de Cores · Flame, Seal Brown, Dark Spring Green, Champagne Pink e Rich Black"
+      },
+      {
+        "src": "/assets/design/adri-festas/03.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/03.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Horizontal Lockups · Color applications across brand surfaces",
+        "captionPt": "Assinaturas Horizontais · Aplicações sobre as cores da marca"
+      },
+      {
+        "src": "/assets/design/adri-festas/04.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/04.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Monochrome Mark & Type · Single-color stamp paired with Molle and Duffy Script",
+        "captionPt": "Versão Monocromática & Tipografia · Carimbo em uma cor com Molle e Duffy Script"
+      },
+      {
+        "src": "/assets/design/adri-festas/05.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/05.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Packaging Mockup · Custom printed boxes in Flame studio presentation",
+        "captionPt": "Embalagem · Caixas personalizadas em apresentação sobre Flame"
+      },
+      {
+        "src": "/assets/design/adri-festas/06.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/06.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Brigadeiro Box · Open packaging showcase on Seal Brown",
+        "captionPt": "Caixa de Brigadeiros · Embalagem aberta sobre Seal Brown"
+      },
+      {
+        "src": "/assets/design/adri-festas/07.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/07.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Savory Snacks Box · Open and closed kraft-lined boxes on Dark Spring Green",
+        "captionPt": "Caixa de Salgados · Caixas aberta e fechada sobre Dark Spring Green"
+      },
+      {
+        "src": "/assets/design/adri-festas/08.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/08.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Overhead Box View · Top-down packaging detail on warm wood",
+        "captionPt": "Vista Superior da Caixa · Detalhe da embalagem sobre madeira clara"
+      },
+      {
+        "src": "/assets/design/adri-festas/09.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/09.webp",
+        "width": 1200,
+        "height": 1200,
+        "captionEn": "Packaging Dieline · Production cut-and-fold blueprint for custom boxes",
+        "captionPt": "Faca Técnica da Embalagem · Molde de corte e vinco para produção"
+      },
+      {
+        "src": "/assets/design/adri-festas/10.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/10.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Menu Direction (Cakes) · Illustrated menu spread for classic, naked, and themed cakes",
+        "captionPt": "Direção de Cardápio (Bolos) · Página de bolos clássicos, naked cake e temáticos"
+      },
+      {
+        "src": "/assets/design/adri-festas/11.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/11.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Brand Closing Poster · Menu back cover pairing product photography and logo",
+        "captionPt": "Cartaz de Encerramento · Contracapa do cardápio unindo foto e assinatura"
+      },
+      {
+        "src": "/assets/design/adri-festas/12.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/12.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Round Seals & Linocut Icons · Textured stickers and hand-carved food illustrations",
+        "captionPt": "Selos Redondos & Xilogravuras · Adesivos texturizados e ilustrações de apoio"
+      },
+      {
+        "src": "/assets/design/adri-festas/13.webp",
+        "thumb": "/assets/design/adri-festas/thumbs/13.webp",
+        "width": 1200,
+        "height": 1600,
+        "captionEn": "Product Direction & Party Kits · Curated sweets, savory snacks, and full party kits",
+        "captionPt": "Direção de Produto & Kit Festa · Doces, salgados gourmet e kit festa completo"
+      }
+    ]
+  },
+  "treze": {
+    "cover": "/assets/design/treze/cover.webp",
+    "boards": [
+      {
+        "src": "/assets/design/treze/01.webp",
+        "thumb": "/assets/design/treze/thumbs/01.webp",
+        "width": 1400,
+        "height": 990,
+        "captionEn": "Brand Wordmark · Custom tr3ze Soluções Inteligentes mark on Smoky Black",
+        "captionPt": "Assinatura Principal · Logotipo tr3ze Soluções Inteligentes sobre Smoky Black"
+      },
+      {
+        "src": "/assets/design/treze/02.webp",
+        "thumb": "/assets/design/treze/thumbs/02.webp",
+        "width": 1400,
+        "height": 990,
+        "captionEn": "Site Fence Banner · Oversized orange construction mesh banner concept",
+        "captionPt": "Tapume de Obra · Aplicação em lona laranja de alto impacto no canteiro"
+      },
+      {
+        "src": "/assets/design/treze/03.webp",
+        "thumb": "/assets/design/treze/thumbs/03.webp",
+        "width": 1400,
+        "height": 990,
+        "captionEn": "Architectural Facade Sign · Works management signage in Sacramento Green and Orange",
+        "captionPt": "Placa de Fachada · Sinalização de Administração de Obras em verde e laranja"
+      },
+      {
+        "src": "/assets/design/treze/04.webp",
+        "thumb": "/assets/design/treze/thumbs/04.webp",
+        "width": 1400,
+        "height": 990,
+        "captionEn": "Concrete Pillar Signage · Interior architectural branding on exposed concrete",
+        "captionPt": "Sinalização em Concreto · Aplicação institucional no escritório em concreto aparente"
+      },
+      {
+        "src": "/assets/design/treze/05.webp",
+        "thumb": "/assets/design/treze/thumbs/05.webp",
+        "width": 1400,
+        "height": 990,
+        "captionEn": "Exterior Vinyl Banner · High-contrast white and orange construction site banner",
+        "captionPt": "Banner Externo · Peça de fachada de obra em branco, preto e laranja"
+      },
+      {
+        "src": "/assets/design/treze/06.webp",
+        "thumb": "/assets/design/treze/thumbs/06.webp",
+        "width": 1400,
+        "height": 990,
+        "captionEn": "Typography System · Foerte, Cinzel, and Work Sans pairing",
+        "captionPt": "Sistema Tipográfico · Combinação de Foerte, Cinzel e Work Sans"
+      },
+      {
+        "src": "/assets/design/treze/07.webp",
+        "thumb": "/assets/design/treze/thumbs/07.webp",
+        "width": 1400,
+        "height": 990,
+        "captionEn": "Color System · Orange, Smoky Black, Anti-Flash White, Sacramento Green, and Gold",
+        "captionPt": "Paleta de Cores · Laranja, Smoky Black, Anti-Flash White, verde escuro e dourado"
+      }
+    ]
+  },
+  "taboao-da-serra": {
+    "cover": "/assets/design/taboao-da-serra/cover.webp",
+    "boards": [
+      {
+        "src": "/assets/design/taboao-da-serra/01.webp",
+        "thumb": "/assets/design/taboao-da-serra/thumbs/01.webp",
+        "width": 1400,
+        "height": 840,
+        "captionEn": "Before & After · Official 1970 municipal coat of arms compared side by side with the 2025 vector redraw",
+        "captionPt": "Antes e Depois · Brasão municipal oficial de 1970 comparado lado a lado com o redesenho vetorial de 2025"
+      },
+      {
+        "src": "/assets/design/taboao-da-serra/02.webp",
+        "thumb": "/assets/design/taboao-da-serra/thumbs/02.webp",
+        "width": 1400,
+        "height": 900,
+        "captionEn": "Municipal Flag · Tricolor white, red, and black flag centered with the rebuilt coat of arms",
+        "captionPt": "Bandeira Municipal · Três faixas em branco, vermelho e preto com o brasão reconstruído ao centro"
+      },
+      {
+        "src": "/assets/design/taboao-da-serra/03.webp",
+        "thumb": "/assets/design/taboao-da-serra/thumbs/03.webp",
+        "width": 1400,
+        "height": 608,
+        "captionEn": "Institutional Applications · Six monochrome and high-contrast color versions built for print and digital use",
+        "captionPt": "Aplicações Institucionais · Seis versões monocromáticas e em alto contraste para impressão e digital"
+      },
+      {
+        "src": "/assets/design/taboao-da-serra/04.webp",
+        "thumb": "/assets/design/taboao-da-serra/thumbs/04.webp",
+        "width": 1400,
+        "height": 914,
+        "captionEn": "Primary Horizontal Lockup · Full-color coat of arms paired with the Taboão da Serra Prefeitura Municipal wordmark",
+        "captionPt": "Assinatura Horizontal Principal · Brasão colorido combinado com a tipografia de Taboão da Serra Prefeitura Municipal"
+      }
+    ]
+  },
+  "foak-50-onca": {
+    "cover": "/assets/design/foak-50-onca/cover.webp",
+    "boards": [
+      {
+        "src": "/assets/design/foak-50-onca/01.webp",
+        "thumb": "/assets/design/foak-50-onca/thumbs/01.webp",
+        "width": 1400,
+        "height": 940,
+        "captionEn": "Studio Composition · All four front colorways and guilloché reverse layered together",
+        "captionPt": "Composição de Estúdio · As quatro variações de frente e o verso em guilhoche reunidos"
+      },
+      {
+        "src": "/assets/design/foak-50-onca/02.webp",
+        "thumb": "/assets/design/foak-50-onca/thumbs/02.webp",
+        "width": 1400,
+        "height": 1320,
+        "captionEn": "Green Series · Acid lime and emerald colorways featuring the hot-pink jaguar illustration",
+        "captionPt": "Série Verde · Versões verde-limão e esmeralda com a ilustração da onça em rosa vibrante"
+      },
+      {
+        "src": "/assets/design/foak-50-onca/03.webp",
+        "thumb": "/assets/design/foak-50-onca/thumbs/03.webp",
+        "width": 1400,
+        "height": 1320,
+        "captionEn": "Dark Guilloché Series · Wireframe typography and silver jaguar over lime and pink globes",
+        "captionPt": "Série Preta em Guilhoche · Tipografia vazada e onça prateada sobre globos limão e rosa"
+      },
+      {
+        "src": "/assets/design/foak-50-onca/04.webp",
+        "thumb": "/assets/design/foak-50-onca/thumbs/04.webp",
+        "width": 1400,
+        "height": 1320,
+        "captionEn": "Reverse Side · Oversized 50 numeral over wireframe globe in acid lime and dark guilloché",
+        "captionPt": "Verso das Notas · Numeral 50 em destaque sobre o globo em verde-limão e guilhoche escuro"
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KianPet from './KianPet.astro';
+import ContributionSkyline from './ContributionSkyline.astro';
+import { OPEN_SOURCE_ITEMS, SITE, t, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+const title = isPt ? `Código aberto | ${SITE.name}` : `Open Source | ${SITE.name}`;
+const description = isPt
+  ? 'Canto, plugins para a barra do Omarchy e ferramentas para trabalhar com agentes de IA. Código disponível no GitHub sob licença MIT.'
+  : 'Canto, Omarchy bar plugins, and tools for working with AI agents. Source code is available on GitHub under the MIT license.';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={isPt ? '/pt/open-source/' : '/open-source/'}
+  enPath="/open-source/"
+  ptPath="/pt/open-source/"
+>
+  <div class="wrap">
+    <section class="page-hero">
+      <h1 class="h1-editorial">{isPt ? 'Código aberto' : 'Open source'}</h1>
+      <p class="lead-copy">
+        {isPt
+          ? 'Alguns projetos nasceram de coisas que eu queria na barra do Linux, como ver a hora da chuva ou controlar a música sem trocar de janela. Desenho as ferramentas, dirijo os agentes que escrevem o código e compartilho o resultado no GitHub.'
+          : 'Some of these projects started with things I wanted on my Linux bar, like seeing when rain was coming or controlling music without switching windows. I design the tools, direct the agents that write the code, and share the result on GitHub.'}
+      </p>
+    </section>
+
+    <ContributionSkyline lang={lang} />
+
+    <section class="page-section">
+      <div class="os-grid">
+        {OPEN_SOURCE_ITEMS.map((item) => (
+          <article class="os-card">
+            {item.isKianInteractive ? (
+              <KianPet lang={lang} variant="stage" />
+            ) : item.img && (
+              <div style="border-radius:10px; overflow:hidden; border:1px solid var(--border-subtle); background:#0b0b0a; aspect-ratio:16 / 9;">
+                <img
+                  src={item.img}
+                  alt={isPt ? `Prévia de ${item.name}` : `${item.name} preview`}
+                  loading="lazy"
+                  style="width:100%; height:100%; object-fit:cover; display:block;"
+                  class="is-zoomable"
+                  data-zoom-src={item.img}
+                  data-zoom-title={item.name}
+                  data-zoom-sub={t(item.desc, lang)}
+                  data-zoom-meta={`${t(item.category, lang)}, ${item.version}`}
+                />
+              </div>
+            )}
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;">
+              <h2 style="font-family:var(--font-display); font-weight:500; font-size:26px; margin:0;">
+                <a href={item.repo} target="_blank" rel="noreferrer">{item.name}</a>
+              </h2>
+              <span class="meta-line">{item.version}</span>
+            </div>
+            <p style="margin:0; font-size:14.5px; color:var(--ink-secondary); flex:1;">{t(item.desc, lang)}</p>
+
+            {item.installCmd && (
+              <div class="cmd-box">
+                <code>{item.installCmd}</code>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy={item.installCmd}
+                  data-label-default={isPt ? 'Copiar' : 'Copy'}
+                  data-label-done={isPt ? 'Copiado' : 'Copied'}
+                >
+                  {isPt ? 'Copiar' : 'Copy'}
+                </button>
+              </div>
+            )}
+
+            <div>
+              <a class="btn btn-outline" href={item.repo} target="_blank" rel="noreferrer">
+                {isPt ? 'Abrir no GitHub' : 'Open on GitHub'} ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          const done = btn.getAttribute('data-label-done') || 'Copied';
+          const def = btn.getAttribute('data-label-default') || 'Copy';
+          btn.textContent = done;
+          setTimeout(() => { btn.textContent = def; }, 1800);
+        } catch (_) {}
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChaosphereLight from './ChaosphereLight.astro';
+import { CASE_STUDIES, SITE, prefixPath, t, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+const title = isPt ? `Cases | ${SITE.name}` : `Case Studies | ${SITE.name}`;
+const description = isPt
+  ? 'Cases de operações com IA, software aberto, design para e-commerce, educação e som.'
+  : 'Case studies in AI operations, open-source software, e-commerce design, education, and sound.';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={isPt ? '/pt/work/' : '/work/'}
+  enPath="/work/"
+  ptPath="/pt/work/"
+>
+  <div class="wrap">
+    <section class="page-hero">
+      <h1 class="h1-editorial">{isPt ? 'Cases' : 'Case studies'}</h1>
+      <p class="lead-copy">
+        {isPt
+          ? 'Do site de uma fábrica e loja de tintas a um instrumento 3D que reage à música.'
+          : 'From a paint factory and store’s website to a 3D instrument that reacts to music.'}
+      </p>
+    </section>
+
+    <section class="page-section">
+      <div class="breadth-grid">
+        {CASE_STUDIES.map((cs) => (
+          <article class="studio-card">
+            {cs.slug === 'chaosphere' ? (
+              <div class="studio-card-media work-card-chaos">
+                <ChaosphereLight lang={lang} id="workIndexChaosphere" height={280} />
+              </div>
+            ) : (
+              <a href={prefixPath(`/work/${cs.slug}/`, lang)} class="studio-card-media">
+                <img
+                  src={cs.slug === 'canto-omarchy' ? '/assets/canto-ecosystem-cover.webp' : cs.heroImg}
+                  alt={t(cs.heroAlt, lang)}
+                  loading="lazy"
+                />
+              </a>
+            )}
+            <div class="studio-card-body">
+              <h3>
+                <a href={prefixPath(`/work/${cs.slug}/`, lang)}>{t(cs.title, lang)}</a>
+              </h3>
+              <p>{t(cs.outcome, lang)}</p>
+              <div class="studio-card-foot">
+                <span>{t(cs.meta, lang)}</span>
+                <a class="card-cta-pill" href={prefixPath(`/work/${cs.slug}/`, lang)}>
+                  {isPt ? 'Abrir case' : 'Read case'} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

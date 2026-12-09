@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolChips from './ToolChips.astro';
+import manifest from '../data/design-manifest.json';
+import { DESIGN_PROJECTS, SITE, prefixPath, t, type DesignProjectMeta, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  project: DesignProjectMeta;
+}
+
+const { lang, project } = Astro.props;
+const isPt = lang === 'pt';
+
+type Board = {
+  src: string;
+  thumb?: string;
+  width: number;
+  height: number;
+  captionEn?: string;
+  captionPt?: string;
+};
+type ManifestEntry = { cover: string; boards: Board[] };
+const manifestMap = manifest as Record<string, ManifestEntry>;
+const boards = manifestMap[project.slug]?.boards || [];
+
+const enPath = `/design/${project.slug}/`;
+const ptPath = `/pt/design/${project.slug}/`;
+const currentPath = isPt ? ptPath : enPath;
+const title = `${t(project.title, lang)} | ${SITE.name}`;
+const description = t(project.summary, lang);
+
+const idx = DESIGN_PROJECTS.findIndex((p) => p.slug === project.slug);
+let prevIdx = (idx - 1 + DESIGN_PROJECTS.length) % DESIGN_PROJECTS.length;
+let nextIdx = (idx + 1) % DESIGN_PROJECTS.length;
+
+const companionProject = project.companionSlug
+  ? DESIGN_PROJECTS.find((p) => p.slug === project.companionSlug)
+  : undefined;
+const companionEntry = companionProject ? manifestMap[companionProject.slug] : undefined;
+const companionPreviews = companionEntry ? companionEntry.boards.slice(0, 3) : [];
+
+// Avoid duplicating the companion project in the bottom prev/next navigation
+if (companionProject && companionPreviews.length > 0) {
+  if (DESIGN_PROJECTS[prevIdx].slug === companionProject.slug) {
+    prevIdx = (prevIdx - 1 + DESIGN_PROJECTS.length) % DESIGN_PROJECTS.length;
+  }
+  if (DESIGN_PROJECTS[nextIdx].slug === companionProject.slug) {
+    nextIdx = (nextIdx + 1) % DESIGN_PROJECTS.length;
+  }
+}
+
+const prevProject = DESIGN_PROJECTS[prevIdx];
+const nextProject = DESIGN_PROJECTS[nextIdx];
+
+const projectIcons: Record<string, { src: string; framed?: boolean }> = {
+  'will-tintas-website': { src: '/assets/icons/will-web.webp' },
+  'will-tintas-marca': { src: '/assets/icons/will-brand.webp' },
+  'kinokids-marca': { src: '/assets/icons/kinokids-logo.svg' },
+  'arte-pessoal-fotografia': { src: '/assets/design/arte-pessoal-fotografia/thumbs/04.webp', framed: true },
+  'taboao-da-serra': { src: '/assets/icons/taboao-da-serra.webp' },
+  'adri-festas': { src: '/assets/icons/adri-festas.webp' },
+  treze: { src: '/assets/icons/treze.webp' },
+  'jojo-photobook': { src: '/assets/icons/jojo.webp' },
+  repatriados: { src: '/assets/design/repatriados/thumbs/01.webp', framed: true },
+  'foak-50-onca': { src: '/assets/icons/foak-50-onca.webp' },
+  'alks-kung-fu': { src: '/assets/icons/alks.webp' },
+  'jovem-burguer': { src: '/assets/design/jovem-burguer/cover.webp', framed: true },
+  'wizard-campanhas': { src: '/assets/icons/wizard.webp' },
+};
+const prevIcon = projectIcons[prevProject.slug];
+const nextIcon = projectIcons[nextProject.slug];
+
+// Subtle organic editorial tilts (softened so hover feels calm and deliberate)
+const wallTilts = [-0.85, 0.7, -0.95, 0.8, -0.6, 0.9, -0.75, 0.65, -0.8, 0.75, -0.65, 0.85];
+
+function splitCaption(raw?: string) {
+  if (!raw) return { name: '', desc: '' };
+  const parts = raw.split(' · ');
+  if (parts.length > 1) {
+    return { name: parts[0], desc: parts.slice(1).join(' · ') };
+  }
+  return { name: raw, desc: '' };
+}
+
+const allWideBoards = boards.length > 1 && boards.every((b) => b.width / b.height >= 1.5 && b.width / b.height < 2.2);
+
+const wallItems = boards.map((board, bi) => {
+  const cap = isPt ? board.captionPt : board.captionEn;
+  const parsed = splitCaption(cap);
+  const ratio = board.width / board.height;
+  const isLongBoard = ratio < 0.6;
+  let spanClass = '';
+  if (allWideBoards) {
+    if (boards.length % 2 === 1 && bi === boards.length - 1) spanClass = 'wall-piece--wide';
+  } else if (ratio >= 2.2) spanClass = 'wall-piece--pano';
+  else if (ratio >= 1.5) spanClass = 'wall-piece--wide';
+  else if (isLongBoard) spanClass = 'wall-piece--long';
+  const tilt = wallTilts[bi % wallTilts.length];
+  const numShort = String(bi + 1).padStart(2, '0');
+  const numLabel = `${numShort} / ${String(boards.length).padStart(2, '0')}`;
+  const fallbackName = isPt ? `Prancha ${numShort}` : `Board ${numShort}`;
+  return {
+    board,
+    bi,
+    cap,
+    name: parsed.name || fallbackName,
+    desc: parsed.desc,
+    spanClass,
+    isLongBoard,
+    tilt,
+    numLabel,
+    numShort,
+  };
+});
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={currentPath}
+  enPath={enPath}
+  ptPath={ptPath}
+>
+  <div class="wrap">
+    <!-- Clean project header -->
+    <section class="page-hero design-view-hero">
+      <div class="design-back-bar">
+        <a href={prefixPath('/design/', lang)} class="design-back-link">
+          ← {isPt ? 'Todos os projetos' : 'All design projects'}
+        </a>
+        <span class="meta-line">
+          {project.year}
+        </span>
+      </div>
+
+      <h1 class="h1-editorial" style="margin-top:20px;">{t(project.title, lang)}</h1>
+      <p class="lead-copy">{t(project.summary, lang)}</p>
+
+      <div class="design-meta-strip">
+        <div>
+          <span class="meta-line">{isPt ? 'Papel' : 'Role'}</span>
+          <strong>{t(project.role, lang)}</strong>
+        </div>
+        <div>
+          <span class="meta-line">{isPt ? 'Ferramentas' : 'Tools'}</span>
+          <ToolChips tools={project.tools} style="margin:4px 0 0;" />
+        </div>
+      </div>
+
+      {project.caseStudyHref && (
+        <div class="btn-row">
+          <a class="btn btn-sun" href={prefixPath(project.caseStudyHref, lang)}>
+            {isPt ? 'Ler bastidores técnicos' : 'Read technical case study'}
+          </a>
+        </div>
+      )}
+    </section>
+
+    {project.sequentialBoards ? (
+      <!-- Full sequential vertical presentation (continuous deck or full-width editorial mockups) -->
+      <section class={`design-boards-stack ${project.seamlessBoards ? 'is-seamless' : 'is-spaced'}`} aria-label={isPt ? 'Apresentação completa do projeto' : 'Full project presentation'}>
+        {wallItems.map((item) => (
+          <figure class="design-board-item">
+            <button
+              type="button"
+              class="design-board-btn is-zoomable"
+              data-zoom-src={item.board.src}
+              data-zoom-thumb={item.board.thumb || item.board.src}
+              data-zoom-title={item.name}
+              data-zoom-sub={item.desc || item.cap || t(project.summary, lang)}
+              data-zoom-meta={t(project.title, lang)}
+              data-zoom-tall={item.isLongBoard ? '1' : undefined}
+              data-gallery-group={project.slug}
+              aria-label={item.cap ? `${item.cap} (${isPt ? 'ampliar' : 'expand'})` : `${t(project.title, lang)} ${item.numLabel}`}
+            >
+              <img
+                src={item.board.src}
+                width={item.board.width}
+                height={item.board.height}
+                alt={item.cap || `${t(project.title, lang)}, ${item.numLabel}`}
+                loading={item.bi < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+                fetchpriority={item.bi === 0 ? 'high' : undefined}
+              />
+            </button>
+          </figure>
+        ))}
+      </section>
+    ) : (
+      <!-- Unified fast-loading studio wall gallery (lightweight thumbs -> full-res lightbox) -->
+      <section class="art-wall-section" aria-label={isPt ? 'Galeria do projeto' : 'Project gallery'}>
+        <div class={`art-wall-grid${allWideBoards ? ' art-wall-grid--2col' : ''}`}>
+          {wallItems.map((item) => (
+            <figure class={`wall-piece ${item.spanClass}`} style={`--wall-rot:${item.tilt}deg;`}>
+              <button
+                type="button"
+                class="wall-frame is-zoomable"
+                data-zoom-src={item.board.src}
+                data-zoom-thumb={item.board.thumb || item.board.src}
+                data-zoom-title={item.name}
+                data-zoom-sub={item.desc || item.cap || t(project.summary, lang)}
+                data-zoom-meta={t(project.title, lang)}
+                data-zoom-tall={item.isLongBoard ? '1' : undefined}
+                data-gallery-group={project.slug}
+                aria-label={item.cap ? `${item.cap} (${isPt ? 'ampliar' : 'expand'})` : `${t(project.title, lang)} ${item.numLabel}`}
+              >
+                <img
+                  src={item.board.thumb || item.board.src}
+                  width={item.board.width}
+                  height={item.board.height}
+                  alt={item.cap || `${t(project.title, lang)}, ${item.numLabel}`}
+                  loading={item.bi < 4 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchpriority={item.bi === 0 ? 'high' : undefined}
+                />
+              </button>
+              <figcaption class="wall-caption">
+                <span class="wall-caption-num">{item.numShort}</span>
+                <div>
+                  <strong>{item.name}</strong>
+                  {item.desc && <span>{item.desc}</span>}
+                </div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {companionProject && companionPreviews.length > 0 && (
+      <section class="design-companion-card" aria-label={isPt ? 'Projeto editorial relacionado' : 'Companion editorial project'}>
+        <div class="design-companion-copy">
+          <span class="meta-line" style="color:var(--accent-sun);">
+            {isPt ? 'Também nesta frente editorial' : 'Also in this editorial pairing'}
+          </span>
+          <h2 class="h2-editorial" style="margin:8px 0 10px; font-size:clamp(24px, 3vw, 32px);">
+            {t(companionProject.title, lang)}
+          </h2>
+          <p class="lead-copy" style="margin:0 0 20px; font-size:15.5px;">
+            {t(companionProject.summary, lang)}
+          </p>
+          <a class="btn btn-sun" href={prefixPath(`/design/${companionProject.slug}/`, lang)}>
+            {isPt ? `Abrir ${t(companionProject.title, lang).split(':')[0]}` : `Open ${t(companionProject.title, lang).split(':')[0]}`}
+          </a>
+        </div>
+        <div class="design-companion-thumbs">
+          {companionPreviews.map((b, i) => (
+            <a href={prefixPath(`/design/${companionProject.slug}/`, lang)} class="design-companion-thumb">
+              <img
+                src={b.thumb || b.src}
+                alt={isPt ? (b.captionPt || t(companionProject.title, lang)) : (b.captionEn || t(companionProject.title, lang))}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Bottom Prev / Next project navigation -->
+    <nav class="project-pager" aria-label={isPt ? 'Navegação entre projetos' : 'Project navigation'}>
+      <div class="pager-grid">
+        <a class="pager-card pager-card--prev" href={prefixPath(`/design/${prevProject.slug}/`, lang)}>
+          {prevIcon && (
+            <img
+              src={prevIcon.src}
+              alt=""
+              width="44"
+              height="44"
+              loading="lazy"
+              decoding="async"
+              class:list={['pager-icon', prevIcon.framed && 'pager-icon--framed']}
+            />
+          )}
+          <span class="pager-copy">
+            <span class="pager-kicker">← {isPt ? 'Anterior' : 'Previous'}</span>
+            <span class="pager-title">{t(prevProject.title, lang)}</span>
+          </span>
+        </a>
+
+        <a class="pager-card pager-card--next" href={prefixPath(`/design/${nextProject.slug}/`, lang)}>
+          <span class="pager-copy">
+            <span class="pager-kicker">{isPt ? 'Próximo' : 'Next'} →</span>
+            <span class="pager-title">{t(nextProject.title, lang)}</span>
+          </span>
+          {nextIcon && (
+            <img
+              src={nextIcon.src}
+              alt=""
+              width="44"
+              height="44"
+              loading="lazy"
+              decoding="async"
+              class:list={['pager-icon', nextIcon.framed && 'pager-icon--framed']}
+            />
+          )}
+        </a>
+      </div>
+
+      <div class="pager-all">
+        <a class="btn btn-outline" href={prefixPath('/design/', lang)}>
+          {isPt ? 'Todos os projetos' : 'All projects'}
+        </a>
+      </div>
+    </nav>
+  </div>
+</BaseLayout>

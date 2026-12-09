@@ -1,0 +1,67 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  desktopSrc: string;
+  desktopAlt: string;
+  mobileSrc?: string;
+  mobileAlt?: string;
+  mobileTheme?: 'light' | 'dark';
+  title: string;
+  meta: string;
+  caption: string;
+}
+
+const { lang, desktopSrc, desktopAlt, mobileSrc, mobileAlt, mobileTheme = 'light', title, meta, caption } = Astro.props;
+const isPt = lang === 'pt';
+const groupId = mobileSrc ? 'case-device-duo' : '';
+---
+<figure class={`device-showcase${mobileSrc ? ' device-showcase--duo' : ''}`}>
+  <div class="device-stage">
+    <!-- Minimalist dark studio laptop -->
+    <div class="device-laptop">
+      <div class="device-laptop-lid">
+        <span class="device-laptop-cam" aria-hidden="true"></span>
+        <div class="device-laptop-screen">
+          <img
+            src={desktopSrc}
+            alt={desktopAlt}
+            class="is-zoomable"
+            data-zoom-src={desktopSrc}
+            data-zoom-title={title}
+            data-zoom-sub={desktopAlt}
+            data-zoom-meta={meta}
+            data-gallery-group={groupId || undefined}
+          />
+        </div>
+      </div>
+      <div class="device-laptop-base" aria-hidden="true">
+        <span class="device-laptop-notch"></span>
+      </div>
+    </div>
+
+    <!-- Optional overlapping minimalist phone -->
+    {mobileSrc && (
+      <div class="device-phone">
+        <div class="device-phone-body">
+          <span class="device-phone-island" aria-hidden="true"></span>
+          <div class={`device-phone-screen${mobileTheme === 'light' ? ' device-phone-screen--light' : ''}`}>
+            <img
+              src={mobileSrc}
+              alt={mobileAlt || (isPt ? 'Versão para celular' : 'Mobile view')}
+              class="is-zoomable"
+              data-zoom-src={mobileSrc}
+              data-zoom-title={`${title} · ${isPt ? 'Celular' : 'Mobile'}`}
+              data-zoom-sub={mobileAlt || caption}
+              data-zoom-meta={meta}
+              data-gallery-group={groupId || undefined}
+            />
+          </div>
+          <span class="device-phone-bar" aria-hidden="true"></span>
+        </div>
+      </div>
+    )}
+  </div>
+  <figcaption class="device-caption">{caption}</figcaption>
+</figure>

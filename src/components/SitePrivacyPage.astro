@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+const title = isPt ? `Privacidade do site | ${SITE.name}` : `Site privacy | ${SITE.name}`;
+const description = isPt
+  ? 'O que este site coleta, o que fica só no seu navegador e como falar comigo sobre isso.'
+  : 'What this site collects, what stays in your browser only, and how to reach me about it.';
+const updated = '2026-12-08';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={isPt ? '/pt/site-privacy/' : '/site-privacy/'}
+  enPath="/site-privacy/"
+  ptPath="/pt/site-privacy/"
+>
+  <div class="wrap">
+    <section class="page-hero">
+      <h1 class="h1-editorial">{isPt ? 'Privacidade do site' : 'Site privacy'}</h1>
+      <p class="lead-copy">
+        {isPt
+          ? 'Este site não usa cookies e não tem cadastro nem formulário. Aqui está o pouco que é coletado.'
+          : 'This site uses no cookies and has no sign-up or form. Here is the little that is collected.'}
+      </p>
+    </section>
+
+    <section class="page-section privacy-doc">
+      <h2 class="h2-editorial">{isPt ? 'Contagem de visitas' : 'Visit counts'}</h2>
+      <p>
+        {isPt
+          ? 'Uso o Umami Cloud para saber quais páginas são lidas. Ele registra páginas vistas, de qual site a visita veio, navegador, sistema, tipo de aparelho e localização aproximada. O Umami não usa cookies.'
+          : 'I use Umami Cloud to learn which pages get read. It records page views, which site the visit came from, browser, operating system, device type and approximate location. Umami uses no cookies.'}
+      </p>
+      <p>
+        {isPt
+          ? 'Também conto alguns cliques: download do currículo, clique no e-mail, troca de idioma, abertura de pastas e cliques em links para outros sites (só o endereço de destino). Veja a política do próprio '
+          : 'I also count a few clicks: CV downloads, email clicks, language switches, folder opens and clicks on links to other sites (only the destination address). See the policy of '}
+        <a href="https://umami.is/privacy" target="_blank" rel="noreferrer">Umami</a>.
+      </p>
+
+      <h2 class="h2-editorial">{isPt ? 'O que fica só no seu navegador' : 'What stays in your browser only'}</h2>
+      <p>
+        {isPt
+          ? 'O site guarda no seu aparelho a sua escolha de idioma e, durante a visita, a posição da rolagem e a do mascote. Isso não vai para ninguém e some quando você limpa os dados do navegador.'
+          : 'The site stores your language choice on your device and, during the visit, your scroll position and the mascot’s position. None of it is sent anywhere, and it goes away when you clear your browser data.'}
+      </p>
+
+      <h2 class="h2-editorial">{isPt ? 'E-mail' : 'Email'}</h2>
+      <p>
+        {isPt
+          ? 'Os links de e-mail abrem o seu programa de e-mail. Só recebo a mensagem se você enviar, e uso o que você escrever apenas para responder.'
+          : 'Email links open your own email app. I only receive a message if you send it, and I use what you write only to reply.'}
+      </p>
+
+      <h2 class="h2-editorial">{isPt ? 'Links para outros sites' : 'Links to other sites'}</h2>
+      <p>
+        {isPt
+          ? 'Os links para GitHub, LinkedIn, Behance, Instagram, X, Chaosphere e untitled.stream levam a serviços com regras próprias de privacidade.'
+          : 'Links to GitHub, LinkedIn, Behance, Instagram, X, Chaosphere and untitled.stream lead to services with their own privacy rules.'}
+      </p>
+
+      <h2 class="h2-editorial">{isPt ? 'Outra página de privacidade' : 'The other privacy page'}</h2>
+      <p>
+        {isPt
+          ? 'A página '
+          : 'The page '}
+        <a href="/privacy.html">privacy.html</a>
+        {isPt
+          ? ' é do app "rclone do Gus", uma ferramenta pessoal, e não trata deste site.'
+          : ' belongs to the "rclone do Gus" app, a personal tool, and does not cover this site.'}
+      </p>
+
+      <h2 class="h2-editorial">{isPt ? 'Dúvidas' : 'Questions'}</h2>
+      <p>
+        {isPt ? 'Escreva para ' : 'Write to '}
+        <a href={`mailto:${SITE.email}?subject=Site%20privacy`}>{SITE.email}</a>.
+      </p>
+      <p class="privacy-updated">{isPt ? 'Atualizado em ' : 'Last updated '}{updated}</p>
+    </section>
+  </div>
+</BaseLayout>

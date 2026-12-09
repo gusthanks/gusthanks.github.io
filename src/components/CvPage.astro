@@ -1,0 +1,130 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, prefixPath, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+const primaryPdf = isPt ? SITE.cvPdfPathPt : SITE.cvPdfPath;
+const primaryDownload = isPt ? 'Gustavo-Costa-CV-PT.pdf' : 'Gustavo-Costa-CV-EN.pdf';
+const secondaryPdf = isPt ? SITE.cvPdfPath : SITE.cvPdfPathPt;
+const secondaryDownload = isPt ? 'Gustavo-Costa-CV-EN.pdf' : 'Gustavo-Costa-CV-PT.pdf';
+const title = isPt ? `Currículo (PDF) | ${SITE.name}` : `CV (PDF) | ${SITE.name}`;
+const description = isPt
+  ? 'Currículo de Gustavo Costa em português e inglês (com links clicáveis), cobrindo direção criativa, design de produto e implantação de sistemas de IA.'
+  : 'Gustavo Costa’s CV in English and Portuguese (with clickable links), covering creative direction, product design, and AI deployment.';
+
+const sourceFile = path.resolve(process.cwd(), 'scripts', isPt ? 'cv-public-source-pt.html' : 'cv-public-source.html');
+const rawCvHtml = fs.readFileSync(sourceFile, 'utf8');
+const bodyMatch = rawCvHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+const cvBodyHtml = (bodyMatch ? bodyMatch[1] : '')
+  .replace(/<a\s+href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noreferrer"');
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  currentPath={isPt ? '/pt/cv/' : '/cv/'}
+  enPath="/cv/"
+  ptPath="/pt/cv/"
+>
+  <div class="wrap">
+    <section class="page-hero">
+      <h1 class="h1-editorial">{SITE.fullName}</h1>
+      <p class="lead-copy">
+        {isPt
+          ? 'Currículo em português e em inglês, com links clicáveis no PDF.'
+          : 'CV available in English and Portuguese, with clickable PDF links.'}
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-sun" href={primaryPdf} download={primaryDownload}>
+          {isPt ? 'Baixar currículo em português (PDF)' : 'Download CV in English (PDF)'}
+        </a>
+        <a class="btn btn-outline" href={secondaryPdf} download={secondaryDownload}>
+          {isPt ? 'Versão em inglês (PDF)' : 'Portuguese version (PDF)'}
+        </a>
+        <a class="btn btn-outline" href={`mailto:${SITE.email}?subject=CV%20Request`}>
+          {SITE.email}
+        </a>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="glance-box">
+        <div class="glance-row">
+          <strong>{isPt ? 'Foco atual' : 'Positioning'}</strong>
+          <div>
+            {isPt
+              ? 'Direção Criativa, Produto, Operações Multiagente e Design Systems'
+              : 'Creative Technologist, AI Operations, Automation, and Design Direction'}
+          </div>
+        </div>
+        <div class="glance-row">
+          <strong>{isPt ? 'Idiomas' : 'Languages'}</strong>
+          <div>{isPt ? 'Português (nativo) e Inglês (fluente para trabalho internacional, C1/C2)' : 'Portuguese (native) and English (full professional proficiency, C1/C2)'}</div>
+        </div>
+        <div class="glance-row">
+          <strong>{isPt ? 'Fuso horário' : 'Time zone'}</strong>
+          <div>{isPt ? 'São Paulo, SP (UTC-3)' : 'São Paulo, Brazil (UTC-3)'}</div>
+        </div>
+        <div class="glance-row">
+          <strong>{isPt ? 'Projetos selecionados' : 'Selected projects'}</strong>
+          <div>
+            <a href={prefixPath('/work/canto-omarchy/', lang)} style="text-decoration:underline;">{isPt ? 'Canto + 6 Plugins Omarchy' : 'Canto + 6 Omarchy Plugins'}</a>,{' '}
+            <a href={prefixPath('/work/ai-operations-team/', lang)} style="text-decoration:underline;">{isPt ? 'Time de 12 Agentes na Will' : 'Will 12-Agent AI Ops'}</a>,{' '}
+            <a href={prefixPath('/design/will-tintas-website/', lang)} style="text-decoration:underline;">{isPt ? 'Site da Will na Shopify' : 'Will storefront on Shopify'}</a>,{' '}
+            <a href={prefixPath('/design/kinokids-marca/', lang)} style="text-decoration:underline;">KINOKIDS</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-viewer" data-cv-viewer>
+        <div class="cv-viewer-bar">
+          <div class="cv-viewer-file">
+            <span class="cv-viewer-dot" aria-hidden="true"></span>
+            <span class="meta-line">{primaryDownload}</span>
+          </div>
+          <div class="cv-viewer-controls">
+            <div class="cv-zoom-group" role="group" aria-label={isPt ? 'Zoom do currículo' : 'CV zoom controls'}>
+              <button type="button" class="cv-bar-btn" data-cv-zoom-out aria-label={isPt ? 'Diminuir zoom' : 'Zoom out'}>−</button>
+              <span class="cv-zoom-label" data-cv-zoom-val>100%</span>
+              <button type="button" class="cv-bar-btn" data-cv-zoom-in aria-label={isPt ? 'Aumentar zoom' : 'Zoom in'}>+</button>
+            </div>
+            <a class="cv-bar-link" href={primaryPdf} target="_blank" rel="noreferrer">
+              {isPt ? 'Abrir PDF' : 'Open PDF'} ↗
+            </a>
+            <a class="cv-bar-link cv-bar-link--accent" href={primaryPdf} download={primaryDownload}>
+              {isPt ? 'Baixar' : 'Download'}
+            </a>
+          </div>
+        </div>
+        <div class="cv-viewer-stage">
+          <article class="cv-paper" data-cv-paper set:html={cvBodyHtml} />
+        </div>
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      const root = document.querySelector('[data-cv-viewer]');
+      if (!root) return;
+      const paper = root.querySelector('[data-cv-paper]');
+      const valEl = root.querySelector('[data-cv-zoom-val]');
+      const btnOut = root.querySelector('[data-cv-zoom-out]');
+      const btnIn = root.querySelector('[data-cv-zoom-in]');
+      if (!paper || !valEl) return;
+      let zoom = 100;
+      function apply() {
+        valEl.textContent = `${zoom}%`;
+        paper.style.setProperty('--cv-scale', String(zoom / 100));
+      }
+      if (btnOut) btnOut.addEventListener('click', () => { zoom = Math.max(80, zoom - 10); apply(); });
+      if (btnIn) btnIn.addEventListener('click', () => { zoom = Math.min(130, zoom + 10); apply(); });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,691 @@
+---
+import rawData from '../data/github-contributions.json';
+import { SITE, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+
+const { username, updatedAt, weeks, stats, days } = rawData;
+
+// Format numbers according to locale
+const fmtNum = (n: number) => n.toLocaleString(isPt ? 'pt-BR' : 'en-US');
+
+// Format YYYY-MM-DD cleanly
+function formatDateLabel(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  const monthsPt = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return isPt ? `${d} ${monthsPt[m - 1]} ${y}` : `${monthsEn[m - 1]} ${d}, ${y}`;
+}
+
+const busiestFormatted = formatDateLabel(stats.busiestDate);
+const updatedFormatted = formatDateLabel(updatedAt);
+
+// Decide smart default span: if first half of year is empty, open on 6 months so towers fill the stage
+const halfWeek = Math.floor(weeks / 2);
+const hasEarlyActivity = days.some((d) => (d[3] as number) < halfWeek && (d[1] as number) > 0);
+const defaultRange = hasEarlyActivity ? '1y' : '6m';
+
+const clientPayload = JSON.stringify({
+  isPt,
+  weeks,
+  maxCount: stats.maxCount,
+  defaultRange,
+  days,
+});
+---
+<section class="skyline-section" aria-label={isPt ? 'Atividade no GitHub em 3D' : '3D GitHub contribution skyline'}>
+  <div class="skyline-card" data-skyline-root>
+    <div class="skyline-head">
+      <div class="skyline-title-block">
+        <span class="skyline-kicker">
+          GITHUB · @{username.toUpperCase()}
+        </span>
+        <h2 class="skyline-headline">
+          {isPt
+            ? `${fmtNum(stats.total)} contribuições no último ano`
+            : `${fmtNum(stats.total)} contributions in the last year`}
+        </h2>
+        <p class="skyline-summary">
+          {isPt
+            ? `${fmtNum(stats.activeDays)} dias ativos · pico de ${fmtNum(stats.maxCount)} em ${busiestFormatted} · maior sequência de ${stats.longestStreak} dias`
+            : `${fmtNum(stats.activeDays)} active days · peak of ${fmtNum(stats.maxCount)} on ${busiestFormatted} · ${stats.longestStreak}-day longest streak`}
+        </p>
+      </div>
+
+      <div class="skyline-controls">
+        <div class="skyline-pill-group" role="group" aria-label={isPt ? 'Modo de visualização' : 'View mode'}>
+          <button type="button" class="active" data-sky-mode="3d" aria-pressed="true">3D</button>
+          <button type="button" data-sky-mode="2d" aria-pressed="false">2D</button>
+        </div>
+        <div class="skyline-pill-group" role="group" aria-label={isPt ? 'Período exibido' : 'Time range'}>
+          <button
+            type="button"
+            class={defaultRange === '6m' ? 'active' : ''}
+            data-sky-range="6m"
+            aria-pressed={defaultRange === '6m' ? 'true' : 'false'}
+          >
+            {isPt ? '6 meses' : '6 mo'}
+          </button>
+          <button
+            type="button"
+            class={defaultRange === '1y' ? 'active' : ''}
+            data-sky-range="1y"
+            aria-pressed={defaultRange === '1y' ? 'true' : 'false'}
+          >
+            {isPt ? '1 ano' : '1 yr'}
+          </button>
+        </div>
+        <button type="button" class="skyline-reset-btn" data-sky-reset>
+          {isPt ? 'Resetar' : 'Reset'}
+        </button>
+      </div>
+    </div>
+
+    <div class="skyline-stage">
+      <canvas
+        class="skyline-canvas"
+        data-sky-canvas
+        tabindex="0"
+        role="img"
+        aria-label={isPt
+          ? `Skyline 3D com ${fmtNum(stats.total)} contribuições no GitHub em ${fmtNum(stats.activeDays)} dias ativos, com pico de ${fmtNum(stats.maxCount)} em ${busiestFormatted}. Arraste ou use as setas do teclado para girar.`
+          : `3D skyline of ${fmtNum(stats.total)} GitHub contributions across ${fmtNum(stats.activeDays)} active days, peaking at ${fmtNum(stats.maxCount)} on ${busiestFormatted}. Drag or use arrow keys to rotate.`}
+      ></canvas>
+      <div class="skyline-tooltip" data-sky-tooltip hidden></div>
+    </div>
+
+    <div class="skyline-foot">
+      <span class="skyline-readout" data-sky-readout data-default={isPt
+        ? 'Arraste para girar · passe o mouse ou toque numa torre'
+        : 'Drag to orbit · hover or tap any tower'}>
+        {isPt
+          ? 'Arraste para girar · passe o mouse ou toque numa torre'
+          : 'Drag to orbit · hover or tap any tower'}
+      </span>
+
+      <div class="skyline-foot-right">
+        <div class="skyline-legend" aria-hidden="true">
+          <span>{isPt ? 'Menos' : 'Less'}</span>
+          <i style="background:#1c1c18;"></i>
+          <i style="background:#134a3a;"></i>
+          <i style="background:#467825;"></i>
+          <i style="background:#90a81c;"></i>
+          <i style="background:#cbd21e;"></i>
+          <span>{isPt ? 'Mais' : 'More'}</span>
+        </div>
+        <span class="skyline-updated">
+          {isPt ? `Atualizado em ${updatedFormatted}` : `Updated ${updatedFormatted}`}
+        </span>
+        <a class="skyline-gh-link" href={SITE.github} target="_blank" rel="noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-skyline-data set:html={clientPayload}></script>
+</section>
+
+<script is:inline>
+  (function () {
+    const roots = document.querySelectorAll('[data-skyline-root]');
+    if (!roots.length) return;
+
+    const MONTHS_PT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // GUSTHX ID architectural scale (Dark Green -> Olive -> Bitter Lemon; Orange highlight on hover)
+    const PALETTE = [
+      { top: '#1c1c18', left: '#141411', right: '#0e0e0c' }, // level 0
+      { top: '#175442', left: '#103c2f', right: '#0a2920' }, // level 1
+      { top: '#4b7f27', left: '#375e1c', right: '#264213' }, // level 2
+      { top: '#94ab1c', left: '#718414', right: '#53610e' }, // level 3
+      { top: '#cbd21e', left: '#a1a715', right: '#787d0e' }, // level 4 (Bitter Lemon)
+    ];
+    const HOVER_COLORS = { top: '#ff5714', left: '#d4420a', right: '#9f3006' }; // Orioles Orange
+
+    function formatDate(iso, isPt) {
+      const parts = iso.split('-').map(Number);
+      const y = parts[0], m = parts[1], d = parts[2];
+      return isPt ? `${d} ${MONTHS_PT[m - 1]} ${y}` : `${MONTHS_EN[m - 1]} ${d}, ${y}`;
+    }
+
+    function pointInPoly(px, py, pts) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const xi = pts[i][0], yi = pts[i][1];
+        const xj = pts[j][0], yj = pts[j][1];
+        const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function signedArea(pts) {
+      let sum = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % pts.length];
+        sum += (a[0] * b[1] - b[0] * a[1]);
+      }
+      return sum * 0.5;
+    }
+
+    roots.forEach((root) => {
+      const section = root.closest('.skyline-section');
+      const dataEl = section?.querySelector('[data-skyline-data]');
+      const canvas = root.querySelector('[data-sky-canvas]');
+      const tooltip = root.querySelector('[data-sky-tooltip]');
+      const readout = root.querySelector('[data-sky-readout]');
+      if (!dataEl || !canvas) return;
+
+      const payload = JSON.parse(dataEl.textContent || '{}');
+      const isPt = !!payload.isPt;
+      const allDays = payload.days || [];
+      const totalWeeks = payload.weeks || 53;
+      const maxCount = Math.max(1, payload.maxCount || 1);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const DEFAULT_YAW = -0.36;
+      const DEFAULT_PITCH = 0.56;
+
+      let mode = '3d';
+      let range = payload.defaultRange || '6m';
+      let yaw = DEFAULT_YAW;
+      let pitch = DEFAULT_PITCH;
+      let heightFactor = 1;
+
+      let targetYaw = DEFAULT_YAW;
+      let targetPitch = DEFAULT_PITCH;
+      let targetHeight = 1;
+      let rafId = 0;
+
+      let dragging = false;
+      let dragMoved = false;
+      let lastX = 0;
+      let lastY = 0;
+      let hoveredDate = null;
+      let hitList = [];
+
+      const modeBtns = root.querySelectorAll('[data-sky-mode]');
+      const rangeBtns = root.querySelectorAll('[data-sky-range]');
+      const resetBtn = root.querySelector('[data-sky-reset]');
+
+      function getVisibleDays() {
+        const minWeek = range === '6m' ? Math.max(0, totalWeeks - 26) : 0;
+        const cols = totalWeeks - minWeek;
+        const list = [];
+        for (let i = 0; i < allDays.length; i++) {
+          const item = allDays[i];
+          if (item[3] >= minWeek) {
+            list.push({
+              date: item[0],
+              count: item[1],
+              level: item[2],
+              col: item[3] - minWeek,
+              row: item[4],
+            });
+          }
+        }
+        return { list, cols };
+      }
+
+      function towerHeight(count) {
+        if (count <= 0) return 0;
+        const norm = Math.pow(count / maxCount, 0.68);
+        const maxH = range === '6m' ? 5.6 : 7.2;
+        return (0.42 + norm * maxH) * heightFactor;
+      }
+
+      function projectRaw(x, y, z, cyaw, syaw, cpitch, spitch) {
+        const x1 = x * cyaw - z * syaw;
+        const z1 = x * syaw + z * cyaw;
+        const sx = x1;
+        const sy = -(y * cpitch - z1 * spitch);
+        return [sx, sy, z1];
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(280, Math.round(rect.width));
+        const h = Math.max(260, Math.round(rect.height));
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h };
+      }
+
+      function drawPoly(pts, fill, stroke, lineWidth) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.closePath();
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineWidth || 0.75;
+          ctx.stroke();
+        }
+      }
+
+      function render() {
+        const { w, h } = resizeCanvas();
+        ctx.clearRect(0, 0, w, h);
+
+        const { list, cols } = getVisibleDays();
+        const cyaw = Math.cos(yaw);
+        const syaw = Math.sin(yaw);
+        const cpitch = Math.cos(pitch);
+        const spitch = Math.sin(pitch);
+
+        const halfW = cols / 2;
+        const halfD = 3.5;
+        const px0 = -halfW - 0.35;
+        const px1 = halfW + 0.35;
+        const pz0 = -halfD - 0.35;
+        const pz1 = halfD + 0.35;
+        const plinthDepth = 0.42 * heightFactor;
+
+        // Auto-fit bounding box using actual plinth corners + real active tower tops (fills stage cleanly)
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        function includePt(x, y, z) {
+          const p = projectRaw(x, y, z, cyaw, syaw, cpitch, spitch);
+          if (p[0] < minX) minX = p[0];
+          if (p[0] > maxX) maxX = p[0];
+          if (p[1] < minY) minY = p[1];
+          if (p[1] > maxY) maxY = p[1];
+        }
+        for (const bx of [px0, px1]) {
+          for (const bz of [pz0, pz1]) {
+            includePt(bx, -plinthDepth, bz);
+            includePt(bx, 0, bz);
+          }
+        }
+        // Include month label baseline along front edge
+        includePt(px0, -plinthDepth, halfD + 1.35);
+        includePt(px1, -plinthDepth, halfD + 1.35);
+        for (let i = 0; i < list.length; i++) {
+          const d = list[i];
+          if (d.count <= 0) continue;
+          const th = towerHeight(d.count) + 0.25 * heightFactor;
+          const gx = d.col - halfW + 0.5;
+          const gz = d.row - halfD + 0.5;
+          includePt(gx - 0.4, th, gz - 0.4);
+          includePt(gx + 0.4, th, gz + 0.4);
+        }
+
+        const padX = w < 520 ? 18 : 44;
+        const padTop = w < 520 ? 18 : 26;
+        const padBot = w < 520 ? 22 : 28;
+        const spanX = Math.max(1, maxX - minX);
+        const spanY = Math.max(1, maxY - minY);
+        const scale = Math.min((w - padX * 2) / spanX, (h - padTop - padBot) / spanY);
+        const cx = w / 2 - ((minX + maxX) / 2) * scale;
+        const cy = padTop + (h - padTop - padBot) / 2 - ((minY + maxY) / 2) * scale;
+
+        function proj(x, y, z) {
+          const p = projectRaw(x, y, z, cyaw, syaw, cpitch, spitch);
+          return [cx + p[0] * scale, cy + p[1] * scale];
+        }
+
+        // 1. Subtle architectural plinth slab beneath the calendar
+
+        if (plinthDepth > 0.04) {
+          const b0 = proj(px0, -plinthDepth, pz0);
+          const b1 = proj(px1, -plinthDepth, pz0);
+          const b2 = proj(px1, -plinthDepth, pz1);
+          const b3 = proj(px0, -plinthDepth, pz1);
+          const t0 = proj(px0, 0, pz0);
+          const t1 = proj(px1, 0, pz0);
+          const t2 = proj(px1, 0, pz1);
+          const t3 = proj(px0, 0, pz1);
+
+          // Draw visible plinth side walls using 2D winding order
+          const plinthFaces = [
+            { pts: [t3, t2, b2, b3], color: '#11110f' }, // front (+z)
+            { pts: [t1, t0, b0, b1], color: '#11110f' }, // back (-z)
+            { pts: [t2, t1, b1, b2], color: '#0c0c0a' }, // right (+x)
+            { pts: [t0, t3, b3, b0], color: '#0c0c0a' }, // left (-x)
+          ];
+          for (const f of plinthFaces) {
+            if (signedArea(f.pts) < 0) {
+              drawPoly(f.pts, f.color, 'rgba(246, 246, 246, 0.07)', 0.9);
+            }
+          }
+        }
+
+        const plinthTop = [
+          proj(px0, 0, pz0),
+          proj(px1, 0, pz0),
+          proj(px1, 0, pz1),
+          proj(px0, 0, pz1),
+        ];
+        drawPoly(plinthTop, '#121210', 'rgba(246, 246, 246, 0.1)', 1);
+
+        // 2. Depth-sort all cells back-to-front by camera view depth z1
+        const cells = list.map((d) => {
+          const gx = d.col - halfW + 0.5;
+          const gz = d.row - halfD + 0.5;
+          const depth = gx * syaw + gz * cyaw;
+          return { ...d, gx, gz, depth };
+        });
+        cells.sort((a, b) => a.depth - b.depth);
+
+        // 3. Render every tile & extruded 3D prism
+        const r = 0.4;
+        hitList = [];
+
+        for (let i = 0; i < cells.length; i++) {
+          const cell = cells[i];
+          const isHover = hoveredDate === cell.date;
+          const baseH = towerHeight(cell.count);
+          const hVal = isHover && cell.count > 0 ? baseH + 0.22 * heightFactor : baseH;
+          const colors = isHover ? HOVER_COLORS : (PALETTE[cell.level] || PALETTE[0]);
+
+          const x0 = cell.gx - r;
+          const x1 = cell.gx + r;
+          const z0 = cell.gz - r;
+          const z1 = cell.gz + r;
+
+          const bt0 = proj(x0, 0, z0);
+          const bt1 = proj(x1, 0, z0);
+          const bt2 = proj(x1, 0, z1);
+          const bt3 = proj(x0, 0, z1);
+
+          if (hVal < 0.03) {
+            drawPoly([bt0, bt1, bt2, bt3], colors.top, isHover ? '#ff5714' : 'rgba(6, 6, 6, 0.45)', isHover ? 1.2 : 0.6);
+            hitList.push({ cell, polys: [[bt0, bt1, bt2, bt3]] });
+            continue;
+          }
+
+          const tp0 = proj(x0, hVal, z0);
+          const tp1 = proj(x1, hVal, z0);
+          const tp2 = proj(x1, hVal, z1);
+          const tp3 = proj(x0, hVal, z1);
+
+          const cellPolys = [];
+          const sideFaces = [
+            { pts: [tp3, tp2, bt2, bt3], color: colors.left },  // +z
+            { pts: [tp1, tp0, bt0, bt1], color: colors.left },  // -z
+            { pts: [tp2, tp1, bt1, bt2], color: colors.right }, // +x
+            { pts: [tp0, tp3, bt3, bt0], color: colors.right }, // -x
+          ];
+
+          for (const f of sideFaces) {
+            if (signedArea(f.pts) < 0) {
+              drawPoly(f.pts, f.color, 'rgba(6, 6, 6, 0.32)', 0.55);
+              cellPolys.push(f.pts);
+            }
+          }
+
+          const topPts = [tp0, tp1, tp2, tp3];
+          const topStroke = isHover
+            ? 'rgba(255, 255, 255, 0.65)'
+            : cell.level >= 4
+              ? 'rgba(255, 255, 255, 0.22)'
+              : 'rgba(6, 6, 6, 0.25)';
+          drawPoly(topPts, colors.top, topStroke, isHover ? 1.1 : 0.6);
+          cellPolys.push(topPts);
+
+          hitList.push({ cell, polys: cellPolys });
+        }
+
+        // 4. Month labels along front edge of plinth
+        const seenMonth = new Set();
+        const months = isPt ? MONTHS_PT : MONTHS_EN;
+        ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.fillStyle = '#948e82';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+
+        let lastLabelX = -999;
+        for (let col = 0; col < cols; col++) {
+          const day = list.find((d) => d.col === col && d.row === 0) || list.find((d) => d.col === col);
+          if (!day) continue;
+          const ym = day.date.slice(0, 7);
+          if (seenMonth.has(ym)) continue;
+          seenMonth.add(ym);
+          const mIdx = parseInt(day.date.slice(5, 7), 10) - 1;
+          const labelPt = proj(col - halfW + 0.5, -plinthDepth, halfD + 1.05);
+          if (Math.abs(labelPt[0] - lastLabelX) > 34) {
+            ctx.fillText(months[mIdx], labelPt[0], labelPt[1]);
+            lastLabelX = labelPt[0];
+          }
+        }
+      }
+
+      function animateStep() {
+        const dy = targetYaw - yaw;
+        const dp = targetPitch - pitch;
+        const dh = targetHeight - heightFactor;
+        if (Math.abs(dy) < 0.002 && Math.abs(dp) < 0.002 && Math.abs(dh) < 0.002) {
+          yaw = targetYaw;
+          pitch = targetPitch;
+          heightFactor = targetHeight;
+          rafId = 0;
+          render();
+          return;
+        }
+        yaw += dy * 0.16;
+        pitch += dp * 0.16;
+        heightFactor += dh * 0.16;
+        render();
+        rafId = requestAnimationFrame(animateStep);
+      }
+
+      function scheduleRender() {
+        if (reducedMotion) {
+          yaw = targetYaw;
+          pitch = targetPitch;
+          heightFactor = targetHeight;
+          render();
+          return;
+        }
+        if (!rafId) rafId = requestAnimationFrame(animateStep);
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        modeBtns.forEach((b) => {
+          const active = b.getAttribute('data-sky-mode') === nextMode;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (nextMode === '2d') {
+          targetYaw = 0;
+          targetPitch = Math.PI / 2;
+          targetHeight = 0;
+        } else {
+          targetYaw = DEFAULT_YAW;
+          targetPitch = DEFAULT_PITCH;
+          targetHeight = 1;
+        }
+        scheduleRender();
+      }
+
+      function setRange(nextRange) {
+        range = nextRange;
+        hoveredDate = null;
+        hideTooltip();
+        rangeBtns.forEach((b) => {
+          const active = b.getAttribute('data-sky-range') === nextRange;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        render();
+      }
+
+      function describeDay(cell) {
+        const dateStr = formatDate(cell.date, isPt);
+        if (cell.count === 0) {
+          return isPt ? `${dateStr} · nenhuma contribuição` : `${dateStr} · no contributions`;
+        }
+        const word = isPt
+          ? (cell.count === 1 ? 'contribuição' : 'contribuições')
+          : (cell.count === 1 ? 'contribution' : 'contributions');
+        return `${dateStr} · ${cell.count} ${word}`;
+      }
+
+      function showTooltip(cell, localX, localY) {
+        const text = describeDay(cell);
+        if (readout) readout.textContent = text;
+        if (!tooltip) return;
+        tooltip.textContent = text;
+        tooltip.hidden = false;
+        const rect = canvas.getBoundingClientRect();
+        const tx = Math.min(Math.max(12, localX + 14), rect.width - 210);
+        const ty = Math.max(10, localY - 38);
+        tooltip.style.transform = `translate(${tx}px, ${ty}px)`;
+      }
+
+      function hideTooltip() {
+        if (tooltip) tooltip.hidden = true;
+        if (readout) readout.textContent = readout.getAttribute('data-default') || '';
+      }
+
+      function pickAt(localX, localY) {
+        for (let i = hitList.length - 1; i >= 0; i--) {
+          const item = hitList[i];
+          for (let j = item.polys.length - 1; j >= 0; j--) {
+            if (pointInPoly(localX, localY, item.polys[j])) {
+              return item.cell;
+            }
+          }
+        }
+        return null;
+      }
+
+      // Pointer drag (orbit) + hover/tap inspection
+      canvas.addEventListener('pointerdown', (ev) => {
+        if (mode === '2d') return;
+        dragging = true;
+        dragMoved = false;
+        lastX = ev.clientX;
+        lastY = ev.clientY;
+        canvas.setPointerCapture?.(ev.pointerId);
+        canvas.classList.add('is-dragging');
+      });
+
+      canvas.addEventListener('pointermove', (ev) => {
+        const rect = canvas.getBoundingClientRect();
+        const lx = ev.clientX - rect.left;
+        const ly = ev.clientY - rect.top;
+
+        if (dragging) {
+          const dx = ev.clientX - lastX;
+          const dy = ev.clientY - lastY;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragMoved = true;
+          lastX = ev.clientX;
+          lastY = ev.clientY;
+          yaw = Math.max(-1.25, Math.min(1.25, yaw + dx * 0.008));
+          pitch = Math.max(0.28, Math.min(1.42, pitch + dy * 0.006));
+          targetYaw = yaw;
+          targetPitch = pitch;
+          if (tooltip) tooltip.hidden = true;
+          render();
+          return;
+        }
+
+        const hit = pickAt(lx, ly);
+        if (hit) {
+          if (hoveredDate !== hit.date) {
+            hoveredDate = hit.date;
+            render();
+          }
+          showTooltip(hit, lx, ly);
+        } else if (hoveredDate !== null) {
+          hoveredDate = null;
+          hideTooltip();
+          render();
+        }
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        canvas.classList.remove('is-dragging');
+      }
+
+      canvas.addEventListener('pointerup', (ev) => {
+        if (!dragMoved) {
+          const rect = canvas.getBoundingClientRect();
+          const hit = pickAt(ev.clientX - rect.left, ev.clientY - rect.top);
+          if (hit) {
+            hoveredDate = hit.date;
+            showTooltip(hit, ev.clientX - rect.left, ev.clientY - rect.top);
+            render();
+          }
+        }
+        endDrag();
+      });
+
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('pointerleave', () => {
+        endDrag();
+        if (hoveredDate !== null) {
+          hoveredDate = null;
+          hideTooltip();
+          render();
+        }
+      });
+
+      canvas.addEventListener('keydown', (ev) => {
+        if (mode === '2d') return;
+        if (ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          targetYaw = Math.max(-1.25, targetYaw - 0.18);
+          scheduleRender();
+        } else if (ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          targetYaw = Math.min(1.25, targetYaw + 0.18);
+          scheduleRender();
+        } else if (ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          targetPitch = Math.min(1.42, targetPitch + 0.14);
+          scheduleRender();
+        } else if (ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          targetPitch = Math.max(0.28, targetPitch - 0.14);
+          scheduleRender();
+        }
+      });
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.getAttribute('data-sky-mode') || '3d'));
+      });
+      rangeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setRange(btn.getAttribute('data-sky-range') || '6m'));
+      });
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          hoveredDate = null;
+          hideTooltip();
+          setMode('3d');
+        });
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => render());
+        ro.observe(canvas);
+      } else {
+        window.addEventListener('resize', render);
+      }
+
+      render();
+    });
+  })();
+</script>

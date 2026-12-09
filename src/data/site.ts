@@ -74,6 +74,20 @@ export const HOME_COPY = {
     en: 'I built the brand and website for Will Tintas e Texturas, a paint factory and store in Taboão da Serra, Brazil. Today I lead the team of AI agents that helps maintain its site, ads, and product catalog.',
     pt: 'Na Will Tintas e Texturas, uma fábrica e loja de tintas em Taboão da Serra, criei a marca e o site. Hoje dirijo o time de agentes de IA que ajuda a cuidar do site, dos anúncios e do catálogo.',
   },
+  heroRole: {
+    en: 'AI Deployment & Creative Technologist · Remote · São Paulo (UTC-3)',
+    pt: 'Implantação de IA e Tecnologia Criativa · Remoto · São Paulo (UTC-3)',
+  },
+  heroAvail: {
+    en: 'Open to international remote roles and projects. At Will Tintas e Texturas, a family business, I am the creative director.',
+    pt: 'Aberto a vagas e projetos remotos internacionais. Na Will Tintas e Texturas, um negócio de família, sou o diretor criativo.',
+  },
+  ctaContact: { en: 'Email me', pt: 'Fale comigo' },
+  offerLine: {
+    en: 'Two-week project, paid in USD or EUR, scope agreed up front.',
+    pt: 'Projeto de duas semanas, pago em dólar ou euro, com escopo combinado antes.',
+  },
+  offerLink: { en: 'See the offer', pt: 'Ver a oferta' },
   noteTitle: { en: 'Me at Will', pt: 'Eu na Will' },
   noteBody: {
     en: 'I designed the mascot and the labels on these buckets.',

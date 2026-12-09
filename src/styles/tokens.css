@@ -3555,7 +3555,7 @@ summary:focus-visible {
   }
 
   .nav-links {
-    gap: 14px;
+    gap: 11px;
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
@@ -3959,8 +3959,11 @@ summary:focus-visible {
     grid-template-columns: minmax(0, 1fr) clamp(104px, 31vw, 132px);
     grid-template-areas:
       'title photo'
+      'role role'
+      'cta cta'
+      'offer offer'
       'lead lead'
-      'cta cta';
+      'avail avail';
     gap: 10px 16px;
     align-items: center;
   }
@@ -3976,6 +3979,26 @@ summary:focus-visible {
 
   .hero-top--portrait .lead-copy {
     grid-area: lead;
+  }
+
+  .hero-top--portrait .hero-role {
+    grid-area: role;
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .hero-top--portrait .hero-avail {
+    grid-area: avail;
+    margin: 0;
+  }
+
+  .hero-top--portrait .hero-offer {
+    grid-area: offer;
+    margin: 0;
+  }
+
+  .nav-links a.nav-cta {
+    padding: 5px 11px;
   }
 
   .hero-top--portrait .btn-row {
@@ -6356,3 +6379,42 @@ html.pz-lock {
 .privacy-doc p { margin: 0 0 12px; line-height: 1.7; color: var(--ink-secondary); }
 .privacy-doc a { color: var(--accent-sun); text-decoration: underline; text-underline-offset: 3px; }
 .privacy-updated { font-size: 13px; opacity: .8; margin-top: 28px !important; }
+
+
+/* Hiring path: header Contact pill, hero role line, availability and offer */
+.nav-links a.nav-cta {
+  color: var(--ink-primary);
+  border: 1px solid var(--accent-sun);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.nav-links a.nav-cta[aria-current="page"] {
+  border-bottom: 1px solid var(--accent-sun);
+  background: rgba(203, 210, 30, 0.14);
+}
+.hero-role {
+  margin: 14px 0 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--accent-sun);
+}
+.hero-avail {
+  margin: 12px 0 0;
+  max-width: 54ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+.hero-offer {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+.hero-offer a {
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 6px;
+  white-space: nowrap;
+}

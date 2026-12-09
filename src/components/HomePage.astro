@@ -44,11 +44,18 @@ const description = isPt
       <div class="hero-top hero-top--portrait">
         <div>
           <h1 class="h1-editorial">{t(HOME_COPY.h1, lang)}</h1>
+          <p class="hero-role">{t(HOME_COPY.heroRole, lang)}</p>
           <p class="lead-copy">{t(HOME_COPY.sub, lang)}</p>
+          <p class="hero-avail">{t(HOME_COPY.heroAvail, lang)}</p>
           <div class="btn-row">
             <a class="btn btn-sun" href={prefixPath('/work/ai-operations-team/', lang)}>{t(HOME_COPY.ctaPrimary, lang)}</a>
             <a class="btn btn-outline" href={prefixPath('/?folder=index#selected-work', lang)}>{t(HOME_COPY.ctaSecondary, lang)}</a>
+            <a class="btn btn-outline" href={prefixPath('/contact/', lang)}>{t(HOME_COPY.ctaContact, lang)}</a>
           </div>
+          <p class="hero-offer">
+            {t(HOME_COPY.offerLine, lang)}
+            <a href={prefixPath('/contact/#two-week-project', lang)}>{t(HOME_COPY.offerLink, lang)} →</a>
+          </p>
         </div>
 
         <figure class="hero-portrait hero-portrait--clean">

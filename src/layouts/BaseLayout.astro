@@ -118,6 +118,7 @@ const navItems = [
   { label: t(NAV_UI.openSource, lang), href: prefixPath('/open-source/', lang), match: '/open-source' },
   { label: t(NAV_UI.about, lang), href: prefixPath('/about/', lang), match: '/about' },
   { label: t(NAV_UI.cv, lang), href: prefixPath('/cv/', lang), match: '/cv' },
+  { label: isPt ? 'Contato' : 'Contact', href: prefixPath('/contact/', lang), match: '/contact', cta: true },
 ];
 
 function isCurrent(match: string): boolean {
@@ -209,6 +210,7 @@ function isCurrent(match: string): boolean {
           {navItems.map((item) => (
             <a
               href={item.href}
+              class={item.cta ? 'nav-cta' : undefined}
               aria-current={isCurrent(item.match) ? 'page' : undefined}
             >
               {item.label}

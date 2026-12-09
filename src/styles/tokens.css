@@ -3963,6 +3963,7 @@ summary:focus-visible {
       'cta cta'
       'offer offer'
       'lead lead'
+      'lead2 lead2'
       'avail avail';
     gap: 10px 16px;
     align-items: center;
@@ -3979,6 +3980,11 @@ summary:focus-visible {
 
   .hero-top--portrait .lead-copy {
     grid-area: lead;
+  }
+
+  /* A second paragraph (About page) needs its own row, or it paints over the first */
+  .hero-top--portrait .lead-copy ~ .lead-copy {
+    grid-area: lead2;
   }
 
   .hero-top--portrait .hero-role {

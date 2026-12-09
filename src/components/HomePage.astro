@@ -195,6 +195,7 @@ const description = isPt
                     <li>
                       <strong>{t(r.label, lang)}</strong>
                       <div>{t(r.text, lang)}</div>
+                      {r.note && <small class="folder-row-note">{t(r.note, lang)}</small>}
                     </li>
                   ))}
                 </ul>

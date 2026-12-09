@@ -221,6 +221,17 @@ const etpChannelThumbs = study.slug === 'etp-thumbnails' ? [
         </section>
 
         {study.showFleetDiagram && (
+          <aside class="plain-block">
+            <strong>{isPt ? 'Em palavras simples' : 'In plain terms'}</strong>
+            <p>
+              {isPt
+                ? 'Uma fábrica de tintas familiar, sem time de tecnologia, agora tem um time de assistentes de IA que mantém o site, os anúncios e as fichas técnicas andando. Cada um tem uma função, um revisor confere o trabalho e nada é publicado, pago ou apagado sem a aprovação de uma pessoa. O diagrama abaixo mostra como isso se liga.'
+                : 'A family paint factory with no tech team now has a small team of AI assistants that keeps the website, ads, and technical data sheets moving. Each one has a job, a reviewer checks the work, and nothing is published, paid for, or deleted until a person approves it. The diagram below shows how it is wired.'}
+            </p>
+          </aside>
+        )}
+
+        {study.showFleetDiagram && (
           <div class="media-card" style="margin-bottom:32px; border-color:var(--border-strong);">
             <FleetDiagram lang={lang} />
           </div>

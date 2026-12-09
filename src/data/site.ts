@@ -169,7 +169,7 @@ export interface FolderItem {
   meta: BiText;
   title: BiText;
   lead: BiText;
-  rows: Array<{ label: BiText; text: BiText }>;
+  rows: Array<{ label: BiText; text: BiText; note?: BiText }>;
   primaryCta: { label: BiText; href: string; external?: boolean };
   secondaryCta?: { label: BiText; href: string; external?: boolean };
   mediaViews?: Array<{ id: string; label: BiText; src: string; alt: BiText; caption: BiText }>;
@@ -288,6 +288,10 @@ export const CABINET_FOLDERS: FolderItem[] = [
         text: {
           en: 'Visits from search and AI assistants: 55 → 649 a month (Jul → Nov 2026). Cost per ad-driven WhatsApp click: down 54%.',
           pt: 'Visitas da busca e de assistentes de IA: de 55 para 649 por mês (jul → nov/2026). Custo por clique no WhatsApp vindo do anúncio: 54% menor.',
+        },
+        note: {
+          en: 'Visits are monthly, July to November 2026. The cost per click compares the first and last week of November. WhatsApp clicks from the site went from 8 to 23 in those weeks, and only visitors who accept the cookie notice are counted, so real numbers are higher.',
+          pt: 'As visitas são mensais, de julho a novembro de 2026. O custo por clique compara a primeira e a última semana de novembro. Os cliques de WhatsApp pelo site foram de 8 para 23 nessas semanas, e só conta quem aceita o aviso de cookies, então o número real é maior.',
         },
       },
       {
@@ -1411,8 +1415,8 @@ const caseStudies: CaseStudy[] = [
       pt: 'Will Tintas e Texturas, Loja Shopify, 2026',
     },
     title: {
-      en: 'Will Tintas e Texturas: choosing paint on your phone',
-      pt: 'Will Tintas e Texturas: como escolher tinta pelo celular',
+      en: 'Will Tintas e Texturas: Choosing Paint on Your Phone',
+      pt: 'Will Tintas e Texturas: Como Escolher Tinta pelo Celular',
     },
     outcome: {
       en: 'On a job site, customers open the website on their phones, often in bright sunlight. They need to know which paint to use, which color to pick, and how many buckets to buy.',

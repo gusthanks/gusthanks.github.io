@@ -23,6 +23,7 @@ const sourceFile = path.resolve(process.cwd(), 'scripts', isPt ? 'cv-public-sour
 const rawCvHtml = fs.readFileSync(sourceFile, 'utf8');
 const bodyMatch = rawCvHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
 const cvBodyHtml = (bodyMatch ? bodyMatch[1] : '')
+  .replace(/<h1>([\s\S]*?)<\/h1>/, '<div class="cv-title" role="heading" aria-level="2">$1</div>')
   .replace(/<a\s+href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noreferrer"');
 ---
 <BaseLayout

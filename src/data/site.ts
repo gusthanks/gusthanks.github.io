@@ -94,8 +94,8 @@ export const HOME_COPY = {
     pt: 'Fui eu que desenhei o mascote e os rótulos desses baldes.',
   },
   photoAlt: {
-    en: 'Gustavo Costa standing in front of stacked Will Tintas e Texturas paint cans with the brand mascot and labels he designed',
-    pt: 'Gustavo Costa diante de baldes empilhados da Will Tintas e Texturas, com o mascote e os rótulos que ele desenhou',
+    en: 'Gustavo Costa in front of Will Tintas e Texturas paint cans',
+    pt: 'Gustavo Costa diante de latas de tinta da Will Tintas e Texturas',
   },
   ctaPrimary: { en: 'Read the Will case study', pt: 'Ler o case da Will' },
   ctaSecondary: { en: 'Browse the archive', pt: 'Ver acervo' },
@@ -637,7 +637,7 @@ export const ARCHIVE_ITEMS: ArchiveEntry[] = [
     },
     icon: '/assets/icons/kian-pet.webp',
     date: { en: 'Nov 2026', pt: 'nov 2026' },
-    href: '/open-source/',
+    href: '/open-source/#omarchy-agents-pet',
     linkText: { en: 'Catalog', pt: 'Ver todos' },
   },
   {
@@ -650,7 +650,7 @@ export const ARCHIVE_ITEMS: ArchiveEntry[] = [
     },
     icon: '/assets/icons/keroo.webp',
     date: { en: 'Oct 2026', pt: 'out 2026' },
-    href: '/open-source/',
+    href: '/open-source/#keroo-kindlelab-pts',
     linkText: { en: 'Catalog', pt: 'Ver todos' },
   },
   {
@@ -809,7 +809,7 @@ export const ARCHIVE_ITEMS: ArchiveEntry[] = [
     },
     icon: '/assets/icons/sound.webp',
     date: { en: '2024–2026', pt: '2024–2026' },
-    href: '/sound/',
+    href: '/sound/#gautrPlayer',
     linkText: { en: 'Sound', pt: 'Som' },
   },
   {
@@ -861,7 +861,7 @@ export const ARCHIVE_ITEMS: ArchiveEntry[] = [
     },
     icon: '/assets/icons/alks.webp',
     date: { en: '2021–2026', pt: '2021–2026' },
-    href: '/design/',
+    href: '/design/alks-kung-fu/',
     linkText: { en: 'Design', pt: 'Design' },
   },
   {

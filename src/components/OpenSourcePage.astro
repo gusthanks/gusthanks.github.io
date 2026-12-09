@@ -38,7 +38,7 @@ const description = isPt
     <section class="page-section">
       <div class="os-grid">
         {OPEN_SOURCE_ITEMS.map((item) => (
-          <article class="os-card">
+          <article class="os-card" id={item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}>
             {item.isKianInteractive ? (
               <KianPet lang={lang} variant="stage" />
             ) : item.img && (

@@ -939,6 +939,14 @@ function isCurrent(match: string): boolean {
           if (!link) return;
           const href = link.getAttribute('href') || '';
 
+          if (/\/contact\/?($|[#?])/.test(href)) {
+            track('contact-click', { from: window.location.pathname });
+            return;
+          }
+          if (/\/work\/(will-tintas-website|ai-operations-team)\/?($|[#?])/.test(href)) {
+            track('will-case-click', { to: href, from: window.location.pathname });
+            return;
+          }
           if (/\.pdf($|\?)/i.test(href)) {
             track('cv-download', { path: window.location.pathname });
             return;

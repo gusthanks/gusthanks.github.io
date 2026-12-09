@@ -231,9 +231,10 @@ for (const homeRel of ['index.html', 'pt/index.html']) {
 
 // 4. Verify live gusthanks.github.io repo was NOT touched
 const LIVE_REPO = path.resolve(ROOT, '..', 'gusthanks.github.io');
-if (fs.existsSync(LIVE_REPO)) {
-  const livePrivacy = path.join(LIVE_REPO, 'privacy.html');
-  if (fs.existsSync(livePrivacy) && sha256(livePrivacy) === sha256(DIST_PRIVACY)) {
+const livePrivacy = path.join(LIVE_REPO, 'privacy.html');
+// Only meaningful for a separate local checkout; skipped when the repo is the live repo itself (CI).
+if (LIVE_REPO !== ROOT && fs.existsSync(livePrivacy)) {
+  if (sha256(livePrivacy) === sha256(DIST_PRIVACY)) {
     pass('dist/privacy.html matches live ~/Work/gusthanks.github.io/privacy.html byte-for-byte');
   } else {
     fail('dist/privacy.html does not match ~/Work/gusthanks.github.io/privacy.html');

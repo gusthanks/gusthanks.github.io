@@ -25,7 +25,10 @@ interface Props {
 const { lang } = Astro.props;
 const isPt = lang === 'pt';
 const title = `${SITE.name} (${SITE.handle}) | ${t(SITE.roleTitle, lang)}`;
-const description = t(HOME_COPY.sub, lang);
+// Short on purpose: link previews (Instagram, WhatsApp, iMessage) cut long text.
+const description = isPt
+  ? 'Criei a marca e o site da Will Tintas e Texturas. Hoje dirijo os agentes de IA que ajudam a manter o site.'
+  : 'I built the brand and website for Will Tintas e Texturas. Today I lead the AI agents that help maintain it.';
 ---
 <BaseLayout
   lang={lang}

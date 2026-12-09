@@ -55,7 +55,7 @@ if (!fs.existsSync(DIST_PRIVACY)) {
 
 // 2. Public CV PDF, OG card & llms.txt exist
 const cvPdf = path.join(DIST, 'Gustavo-Costa-CV-Public.pdf');
-const ogCard = path.join(DIST, 'assets', 'og-card-v2.png');
+const ogCard = path.join(DIST, 'assets', 'og-card-v3.png');
 const llmsTxt = path.join(DIST, 'llms.txt');
 if (fs.existsSync(cvPdf) && fs.statSync(cvPdf).size > 5000) {
   pass(`Public CV PDF present (${Math.round(fs.statSync(cvPdf).size / 1024)} KB)`);
@@ -65,7 +65,7 @@ if (fs.existsSync(cvPdf) && fs.statSync(cvPdf).size > 5000) {
 if (fs.existsSync(ogCard) && fs.statSync(ogCard).size > 10000) {
   pass(`OG social card present (${Math.round(fs.statSync(ogCard).size / 1024)} KB)`);
 } else {
-  fail('dist/assets/og-card-v2.png is missing or too small');
+  fail('dist/assets/og-card-v3.png is missing or too small');
 }
 if (fs.existsSync(llmsTxt) && fs.statSync(llmsTxt).size > 500) {
   pass(`llms.txt present (${fs.statSync(llmsTxt).size} bytes)`);

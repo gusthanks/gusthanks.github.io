@@ -6457,8 +6457,10 @@ html.pz-lock {
   color: var(--ink-primary);
 }
 
-.yt-sim-count {
-  margin: 0 0 14px;
+/* .case-prose p would otherwise win: keep the note inside the box padding */
+.case-prose .yt-sim .yt-sim-count {
+  margin: 0;
+  padding: 14px 18px 0;
   font-size: 13px;
   line-height: 1.5;
   color: var(--ink-secondary);
